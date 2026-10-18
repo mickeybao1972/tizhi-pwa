@@ -753,7 +753,7 @@ function rerenderCurrent(){
 
       <li><div class="sn wm">2</div><div class="step-text"><span data-i18n="flow_wm">闻诊模块</span> <small style="color:var(--tl)" data-i18n="flow_wm_s">口气·痰音·气息·体味 共4题·约1分钟</small></div></li>
 
-      <li><div class="sn">3</div><div class="step-text"><span data-i18n="flow_wq">问诊模块</span> <small style="color:var(--tl)" data-i18n="flow_wq_s">61道题·约8分钟（国标完整版）</small></div></li>
+      <li><div class="sn">3</div><div class="step-text"><span data-i18n="flow_wq">问诊模块</span> <small style="color:var(--tl)" data-i18n="flow_wq_s">25 题（快速版）/ 61 题（完整版）</small></div></li>
 
       <li><div class="sn cx">4</div><div class="step-text"><span data-i18n="flow_cx">切诊模块</span> <small style="color:var(--tl)" data-i18n="flow_cx_s">脉象主观分类 共1题·约30秒</small></div></li>
 
@@ -837,42 +837,15 @@ function rerenderCurrent(){
 
 
 
-  <button class="btn" onclick="start()" style="max-width:480px;justify-content:center;width:auto;margin:0 auto 10px" data-i18n="btn_start">开始测评 →</button>
+  <button class="btn" onclick="start('lite')" style="max-width:480px;justify-content:center;width:auto;margin:0 auto 10px" data-i18n="btn_start">开始测评 · 快速版 →</button>
 
 
 
-  <!-- DISC入口 -->
-
+  <!-- 完整版入口（快速版为主入口，此处仅提供切换） -->
   <div style="width:auto;max-width:480px;margin:10px auto 0">
-
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-
-      <div style="flex:1;height:1px;background:var(--brd)"></div>
-
-      <span style="font-size:11px;color:var(--tl);letter-spacing:1px" data-i18n="other_tools">其它工具</span>
-
-      <div style="flex:1;height:1px;background:var(--brd)"></div>
-
-    </div>
-
-    <button class="btn btn-disc" onclick="startDISC()" style="max-width:480px;justify-content:center;width:100%;font-size:14px;padding:11px 24px" data-i18n="btn_disc">
-
-      🐯 DISC性格测试 · 5种动物类型
-
+    <button class="btn" onclick="start('full')" style="max-width:480px;justify-content:center;width:100%;font-size:13px;padding:10px 20px;background:none;border:1px solid var(--brd);color:var(--tl);box-shadow:none">
+      📖 改用国标完整版 · 61 题（约 10 分钟）
     </button>
-
-    <button class="btn btn-history" onclick="showHistoryPage()" style="max-width:480px;justify-content:center;width:100%;font-size:14px;padding:10px 24px;margin-top:8px;background:linear-gradient(135deg,#6B5B95,#8B7FB5);box-shadow:0 4px 16px rgba(107,91,149,0.2);color:#fff" data-i18n="btn_history">
-
-      📋 测试历史记录
-
-    </button>
-
-    <button class="btn" onclick="startBazi()" style="max-width:480px;justify-content:center;width:100%;font-size:14px;padding:11px 24px;margin-top:8px;background:linear-gradient(135deg,#8B4513,#CD853F);box-shadow:0 4px 16px rgba(139,69,19,0.25);color:#fff">
-
-      🔮 国学推理
-
-    </button>
-
   </div>
 
  </div>
@@ -1012,7 +985,7 @@ function rerenderCurrent(){
 
 // ═══════════════════════════════════════════════════════════
 
-const Q = [
+const Q_FULL = [
 
   // ════════════════════════════════════
 
@@ -1254,6 +1227,67 @@ const Q = [
 
 ];
 
+// ═══ 快速版题库：25 题 MECE（每道题只归一个体质，体质归属零重叠）═══
+// 来源：主工作区 03_项目/workspace/index.html（2026-07 MECE 重构产物）
+const Q_LITE = [
+// ── 望诊 4题 ──
+  { m:'望诊', id:'WZ_TC_01', t:'您的舌体底色是？',s:'不看舌苔，只看舌头本身的颜色', rev:false, g:'望诊', o:[{v:1,l:'淡红润泽（正常）'},{v:2,l:'淡白'},{v:3,l:'红'},{v:4,l:'鲜红'},{v:5,l:'暗红/紫暗'}] },
+  { m:'望诊', id:'WZ_TC_02', t:'您的舌苔特征是？',s:'舌苔的颜色与质地', rev:false, g:'望诊', o:[{v:1,l:'薄白苔（正常）'},{v:2,l:'白厚苔'},{v:3,l:'黄苔'},{v:4,l:'黄腻苔'},{v:5,l:'少苔/无苔'}] },
+  { m:'望诊', id:'WZ_TS_01', t:'您的舌形是？',s:'舌体的轮廓形态', rev:false, g:'望诊', o:[{v:1,l:'大小厚薄适中（正常）'},{v:2,l:'舌体胖大/齿痕'},{v:3,l:'舌体瘦薄'},{v:4,l:'舌面裂纹'},{v:5,l:'瘀点/瘀斑'}] },
+  { m:'望诊', id:'WZ_FC_01', t:'您的面色是？',s:'面部整体气色', rev:false, g:'望诊', o:[{v:1,l:'红润有光泽（正常）'},{v:2,l:'苍白/萎黄'},{v:3,l:'潮红/颧红'},{v:4,l:'晦暗/黧黑'},{v:5,l:'面垢（油腻暗沉）'}] },
+  // ── 闻诊 4题 ──
+  { m:'闻诊', id:'WM_OH_01', t:'您的口腔/口气特征是？','s':'', rev:false, g:'闻诊', o:[{v:1,l:'无明显异味'},{v:2,l:'轻微腐臭'},{v:3,l:'酸腐味'},{v:4,l:'腥臭味'},{v:5,l:'浓重秽臭'}] },
+  { m:'闻诊', id:'WM_PH_01', t:'您的痰音/喉音特征是？','s':'', rev:false, g:'闻诊', o:[{v:1,l:'无异常'},{v:2,l:'偶尔清嗓'},{v:3,l:'痰多音重'},{v:4,l:'声音沙哑/嘶哑'},{v:5,l:'咽喉干燥刺痛'}] },
+  { m:'闻诊', id:'WM_SB_01', t:'您说话时的气息状态是？','s':'', rev:false, g:'闻诊', o:[{v:1,l:'气息平稳清晰'},{v:2,l:'气短懒言'},{v:3,l:'声音低弱'},{v:4,l:'语速快急躁'},{v:5,l:'叹息/善太息'}] },
+  { m:'闻诊', id:'WM_BO_01', t:'您的身体异常体味是？','s':'', rev:false, g:'闻诊', o:[{v:1,l:'无明显体味'},{v:2,l:'轻微汗味'},{v:3,l:'汗味重/黏腻'},{v:4,l:'特殊腥臊味'},{v:5,l:'浓重异味'}] },
+  // ── 问诊 25题 ──
+  // 平和质(4题): WQ_001反向, WQ_002~004正向
+  { m:'问诊', id:'WQ_001', t:'您精力充沛吗？',   s:'（运动、进食、工作不易疲劳）', rev:true,  g:'平和质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_002', t:'您容易疲乏或气短、心慌吗？','s':'', rev:false, g:'平和质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_003', t:'您说话声音低弱无力吗？',   s:'', rev:false, g:'平和质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_004', t:'您容易患感冒、发热、咳嗽等外感疾病吗？','s':'', rev:false, g:'平和质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  // 气虚质(3题)
+  { m:'问诊', id:'WQ_005', t:'您容易疲乏、气短、心慌或呼吸短促吗？','s':'', rev:false, g:'气虚质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_006', t:'您容易头晕或站起时眼前发黑吗？','s':'', rev:false, g:'气虚质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_007', t:'您容易出虚汗吗？',s:'比常人汗多，或不动也出汗', rev:false, g:'气虚质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  // 阳虚质(3题)
+  { m:'问诊', id:'WQ_008', t:'您手脚、腹部、背部或腰膝常年怕冷吗？','s':'', rev:false, g:'阳虚质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_009', t:'您比常人更怕冷、喜暖吗？',s:'穿衣/室温偏好明显偏高', rev:false, g:'阳虚质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_010', t:'您受凉或进食生冷时容易胃痛、腹泻吗？','s':'', rev:false, g:'阳虚质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  // 阴虚质(3题)
+  { m:'问诊', id:'WQ_011', t:'您感到口干舌燥、咽干、想喝凉水吗？','s':'', rev:false, g:'阴虚质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_012', t:'您感到手心、脚心或胸口发热吗？',s:'自己感觉到热，他人手触不热', rev:false, g:'阴虚质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_013', t:'您大便干燥或容易失眠吗？',s:'羊屎状、排便费力', rev:false, g:'阴虚质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  // 痰湿质(3题)
+  { m:'问诊', id:'WQ_014', t:'您感觉身体沉重、昏沉、容易疲倦、胸闷吗？','s':'', rev:false, g:'痰湿质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_015', t:'您腹部肥满松软或体重超标吗？',s:'腹部脂肪厚、软塌', rev:false, g:'痰湿质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_016', t:'您嘴里黏腻、痰多、舌苔厚腻吗？',s:'自己可观察到', rev:false, g:'痰湿质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  // 湿热质(3题)
+  { m:'问诊', id:'WQ_017', t:'您面部或鼻尖容易出油、发亮吗？',s:'或皮肤容易长痘、疮疡', rev:false, g:'湿热质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_018', t:'您口苦或口中有异味吗？',s:'苦味、黏腻感', rev:false, g:'湿热质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_019', t:'您大便黏滞吗？',s:'马桶冲不干净，或有解不净感', rev:false, g:'湿热质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  // 血瘀质(2题)
+  { m:'问诊', id:'WQ_020', t:'您的皮肤会出现青紫瘀斑或固定位置刺痛吗？',s:'无外伤情况下', rev:false, g:'血瘀质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_021', t:'您面色晦暗、口唇颜色暗紫或舌下静脉曲张吗？','s':'', rev:false, g:'血瘀质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  // 气郁质(2题)
+  { m:'问诊', id:'WQ_022', t:'您常感到情绪低落、焦虑、紧张、忧郁或容易生闷气吗？','s':'', rev:false, g:'气郁质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_023', t:'您常感到胁肋部胀痛或不舒，或咽部有异物感吗？',s:'梅核气', rev:false, g:'气郁质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  // 特禀质(2题)
+  { m:'问诊', id:'WQ_024', t:'您容易过敏吗？',s:'鼻炎、哮喘、皮疹、荨麻疹、药物/食物过敏等', rev:false, g:'特禀质', o:[{v:1,l:'从不'},{v:2,l:'偶尔'},{v:3,l:'有时'},{v:4,l:'经常'},{v:5,l:'总是'}] },
+  { m:'问诊', id:'WQ_025', t:'您的家人（父母/兄弟姐妹）有过敏性疾病史吗？','s':'', rev:false, g:'特禀质', o:[{v:1,l:'无'},{v:2,l:'有1人'},{v:3,l:'有2人'},{v:4,l:'有3人'},{v:5,l:'3人以上'}] },
+  // ── 切诊 1题(7脉+跳过) ──
+  { m:'切诊', id:'CX_PULSE', t:'请选择最符合您自身脉象的选项（如有不确定，请选"跳过"）', s:'若您无法自行判断脉象，建议跳过此模块，仅依靠前三大模块（问/望/闻）即可获得参考报告。', rev:false, g:'切诊', o:[
+    {v:1, l:'浮脉', pulse:'WQ_P_01', desc:'轻触即得，跳动有力但位置偏浅，重按减弱'},
+    {v:2, l:'沉脉', pulse:'WQ_P_02', desc:'需用力按压至骨节上方才能触及脉搏'},
+    {v:3, l:'迟脉', pulse:'WQ_P_03', desc:'脉搏跳动缓慢，每分钟少于60次'},
+    {v:4, l:'数脉', pulse:'WQ_P_04', desc:'脉搏跳动快速，每分钟超过90次'},
+    {v:5, l:'细脉', pulse:'WQ_P_05', desc:'脉搏细如丝线，指下感觉细小虚弱'},
+    {v:6, l:'滑脉', pulse:'WQ_P_06', desc:'脉搏如珠滚动，圆滑流利，节律均匀'},
+    {v:7, l:'涩脉', pulse:'WQ_P_07', desc:'脉搏往来艰涩，不流利，时有一止'},
+    {v:0, l:'不确定/跳过', pulse:'WQ_P_00', desc:'您没有脉诊基础，跳过此项'},
+  ] },
+];
+
 
 
 // ═══════════════════════════════════════════════════════════
@@ -1262,7 +1296,7 @@ const Q = [
 
 // ═══════════════════════════════════════════════════════════
 
-const GC = { // Group Config
+const GC_FULL = { // Group Config
 
   '平和质':{ids:['WQ_001','WQ_002','WQ_003','WQ_004','WQ_005','WQ_006','WQ_007','WQ_008'],type:'ph',n:8,
 
@@ -1286,11 +1320,24 @@ const GC = { // Group Config
 
 };
 
+// ═══ 快速版计分配置：一题一体质，无跨体质复用 ═══
+const GC_LITE = { // Group Config
+  '平和质':{ids:['WQ_001','WQ_002','WQ_003','WQ_004'],type:'ph',n:4},
+  '气虚质':{ids:['WQ_005','WQ_006','WQ_007'],type:'pp',n:3},
+  '阳虚质':{ids:['WQ_008','WQ_009','WQ_010'],type:'pp',n:3},
+  '阴虚质':{ids:['WQ_011','WQ_012','WQ_013'],type:'pp',n:3},
+  '痰湿质':{ids:['WQ_014','WQ_015','WQ_016'],type:'pp',n:3},
+  '湿热质':{ids:['WQ_017','WQ_018','WQ_019'],type:'pp',n:3},
+  '血瘀质':{ids:['WQ_020','WQ_021'],type:'pp',n:2},
+  '气郁质':{ids:['WQ_022','WQ_023'],type:'pp',n:2},
+  '特禀质':{ids:['WQ_024','WQ_025'],type:'pp',n:2},
+};
+
 
 
 // 望闻切修正规则
 
-const MOD = {
+const MOD_FULL = {
 
   'WZ_TC_01': {2:{'气虚质':2,'阳虚质':2}, 3:{'阴虚质':1}, 4:{'阴虚质':2}, 5:{'血瘀质':2}},
 
@@ -1323,6 +1370,37 @@ const MOD = {
   'WQ_P_07':  {1:{'血瘀质':1,'气郁质':1}},
 
 };
+
+// ═══ 快速版望闻切修正规则 ═══
+const MOD_LITE = {
+  'WZ_TC_01': {2:{'气虚质':2,'阳虚质':2}, 3:{'阴虚质':1}, 4:{'阴虚质':2}, 5:{'血瘀质':2}},
+  'WZ_TC_02': {2:{'痰湿质':2}, 3:{'湿热质':2}, 4:{'湿热质':3,'痰湿质':1}, 5:{'阴虚质':2}},
+  'WZ_TS_01': {2:{'气虚质':2,'痰湿质':1}, 3:{'阴虚质':2}, 4:{'阴虚质':1}, 5:{'血瘀质':2}},
+  'WZ_FC_01': {2:{'气虚质':1}, 3:{'阴虚质':1}, 4:{'血瘀质':1}, 5:{'湿热质':2}},
+  'WM_OH_01': {3:{'湿热质':1}, 4:{'痰湿质':1}, 5:{'湿热质':2}},
+  'WM_PH_01': {3:{'痰湿质':1}, 4:{'阴虚质':1}, 5:{'阴虚质':1}},
+  'WM_SB_01': {2:{'气虚质':1}, 3:{'气虚质':1,'阳虚质':1}, 5:{'气郁质':1}},
+  'WM_BO_01': {3:{'痰湿质':1,'湿热质':1}, 4:{'湿热质':1}, 5:{'湿热质':2}},
+  'WQ_P_01':  {1:{'气虚质':1}},
+  'WQ_P_02':  {1:{'阳虚质':1}},
+  'WQ_P_03':  {1:{'阳虚质':1,'气虚质':1}},
+  'WQ_P_04':  {1:{'阴虚质':1,'湿热质':1}},
+  'WQ_P_05':  {1:{'气虚质':1,'阴虚质':1}},
+  'WQ_P_06':  {1:{'痰湿质':1}},
+  'WQ_P_07':  {1:{'血瘀质':1,'气郁质':1}},
+};
+
+// ═══ 题库模式：lite = 25题MECE快速版（默认） / full = 61题国标完整版 ═══
+var TEST_MODE = 'lite';
+var Q  = Q_LITE;
+var GC = GC_LITE;
+var MOD = MOD_LITE;
+
+function useBank(mode){
+  TEST_MODE = (mode === 'full') ? 'full' : 'lite';
+  if (TEST_MODE === 'full') { Q = Q_FULL;  GC = GC_FULL;  MOD = MOD_FULL; }
+  else                      { Q = Q_LITE;  GC = GC_LITE;  MOD = MOD_LITE; }
+}
 
 
 
@@ -1418,7 +1496,7 @@ function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remo
 
 
 
-function start(){idx=0;ans={};show('p1');renderQ();}
+function start(mode){ if(mode) useBank(mode); idx=0;ans={};show('p1');renderQ(); }
 
 function showReport(){
 
@@ -1605,23 +1683,21 @@ function next(){
 // 阶段1：原始分
 
 function rawScore(g){
-
   const c=GC[g]; if(!c) return 0;
-
   let sum=0;
-
   c.ids.forEach(id=>{
-
     const v=ans[id]; if(v===undefined) return;
-
-    if(c.rev && c.rev.includes(id)) sum+=(6-v); // 逆向计分：1→5,5→1
-
-    else sum+=v;
-
+    if(TEST_MODE==='full'){
+      // 完整版：按 GC.rev 逆向计分（原始分为健康分，越高越好）
+      if(c.rev && c.rev.includes(id)) sum+=(6-v);
+      else sum+=v;
+    } else {
+      // 快速版：仅平和质 WQ_001 逆向（原始分为症状分，越低越好）
+      if(g==='平和质' && id==='WQ_001') sum+=(6-v);
+      else sum+=v;
+    }
   });
-
   return sum;
-
 }
 
 
@@ -1633,15 +1709,13 @@ function rawScore(g){
 // 偏颇体质: 转化分 = (原始分-条目数) / (条目数×4) * 100
 
 function convScore(g){
-
   const c=GC[g]; if(!c) return 0;
-
   const raw=rawScore(g);
-
-  if(g==='平和质') return Math.round((raw-c.n)/(c.n*4)*100); // 国标: (raw-8)/32*100
-
-  return Math.round((raw-c.n)/(c.n*4)*100);
-
+  if(TEST_MODE==='full'){
+    return Math.round((raw-c.n)/(c.n*4)*100);
+  }
+  if(g==='平和质') return Math.round((20-raw)/16*100);
+  return Math.round((raw-c.n)/(c.n*3)*100);
 }
 
 
