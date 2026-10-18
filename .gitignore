@@ -72,3 +72,21 @@ run_api.js
 update_questions.js
 update_questions2.js
 fix_i18n2.ps1
+
+# ==== 2026-10-04 补充：仓库瘦身后新增规则 ====
+*.log
+*.bak
+*.bak_*
+*.bak-*
+index.html.*
+index_*.html
+index_v*.txt
+sv_err.txt
+sv_out.txt
+tech.xml
+wf_test2.json
+*.png
+*.zip
+_tmp_scripts/
+_tmp_v35/
+_step0_report.md
