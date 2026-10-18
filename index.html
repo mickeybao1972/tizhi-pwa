@@ -467,6 +467,16 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 .nav-btn .nv-ic{font-size:20px;line-height:1}
 .nav-btn.active{color:var(--p)}
 .nav-btn:disabled{opacity:.4;cursor:not-allowed}
+/* 子页面统一返回条 */
+.backbar{display:flex;align-items:center;gap:8px;width:100%;max-width:520px;margin:0 auto 12px}
+.backbar button{background:var(--card);border:1px solid var(--brd);color:var(--tl);font-size:13px;
+  padding:7px 16px;border-radius:20px;cursor:pointer;font-family:inherit;line-height:1.2;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);transition:background .15s,color .15s}
+.backbar button:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.backbar .bb-spacer{flex:1}
+.backbar .bb-title{font-size:13px;color:var(--tl)}
+/* 报告页底部按钮组 */
+.report-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 24px}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -740,6 +750,11 @@ function rerenderCurrent(){
 <div id="p0" class="page">
 
  <div id="cover-section" style="display:flex;flex-direction:column;align-items:center;width:100%">
+    <div class="backbar">
+      <button onclick="backToHome()">← 返回首页</button>
+      <span class="bb-spacer"></span>
+      <span class="bb-title">四诊体质自测</span>
+    </div>
 
   <!-- MECE: 品牌层与国标说明已在「三生系统」首页（第 1 层分类）呈现，
        模块内部（第 2 层）不再重复陈述，直接从"考什么 / 怎么开始"讲起 -->
@@ -906,26 +921,17 @@ function rerenderCurrent(){
 
 
 
-    <button class="rb" onclick="restart()" data-i18n="btn_retake">🔄 重新测试</button>
+    <div class="report-actions">
+      <button class="rb" onclick="restart()" data-i18n="btn_retake">🔄 重新测试</button>
+      <button class="rb" onclick="backToHome()">← 返回首页</button>
+    </div>
 
   </div>
 
 
 
-  <div class="hist-section" style="max-width:480px;width:auto">
-
-    <div class="hist-title" data-i18n="hist_mine">📋 我的记录</div>
-
-    <div class="hist-scroll" id="rh-list"></div>
-
-  </div><div class="ds-meta">
-
-      <span>📅 创建 2026.07.23 17:00</span>
-
-      <span>🛠️ 更新 2026.08.14 20:05</span>
-      <span data-i18n="dev_meta">🌿 中医体质评估</span>
-
-    </div>
+  <!-- 已删除：「📋 我的记录」历史区（与首页"测试档案"卡片功能重复）
+       与开发元信息「创建/更新时间」（开发信息不应展示给用户） -->
 
   </div>
 
@@ -937,7 +943,12 @@ function rerenderCurrent(){
 
 <div id="p1" class="page test-page">
 
-  <div class="thdr">
+  
+  <div class="backbar">
+    <button onclick="showCover()">← 返回</button>
+    <span class="bb-spacer"></span>
+    <span class="bb-title">答题中</span>
+  </div><div class="thdr">
 
     <div class="pbar">
 
@@ -2932,7 +2943,7 @@ handleHash();
 
     </button>
 
-    <button class="rb" onclick="backToHome()" style="margin-top:10px;font-size:13px;padding:9px 24px" data-i18n="disc_back">← 返回体质测试</button>
+    <button class="rb" onclick="backToHome()" style="margin-top:10px;font-size:13px;padding:9px 24px" data-i18n="disc_back">← 返回首页</button>
 
   </div>
 
@@ -3028,7 +3039,7 @@ handleHash();
 
     <button class="rb btn-history" onclick="showHistoryPage()" style="margin:0 auto 30px;font-size:13px;padding:9px 24px" data-i18n="disc_view_hist">📋 查看历史记录</button>
 
-    <button class="rb" onclick="backToHome()" style="margin:0 auto 30px;font-size:13px;padding:9px 24px" data-i18n="disc_back">← 返回体质测试</button>
+    <button class="rb" onclick="backToHome()" style="margin:0 auto 30px;font-size:13px;padding:9px 24px" data-i18n="disc_back">← 返回首页</button>
 
     <div class="dbox" style="max-width:500px;margin:0 auto" data-i18n="disc_disclaimer">
 
@@ -3234,20 +3245,28 @@ function startDISC(){
 
 
 
+// ═══ 统一返回首页（任何子页面都可调用，带空值保护）═══
 function backToHome(){
-
-  document.getElementById('pDISC').classList.remove('active');
-
+  var d = document.getElementById('pDISC');
+  if (d) d.classList.remove('active');
+  ['disc-page-cover','disc-page-test','disc-page-report'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
   showModule('home');
-
-  document.getElementById('disc-page-cover').style.display = 'none';
-
-  document.getElementById('disc-page-test').style.display = 'none';
-
-  document.getElementById('disc-page-report').style.display = 'none';
-
   window.scrollTo({top:0,behavior:'smooth'});
+}
 
+// ═══ 体质测评：从报告/答题回到测评封面 ═══
+function showCover(){
+  var cs = document.getElementById('cover-section');
+  var rs = document.getElementById('report-section');
+  var p0 = document.getElementById('p0');
+  if (cs) cs.style.display = 'flex';
+  if (rs) rs.style.display = 'none';
+  if (p0) p0.classList.remove('showing-report');
+  show('p0');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 
@@ -3936,7 +3955,7 @@ function closeHistModal() {
 
     <div class="hist-page-hd">
 
-      <button onclick="document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home-page').classList.add('active');document.getElementById('bottom-nav').querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});document.getElementById('nav-home').classList.add('active');" style="float:right;background:none;border:none;cursor:pointer;font-size:20px;color:var(--tl);padding:4px 8px;margin-right:56px">✕</button>
+      <button onclick="backToHome()" class="bb-inline" style="float:right;background:none;border:none;cursor:pointer;font-size:20px;color:var(--tl);padding:4px 8px;margin-right:56px">✕</button>
 
       <h2 data-i18n="hist_title">📋 测试历史记录</h2>
 
@@ -3976,7 +3995,7 @@ function closeHistModal() {
 
     </div>
 
-    <button onclick="document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home-page').classList.add('active');document.getElementById('bottom-nav').querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});document.getElementById('nav-home').classList.add('active');" style="position:fixed;top:12px;right:12px;background:#8B4513;color:#fff;border:none;border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;z-index:100">✕ 返回</button>
+    <button onclick="backToHome()" class="bb-inline" style="position:fixed;top:12px;right:12px;background:#8B4513;color:#fff;border:none;border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;z-index:100">✕ 返回</button>
 
     
 
@@ -4206,7 +4225,6 @@ function closeHistModal() {
 
       
 
-      <div id="bz-protolist"></div>
 
         
 
