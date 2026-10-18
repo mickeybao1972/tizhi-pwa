@@ -90,3 +90,7 @@ wf_test2.json
 _tmp_scripts/
 _tmp_v35/
 _step0_report.md
+
+# ==== 归档目录整体不纳入版本控制 ====
+docs/
+legacy/
