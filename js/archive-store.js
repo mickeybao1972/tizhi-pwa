@@ -1,0 +1,238 @@
+/* ============================================================
+   统一档案存储（以「人」为核心）
+   —— 体质 / DISC / 命理 三模块共用这一份数据
+   存储：localStorage['archives_v2']；当前人 archives_current_id
+   ============================================================ */
+(function (global) {
+  'use strict';
+
+  var KEY       = 'archives_v2';
+  var CUR_KEY   = 'archives_current_id';
+  var MIGRATED  = 'archives_v2_migrated';
+
+  // 旧存储（只读，用于迁移；迁移后仍保留作为备份）
+  var LEGACY = {
+    tcm:  'tcm_records',
+    disc: 'disc_records',
+    bazi: 'bazi_records_v1'
+  };
+
+  function uid() {
+    return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function nowISO() { return new Date().toISOString(); }
+  function normName(n) {
+    var s = String(n == null ? '' : n).trim();
+    return s || '未命名';
+  }
+  function read() {
+    try {
+      var a = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function write(a) {
+    try { localStorage.setItem(KEY, JSON.stringify(a)); return true; }
+    catch (e) { console.error('[ARCH] 写入失败', e); return false; }
+  }
+  function readLegacy(k) {
+    try {
+      var a = JSON.parse(localStorage.getItem(k) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function sameId(a, b) { return String(a) === String(b); }
+
+  var ARCH = {
+
+    /* ---------- 基础读写 ---------- */
+    all: read,
+
+    get: function (id) {
+      var arr = read();
+      for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+      return null;
+    },
+
+    byName: function (name) {
+      var n = normName(name), arr = read();
+      for (var i = 0; i < arr.length; i++) if (arr[i].name === n) return arr[i];
+      return null;
+    },
+
+    /* ---------- 建/存/删 ---------- */
+    ensure: function (name, extra) {
+      var n = normName(name), arr = read(), p = null;
+      for (var i = 0; i < arr.length; i++) if (arr[i].name === n) { p = arr[i]; break; }
+      if (!p) {
+        p = {
+          id: uid(), name: n, gender: '', birth: null,
+          bazi: null, tcm: [], disc: [],
+          created_at: nowISO(), updated_at: nowISO()
+        };
+        arr.push(p);
+      }
+      if (extra) {
+        if (extra.gender && !p.gender) p.gender = extra.gender;
+        if (extra.birth && !p.birth) p.birth = extra.birth;
+      }
+      p.updated_at = nowISO();
+      write(arr);
+      return p;
+    },
+
+    save: function (p) {
+      if (!p || !p.id) return null;
+      var arr = read(), found = false;
+      p.updated_at = nowISO();
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i].id === p.id) { arr[i] = p; found = true; break; }
+      }
+      if (!found) arr.push(p);
+      write(arr);
+      return p;
+    },
+
+    remove: function (id) {
+      var arr = read().filter(function (x) { return x.id !== id; });
+      write(arr);
+      if (ARCH.currentId() === id) ARCH.setCurrent('');
+      return arr;
+    },
+
+    /* ---------- 当前人 ---------- */
+    currentId: function () {
+      try { return localStorage.getItem(CUR_KEY) || ''; } catch (e) { return ''; }
+    },
+    current: function () {
+      var id = ARCH.currentId();
+      return id ? ARCH.get(id) : null;
+    },
+    setCurrent: function (id) {
+      try { localStorage.setItem(CUR_KEY, id || ''); } catch (e) {}
+      if (typeof renderArchiveBar === 'function') renderArchiveBar();
+    },
+
+    // 保证有当前人：没有就挑最近更新的，再没有就建一个「未命名」
+    ensureCurrent: function (name) {
+      var c = ARCH.current();
+      if (c) return c;
+      var arr = read();
+      if (arr.length) {
+        arr.sort(function (a, b) { return String(b.updated_at || '').localeCompare(String(a.updated_at || '')); });
+        ARCH.setCurrent(arr[0].id);
+        return arr[0];
+      }
+      var p = ARCH.ensure(name || '未命名');
+      ARCH.setCurrent(p.id);
+      return p;
+    },
+
+    /* ---------- 记录写入 ---------- */
+    _push: function (pid, key, rec) {
+      var p = ARCH.get(pid);
+      if (!p) return null;
+      p[key] = p[key] || [];
+      rec = rec || {};
+      if (rec.id == null) rec.id = Date.now();
+      var exists = false;
+      for (var i = 0; i < p[key].length; i++) {
+        if (sameId(p[key][i].id, rec.id)) { exists = true; break; }
+      }
+      if (!exists) p[key].unshift(rec);
+      if (p[key].length > 300) p[key] = p[key].slice(0, 300);
+      return ARCH.save(p);
+    },
+
+    addTcm:  function (pid, rec) { return ARCH._push(pid, 'tcm', rec); },
+    addDisc: function (pid, rec) { return ARCH._push(pid, 'disc', rec); },
+
+    setBazi: function (pid, data) {
+      var p = ARCH.get(pid);
+      if (!p) return null;
+      ARCH._applyBazi(p, data);
+      return p;
+    },
+
+    // 内部：把八字记录写进人档，并补全性别/生辰
+    _applyBazi: function (p, data) {
+      if (!p || !data) return p;
+      if (!p.bazi) p.bazi = data;
+      if (data.g && !p.gender) p.gender = data.g;
+      if (data.y) {
+        p.birth = { y: data.y, m: data.m, d: data.d, h: data.h, mi: data.mi, loc: data.loc || '' };
+      }
+      return ARCH.save(p);
+    },
+
+    /* ---------- 便捷：按姓名写记录（自动建人） ---------- */
+    addTcmByName: function (name, rec) {
+      var p = ARCH.ensure(name);
+      return ARCH.addTcm(p.id, rec);
+    },
+    addDiscByName: function (name, rec) {
+      var p = ARCH.ensure(name);
+      return ARCH.addDisc(p.id, rec);
+    },
+
+    /* ---------- 迁移旧数据 ---------- */
+    migrate: function (force) {
+      if (!force && localStorage.getItem(MIGRATED) === '1') return { skipped: true };
+      var added = { tcm: 0, disc: 0, bazi: 0 };
+
+      readLegacy(LEGACY.tcm).forEach(function (r) {
+        var name = (r.user && r.user.name) || r.name || '未命名';
+        var p = ARCH.ensure(name, { gender: (r.user && r.user.gender) || '' });
+        p.tcm = p.tcm || [];
+        var has = false;
+        for (var i = 0; i < p.tcm.length; i++) if (sameId(p.tcm[i].id, r.id)) { has = true; break; }
+        if (!has) { p.tcm.unshift(r); added.tcm++; ARCH.save(p); }
+      });
+
+      readLegacy(LEGACY.disc).forEach(function (r) {
+        var name = r.name || (r.user && r.user.name) || '未命名';
+        var p = ARCH.ensure(name);
+        p.disc = p.disc || [];
+        var has = false;
+        for (var i = 0; i < p.disc.length; i++) if (sameId(p.disc[i].id, r.id)) { has = true; break; }
+        if (!has) { p.disc.unshift(r); added.disc++; ARCH.save(p); }
+      });
+
+      readLegacy(LEGACY.bazi).forEach(function (r) {
+        var p = ARCH.ensure(r.name);
+        if (!p.bazi) { ARCH._applyBazi(p, r); added.bazi++; }
+      });
+
+      var done = function () {
+        try { localStorage.setItem(MIGRATED, '1'); } catch (e) {}
+        if (typeof renderArchiveBar === 'function') renderArchiveBar();
+        if (typeof renderHistoryPage === 'function') renderHistoryPage();
+      };
+
+      // 本地环境：再把磁盘上的八字档案并进来
+      try {
+        if (typeof BZ_USE_API !== 'undefined' && BZ_USE_API &&
+            typeof BZ_API_BASE === 'string' && typeof fetch === 'function') {
+          fetch(BZ_API_BASE + '/archives')
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              (d.archives || []).forEach(function (r) {
+                var p = ARCH.ensure(r.name);
+                if (!p.bazi) { ARCH._applyBazi(p, r); added.bazi++; }
+              });
+              done();
+            })
+            .catch(done);
+          return added;
+        }
+      } catch (e) {}
+      done();
+      return added;
+    },
+
+    /* ---------- 调试 ---------- */
+    dump: function () { return read(); }
+  };
+
+  global.ARCH = ARCH;
+})(window);

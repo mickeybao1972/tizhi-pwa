@@ -780,6 +780,16 @@ function saveBaziRecordAuto(){
 
   };
 
+  // 同步写入统一档案（以人归档）
+  try {
+    if (window.ARCH) {
+      var _ap = ARCH.ensure(name, { gender: rec.g });
+      _ap.bazi = rec;
+      ARCH._applyBazi(_ap, rec);
+      if (typeof renderArchiveBar === 'function') renderArchiveBar();
+    }
+  } catch (_ex) { console.warn('[ARCH] 八字写入失败', _ex); }
+
   if(BZ_USE_API){
 
     fetch(BZ_API_BASE + '/archive',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)})

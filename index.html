@@ -117,6 +117,29 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 .pr-main { flex:1; color:var(--txt); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .pr-date { font-size:11px; color:#aaa; white-space:nowrap; }
 .person-empty { padding:14px 0 4px; text-align:center; font-size:12px; color:#bbb; }
+/* ===== 统一档案：当前人 chip + 选择器 ===== */
+.arch-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#8B4513;
+  background:#8B451315;border:1px solid #8B451330;padding:5px 12px;border-radius:14px;
+  cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arch-chip:hover{background:#8B451328}
+.arch-pick-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:10px;border:1px solid var(--brd);margin-bottom:8px;
+  cursor:pointer;font-size:14px;background:#fff}
+.arch-pick-row:hover{background:#f5f1ea}
+.arch-pick-row .apr-sub{font-size:11px;color:var(--tl)}
+.arch-pick-row .apr-cur{font-size:11px;color:#8B4513;white-space:nowrap}
+.arch-pick-new{display:flex;gap:8px;margin-top:14px}
+.arch-pick-new input{flex:1;padding:9px 11px;border:1px solid var(--brd);border-radius:8px;
+  font-family:inherit;font-size:13px;outline:none}
+.arch-pick-new button{padding:9px 16px;border:none;border-radius:8px;background:var(--p);
+  color:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+.arch-expand{display:none;padding-top:12px}
+.arch-expand.open{display:block}
+.arch-sec-title{font-size:12px;font-weight:700;color:#8B4513;margin:14px 0 6px;
+  border-left:3px solid #8B4513;padding-left:8px}
+.arch-kv{font-size:12px;color:var(--tl);line-height:1.9}
+.arch-kv b{color:var(--txt);font-weight:600}
+
 .hist-card { background:var(--card); border-radius:var(--r); padding:14px; box-shadow:0 2px 8px rgba(0,0,0,0.05); position:relative; transition:transform .15s,box-shadow .15s; }
 
 .hist-card:active { transform:scale(.98); }
@@ -771,7 +794,7 @@ function rerenderCurrent(){
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
       <span class="bb-spacer"></span>
-      <span class="bb-title">四诊体质自测</span>
+      <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
   <!-- MECE: 品牌层与国标说明已在「三生系统」首页（第 1 层分类）呈现，
@@ -889,7 +912,7 @@ function rerenderCurrent(){
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
       <span class="bb-spacer"></span>
-      <span class="bb-title">体质评估报告</span>
+      <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div><div class="rhd"><h1 data-i18n="report_title">🧘 体质评估报告</h1><p data-i18n="report_sub">依据《中医体质分类与判定》国标运算</p><div id="sync-status" style="font-size:12px;color:var(--tl);margin-top:8px;opacity:0;transition:opacity 0.3s"></div></div>
 
 
@@ -967,7 +990,7 @@ function rerenderCurrent(){
   <div class="backbar">
     <button class="back-btn" onclick="showCover()">← 返回测评</button>
     <span class="bb-spacer"></span>
-    <span class="bb-title">答题中</span>
+    <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div><div class="thdr">
 
     <div class="pbar">
@@ -2419,7 +2442,14 @@ function saveRecord(judgeResult, scores) {
 
   localStorage.setItem(DB_KEY, JSON.stringify(records));
 
-  
+  // 同步写入统一档案（以人归档）
+  try {
+    if (window.ARCH) {
+      var _uname = (record.user && record.user.name) || record.name || '未命名';
+      ARCH.addTcmByName(_uname, record);
+      renderArchiveBar();
+    }
+  } catch (e) { console.warn('[ARCH] 体质写入失败', e); }
 
   // 返回 record 供调用者使用
 
@@ -2472,6 +2502,14 @@ function saveDiscRecord(judge, scores, chameleonScore) {
   if (records.length > 50) records = records.slice(0, 50);
 
   localStorage.setItem(DISC_DB_KEY, JSON.stringify(records));
+
+  // 同步写入统一档案
+  try {
+    if (window.ARCH) {
+      ARCH.addDiscByName(record.name || (typeof getActivePersonName === 'function' ? getActivePersonName() : '未命名'), record);
+      renderArchiveBar();
+    }
+  } catch (e) { console.warn('[ARCH] DISC 写入失败', e); }
 
   return record;
 
@@ -3758,125 +3796,196 @@ function showHistoryPage() {
 
 
 // ═══ 档案：以命理档案（人）为基准；体质/DISC 记录按姓名归到各人名下 ═══
-function _loadBaziArchives(){
-  return new Promise(function(resolve){
-    try {
-      if (typeof BZ_USE_API !== 'undefined' && BZ_USE_API && typeof BZ_API_BASE !== 'undefined') {
-        fetch(BZ_API_BASE + '/archives')
-          .then(function(r){ return r.json(); })
-          .then(function(d){ resolve((d && d.archives) || []); })
-          .catch(function(){ resolve(typeof _lsReadAll === 'function' ? _lsReadAll() : []); });
-      } else {
-        resolve(typeof _lsReadAll === 'function' ? _lsReadAll() : []);
-      }
-    } catch (e) { resolve([]); }
-  });
-}
-
-// 进入命理页并加载某个人的盘（不用重新输入生辰）
-function openBaziPerson(id){
-  if (!id) return;
-  showModule('bz');
-  if (typeof loadBaziRecord === 'function') loadBaziRecord(id);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
+// ═══ 档案页：以「人」为核心（统一档案 archives_v2） ═══
 function _escHtml(s){
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-async function renderHistoryPage(){
+// 进入命理页并加载某个人的盘
+function openBaziPerson(id){
+  var p = window.ARCH ? ARCH.get(id) : null;
+  if (!p) return;
+  showModule('bz');
+  if (p.bazi && typeof loadBaziRecord === 'function') {
+    loadBaziRecord(p.bazi.id || id);
+  } else if (p.birth && typeof _fillFormAndRun === 'function') {
+    _fillFormAndRun({ name: p.name, g: p.gender, y: p.birth.y, m: p.birth.m,
+                      d: p.birth.d, h: p.birth.h, mi: p.birth.mi, loc: p.birth.loc });
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 展开/收起某人的详情
+function togglePerson(id){
+  var el = document.getElementById('arch-exp-' + id);
+  if (!el) return;
+  el.classList.toggle('open');
+}
+
+function renderHistoryPage(){
   var container = document.getElementById('hist-all-list');
   if (!container) return;
-  container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--tl);font-size:14px">加载中…</div>';
-
-  var bazi = await _loadBaziArchives();
-  var tcm  = (typeof getRecords === 'function') ? getRecords() : [];
-  var disc = (typeof getDiscRecords === 'function') ? getDiscRecords() : [];
-
-  var people = new Map();
-  function person(n){
-    var k = String(n == null ? '' : n).trim() || '未命名';
-    if (!people.has(k)) people.set(k, { name: k, bazi: null, tcm: [], disc: [], latest: 0 });
-    return people.get(k);
-  }
-
-  bazi.forEach(function(b){
-    if (!b) return;
-    var p = person(b.name);
-    if (!p.bazi) p.bazi = b;
-    var t = Date.parse(b.updated_at || b.created_at || '') || 0;
-    if (t > p.latest) p.latest = t;
-  });
-  tcm.forEach(function(r){
-    var p = person((r.user && r.user.name) || r.name);
-    p.tcm.push(r);
-    if (+r.id > p.latest) p.latest = +r.id;
-  });
-  disc.forEach(function(r){
-    var p = person(r.name || (r.user && r.user.name));
-    p.disc.push(r);
-    if (+r.id > p.latest) p.latest = +r.id;
-  });
-
-  var list = Array.from(people.values()).sort(function(a, b){ return b.latest - a.latest; });
-  if (!list.length){
-    container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--tl);font-size:14px">' + i18nPick('hist_empty') + '</div>';
+  if (!window.ARCH) {
+    container.innerHTML = '<div style="text-align:center;padding:40px;color:#c62828">档案模块未加载</div>';
     return;
   }
 
-  container.innerHTML = list.map(function(p){
-    var b = p.bazi, head;
-    if (b){
-      var birth = (b.g || '') + ' · ' + (b.y || '') + '-' + (b.m || '') + '-' + (b.d || '') + ' ' +
-                  String(b.h == null ? '' : b.h).padStart(2, '0') + ':' +
-                  String(b.mi || 0).padStart(2, '0');
-      var gz = b.eightchar || (b.result && b.result.bazi) || '';
-      head = '<div class="person-head" onclick="openBaziPerson(\'' + _escHtml(b.id) + '\')">'
-           +   '<div class="person-avatar" style="background:#8B451320;color:#8B4513">🔮</div>'
-           +   '<div class="person-info">'
-           +     '<div class="person-name">' + _escHtml(p.name) + '</div>'
-           +     '<div class="person-sub">' + _escHtml(birth) + '</div>'
-           +     (gz ? '<div class="person-gz">' + _escHtml(gz) + '</div>' : '')
-           +   '</div>'
-           +   '<span class="person-go">看盘 ›</span>'
-           + '</div>';
-    } else {
-      head = '<div class="person-head" style="cursor:default">'
-           +   '<div class="person-avatar" style="background:#eee;color:#999">👤</div>'
-           +   '<div class="person-info">'
-           +     '<div class="person-name">' + _escHtml(p.name) + '</div>'
-           +     '<div class="person-sub">无命理档案</div>'
-           +   '</div>'
-           +   '<button class="back-btn" style="font-size:11px;padding:4px 10px" onclick="showModule(\'bz\')">去排盘</button>'
-           + '</div>';
+  var list = ARCH.all().slice().sort(function (a, b) {
+    return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+  });
+  var curId = ARCH.currentId();
+
+  if (!list.length) {
+    container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--tl);font-size:14px">' +
+      '还没有档案。去「🔮 命理」排一次盘，或点下方按钮新建。</div>' +
+      '<div style="text-align:center;margin-top:6px"><button class="back-btn" onclick="openPersonPicker()">＋ 新建档案</button></div>';
+    return;
+  }
+
+  container.innerHTML = list.map(function (p) {
+    var b = p.bazi, birth = '';
+    if (p.birth) {
+      birth = (p.gender || '') + ' · ' + p.birth.y + '-' + p.birth.m + '-' + p.birth.d + ' ' +
+              String(p.birth.h == null ? '' : p.birth.h).padStart(2, '0') + ':' +
+              String(p.birth.mi || 0).padStart(2, '0');
+    } else if (b) {
+      birth = (b.g || '') + ' · ' + (b.y || '') + '-' + (b.m || '') + '-' + (b.d || '');
     }
+    var gz = b ? (b.eightchar || (b.result && b.result.bazi) || '') : '';
+    var isCur = (p.id === curId);
 
-    var rows = '';
-    p.tcm.slice().sort(function(x, y){ return (+y.id || 0) - (+x.id || 0); }).forEach(function(r){
-      rows += '<div class="person-row" onclick="showTCMRecordDetail(' + r.id + ')">'
-           +   '<span class="pr-tag" style="background:#6B9E7A18;color:#4A7C59">🌿 体质</span>'
-           +   '<span class="pr-main">' + _escHtml(r.result || '') + '</span>'
-           +   '<span class="pr-date">' + _escHtml((r.date || '').split(' ')[0]) + '</span>'
-           +   '<button class="hist-del-btn" style="position:static;margin-left:6px" onclick="event.stopPropagation();deleteRecord(' + r.id + ')">✕</button>'
-           + '</div>';
-    });
-    p.disc.slice().sort(function(x, y){ return (+y.id || 0) - (+x.id || 0); }).forEach(function(r){
-      var col = r.discColor || '#8B6914';
-      rows += '<div class="person-row" onclick="showDiscRecordDetail(' + r.id + ')">'
-           +   '<span class="pr-tag" style="background:' + _escHtml(col) + '18;color:' + _escHtml(col) + '">' + _escHtml(r.discEmoji || '🐯') + ' DISC</span>'
-           +   '<span class="pr-main">' + _escHtml(r.discSubLabel || '') + '</span>'
-           +   '<span class="pr-date">' + _escHtml((r.date || '').split(' ')[0]) + '</span>'
-           +   '<button class="hist-del-btn" style="position:static;margin-left:6px" onclick="event.stopPropagation();deleteDiscRecord(' + r.id + ')">✕</button>'
-           + '</div>';
-    });
-    if (!rows) rows = '<div class="person-empty">暂无体质 / DISC 记录</div>';
+    var tcmRows = (p.tcm || []).slice().sort(function (x, y) { return (+y.id || 0) - (+x.id || 0); })
+      .map(function (r) {
+        return '<div class="person-row" onclick="showTCMRecordDetail(' + r.id + ')">'
+             +   '<span class="pr-tag" style="background:#6B9E7A18;color:#4A7C59">🌿 体质</span>'
+             +   '<span class="pr-main">' + _escHtml(r.result || '') + '</span>'
+             +   '<span class="pr-date">' + _escHtml((r.date || '').split(' ')[0]) + '</span>'
+             + '</div>';
+      }).join('');
 
-    return '<div class="person-card">' + head + rows + '</div>';
+    var discRows = (p.disc || []).slice().sort(function (x, y) { return (+y.id || 0) - (+x.id || 0); })
+      .map(function (r) {
+        var col = r.discColor || '#8B6914';
+        return '<div class="person-row" onclick="showDiscRecordDetail(' + r.id + ')">'
+             +   '<span class="pr-tag" style="background:' + _escHtml(col) + '18;color:' + _escHtml(col) + '">' +
+                   _escHtml(r.discEmoji || '🐯') + ' DISC</span>'
+             +   '<span class="pr-main">' + _escHtml(r.discSubLabel || '') + '</span>'
+             +   '<span class="pr-date">' + _escHtml((r.date || '').split(' ')[0]) + '</span>'
+             + '</div>';
+      }).join('');
+
+    var baziBlock = gz
+      ? '<div class="arch-sec-title">🔮 命理</div>'
+        + '<div class="arch-kv"><b>八字</b> ' + _escHtml(gz) + '</div>'
+        + '<div style="margin-top:8px"><button class="back-btn" style="font-size:12px;padding:5px 12px" onclick="openBaziPerson(\'' + _escHtml(p.id) + '\')">看盘 ›</button></div>'
+      : '<div class="arch-sec-title">🔮 命理</div>'
+        + '<div class="arch-kv" style="color:#bbb">尚未排盘</div>'
+        + '<div style="margin-top:8px"><button class="back-btn" style="font-size:12px;padding:5px 12px" onclick="showModule(\'bz\')">去排盘</button></div>';
+
+    var curTag = isCur
+      ? '<span class="person-go">当前 ›</span>'
+      : '<span class="person-go" style="background:#eee;color:#888" onclick="event.stopPropagation();ARCH.setCurrent(\'' + _escHtml(p.id) + '\');renderHistoryPage()">设为当前</span>';
+
+    return '<div class="person-card">'
+         +   '<div class="person-head" onclick="togglePerson(\'' + _escHtml(p.id) + '\')">'
+         +     '<div class="person-avatar" style="background:#8B451320;color:#8B4513">' + (isCur ? '👤' : '🙂') + '</div>'
+         +     '<div class="person-info">'
+         +       '<div class="person-name">' + _escHtml(p.name) + '</div>'
+         +       '<div class="person-sub">' + _escHtml(birth || '未填生辰') + '</div>'
+         +       (gz ? '<div class="person-gz">' + _escHtml(gz) + '</div>' : '')
+         +     '</div>'
+         +     curTag
+         +   '</div>'
+         +   '<div class="arch-expand" id="arch-exp-' + _escHtml(p.id) + '">'
+         +     baziBlock
+         +     '<div class="arch-sec-title">🌿 体质测评（' + (p.tcm || []).length + '）</div>'
+         +     (tcmRows || '<div class="person-empty">暂无</div>')
+         +     '<div class="arch-sec-title">🐯 DISC（' + (p.disc || []).length + '）</div>'
+         +     (discRows || '<div class="person-empty">暂无</div>')
+         +   '</div>'
+         + '</div>';
   }).join('');
 }
+
+// ═══ 当前档案 chip：全站统一渲染 ═══
+function renderArchiveBar(){
+  var cur = window.ARCH ? ARCH.current() : null;
+  var label = cur ? ('👤 ' + cur.name) : '👤 未选择档案';
+  var nodes = document.querySelectorAll('[data-arch-chip]');
+  for (var i = 0; i < nodes.length; i++) {
+    nodes[i].textContent = label;
+    nodes[i].title = cur ? ('当前档案：' + cur.name) : '点击选择档案';
+  }
+}
+
+// ═══ 档案选择器 ═══
+function openPersonPicker(){
+  if (!window.ARCH) return;
+  var modal = document.getElementById('hist-modal');
+  var body = document.getElementById('hist-modal-body');
+  if (!modal || !body) return;
+
+  var list = ARCH.all().slice().sort(function (a, b) {
+    return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+  });
+  var curId = ARCH.currentId();
+
+  var html = '<div style="font-size:15px;font-weight:700;margin-bottom:14px;color:#8B4513">选择当前档案</div>';
+  if (!list.length) {
+    html += '<div style="font-size:13px;color:#aaa;margin-bottom:10px">还没有档案，先新建一个</div>';
+  } else {
+    list.forEach(function (p) {
+      var sub = p.birth
+        ? ((p.gender || '') + ' ' + p.birth.y + '-' + p.birth.m + '-' + p.birth.d)
+        : '未填生辰';
+      html += '<div class="arch-pick-row" onclick="archPickPerson(\'' + _escHtml(p.id) + '\')">'
+           +   '<div><div>' + _escHtml(p.name) + '</div>'
+           +   '<div class="apr-sub">' + _escHtml(sub) + '</div></div>'
+           +   (p.id === curId ? '<span class="apr-cur">当前</span>' : '')
+           + '</div>';
+    });
+  }
+  html += '<div class="arch-pick-new">'
+       +   '<input id="arch-new-name" placeholder="新建档案：输入姓名" maxlength="20">'
+       +   '<button onclick="archCreatePerson()">新建</button>'
+       + '</div>';
+
+  body.innerHTML = html;
+  modal.style.display = 'flex';
+  var inp = document.getElementById('arch-new-name');
+  if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') archCreatePerson(); });
+}
+
+function archPickPerson(id){
+  ARCH.setCurrent(id);
+  renderArchiveBar();
+  closeHistModal();
+  renderHistoryPage();
+}
+
+function archCreatePerson(){
+  var inp = document.getElementById('arch-new-name');
+  var name = inp ? inp.value.trim() : '';
+  if (!name) { alert('请输入姓名'); return; }
+  var p = ARCH.ensure(name);
+  ARCH.setCurrent(p.id);
+  renderArchiveBar();
+  closeHistModal();
+  renderHistoryPage();
+}
+
+// ═══ 初始化：迁移旧数据 + 渲染当前人 ═══
+function initArchives(){
+  if (!window.ARCH) return;
+  try {
+    ARCH.migrate();
+    ARCH.ensureCurrent();
+    renderArchiveBar();
+  } catch (e) { console.warn('[ARCH] 初始化失败', e); }
+}
+
 
 
 
@@ -4007,7 +4116,7 @@ function closeHistModal() {
     <div class="hist-page-hd">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <span class="bb-spacer"></span>
+      <span class="bb-spacer"></span><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
     <h2 data-i18n="hist_title">📋 测试历史记录</h2>
 
@@ -4049,7 +4158,7 @@ function closeHistModal() {
 
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <span class="bb-spacer"></span>
+      <span class="bb-spacer"></span><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
     <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
 
@@ -4312,7 +4421,8 @@ function closeHistModal() {
 
         
 
-      <script src="js/bazi-core.js"></script>
+      <script src="js/archive-store.js"></script>
+<script src="js/bazi-core.js"></script><script src="js/bazi-core.js"></script>
 <script src="js/bazi-children-v3.js"></script><script src="js/bazi-time-dimension.js"></script>
 
 <script src="js/bazi-init.js"></script>
@@ -4324,6 +4434,9 @@ function closeHistModal() {
 
 
 <script src="js/bazi-analysis.js"></script>
+<script>
+try { if (window.initArchives) initArchives(); } catch (e) { console.warn("[ARCH] init", e); }
+</script>
 
 <!-- ═══ 底部导航 ═══ -->
 <div id="bottom-nav">
