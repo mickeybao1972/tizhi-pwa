@@ -139,6 +139,35 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   border-left:3px solid #8B4513;padding-left:8px}
 .arch-kv{font-size:12px;color:var(--tl);line-height:1.9}
 .arch-kv b{color:var(--txt);font-weight:600}
+/* ===== 人员列表（档案主页） ===== */
+.prow{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:10px}
+.prow-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.prow-name{font-size:16px;font-weight:700;color:var(--txt)}
+.prow-meta{font-size:12px;color:var(--tl)}
+.prow-cur{font-size:10px;color:#8B4513;background:#8B451315;border:1px solid #8B451330;padding:2px 7px;border-radius:9px;margin-left:auto}
+.pmods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pmod{border:1px solid var(--brd);border-radius:10px;padding:9px 8px;cursor:pointer;text-align:center;background:#fff;transition:background .15s,border-color .15s;min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.pmod:hover{background:#f7f3ec;border-color:#d9c9b5}
+.pmod-ico{font-size:16px;line-height:1}
+.pmod-label{font-size:10px;color:var(--tl)}
+.pmod-val{font-size:12px;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pmod-val.empty{color:#bbb;font-weight:400}
+.prow-ft{display:flex;gap:8px;margin-top:10px}
+.prow-ft button{flex:1;font-size:12px;padding:7px 10px;border-radius:8px;border:1px solid var(--brd);background:#fff;color:#8B4513;cursor:pointer;font-family:inherit}
+.prow-ft button:hover{background:#8B451315}
+.prow-ft .pbtn-main{background:#8B4513;color:#fff;border-color:#8B4513}
+.prow-ft .pbtn-main:hover{background:#74400f}
+/* ===== 综合报告 ===== */
+.rpt-hd{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #8B4513}
+.rpt-name{font-size:22px;font-weight:700;color:#5D2E0A}
+.rpt-sub{font-size:12px;color:var(--tl);margin-top:4px}
+.rpt-sec{margin:16px 0}
+.rpt-sec h4{font-size:13px;color:#8B4513;margin:0 0 8px;border-left:3px solid #8B4513;padding-left:8px}
+.rpt-line{font-size:13px;color:var(--txt);line-height:1.9}
+.rpt-line b{color:#8B4513;font-weight:600}
+.rpt-tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:10px;margin:2px 4px 2px 0}
+.rpt-foot{margin-top:18px;padding-top:10px;border-top:1px dashed var(--brd);font-size:11px;color:#aaa;text-align:center}
+
 
 .hist-card { background:var(--card); border-radius:var(--r); padding:14px; box-shadow:0 2px 8px rgba(0,0,0,0.05); position:relative; transition:transform .15s,box-shadow .15s; }
 
@@ -3832,6 +3861,134 @@ function togglePerson(id){
   el.classList.toggle('open');
 }
 
+// ═══ 档案主页：人员列表 + 三模块入口 + 综合报告 ═══
+var GAN_WX = { '甲':'木','乙':'木','丙':'火','丁':'火','戊':'土','己':'土','庚':'金','辛':'金','壬':'水','癸':'水' };
+
+// 命理一句话：日主五行 + 纳音
+function _destinyLabel(p){
+  var b = p && p.bazi;
+  if (!b) return '';
+  var r = b.result || {};
+  var gan = r.dayGan || (r.pillars && r.pillars[2] && r.pillars[2][0]) || '';
+  var wx = GAN_WX[gan] || '';
+  var ny = (r.naYin && r.naYin[2]) || '';
+  if (wx) return gan + wx + '命' + (ny ? '（' + ny + '）' : '');
+  return ny || (b.eightchar || '');
+}
+
+// 最近一条体质 / DISC
+function _latest(p, key){
+  var arr = (p && p[key]) || [];
+  if (!arr.length) return null;
+  return arr.slice().sort(function (a, b) { return (+b.id || 0) - (+a.id || 0); })[0];
+}
+
+// 点模块格子：有记录就打开详情，没有就进对应模块
+function openPersonModule(pid, kind){
+  var p = window.ARCH ? ARCH.get(pid) : null;
+  if (!p) return;
+  if (kind === 'bazi') {
+    if (p.bazi) { openBaziPerson(pid); }
+    else { ARCH.setCurrent(pid); showModule('bz'); }
+    return;
+  }
+  if (kind === 'tcm') {
+    var t = _latest(p, 'tcm');
+    if (t) { showTCMRecordDetail(t.id); }
+    else { ARCH.setCurrent(pid); showModule('th'); }
+    return;
+  }
+  if (kind === 'disc') {
+    var d = _latest(p, 'disc');
+    if (d) { showDiscRecordDetail(d.id); }
+    else { ARCH.setCurrent(pid); showModule('di'); }
+    return;
+  }
+}
+
+// 生成某个人的综合报告
+function showPersonReport(pid){
+  var p = window.ARCH ? ARCH.get(pid) : null;
+  if (!p) return;
+  var modal = document.getElementById('hist-modal');
+  var body = document.getElementById('hist-modal-body');
+  if (!modal || !body) return;
+
+  var b = p.bazi || {};
+  var r = b.result || {};
+  var t = _latest(p, 'tcm');
+  var d = _latest(p, 'disc');
+
+  var birth = p.birth
+    ? (p.birth.y + '-' + p.birth.m + '-' + p.birth.d + ' ' +
+       String(p.birth.h == null ? '' : p.birth.h).padStart(2, '0') + ':' +
+       String(p.birth.mi || 0).padStart(2, '0') + (p.birth.loc ? ' ' + p.birth.loc : ''))
+    : '未填';
+
+  var h = '';
+  h += '<div class="rpt-hd">'
+     +   '<div class="rpt-name">' + _escHtml(p.name) + '</div>'
+     +   '<div class="rpt-sub">' + _escHtml((p.gender || '-') + ' · ' + birth) + '</div>'
+     + '</div>';
+
+  // 命理
+  h += '<div class="rpt-sec"><h4>🔮 命理</h4>';
+  if (b.eightchar) {
+    h += '<div class="rpt-line"><b>八字</b> ' + _escHtml(b.eightchar) + '</div>';
+    h += '<div class="rpt-line"><b>日主</b> ' + _escHtml(String(r.dayGan || '') + (GAN_WX[r.dayGan] || '') + '命') + '</div>';
+    if (r.naYin && r.naYin.length) h += '<div class="rpt-line"><b>纳音</b> ' + _escHtml(r.naYin.join(' / ')) + '</div>';
+    if (r.wuxingCount) {
+      var wx = ['木','火','土','金','水'].map(function(k){ return k + ' ' + (r.wuxingCount[k] === undefined ? (r.wuxingCount[{'木':'木','火':'火','土':'土','金':'金','水':'水'}[k]] || 0) : r.wuxingCount[k]); }).join('　');
+      h += '<div class="rpt-line"><b>五行</b> ' + _escHtml(wx) + '</div>';
+    }
+    if (r.main && r.main.name) h += '<div class="rpt-line"><b>主星象</b> ' + _escHtml(r.main.name) + (r.main.pct ? '（' + r.main.pct + '%）' : '') + '</div>';
+    if (r.vice && r.vice.name) h += '<div class="rpt-line"><b>副星象</b> ' + _escHtml(r.vice.name) + (r.vice.pct ? '（' + r.vice.pct + '%）' : '') + '</div>';
+  } else {
+    h += '<div class="rpt-line" style="color:#bbb">尚未排盘</div>';
+  }
+  h += '</div>';
+
+  // 体质
+  h += '<div class="rpt-sec"><h4>🌿 体质</h4>';
+  if (t) {
+    h += '<div class="rpt-line"><b>结论</b> ' + _escHtml(t.result || '-') + (t.resultType ? '（' + _escHtml(t.resultType) + '）' : '') + '</div>';
+    if (t.description) h += '<div class="rpt-line" style="font-size:12px;color:var(--tl)">' + _escHtml(t.description) + '</div>';
+    if (t.scores) {
+      var top = Object.keys(t.scores).map(function(k){ return [k, t.scores[k]]; })
+        .sort(function(a, b){ return b[1] - a[1]; }).slice(0, 3);
+      h += '<div style="margin-top:6px">' + top.map(function(x){
+        return '<span class="rpt-tag" style="background:#6B9E7A18;color:#4A7C59">' + _escHtml(x[0] + ' ' + x[1]) + '</span>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="rpt-line" style="font-size:11px;color:#aaa">测评时间：' + _escHtml(t.date || '-') + '</div>';
+  } else {
+    h += '<div class="rpt-line" style="color:#bbb">尚无体质测评</div>';
+  }
+  h += '</div>';
+
+  // 性格
+  h += '<div class="rpt-sec"><h4>🐯 性格</h4>';
+  if (d) {
+    h += '<div class="rpt-line"><b>类型</b> ' + _escHtml((d.discEmoji || '') + ' ' + (d.discSubLabel || '-')) + '</div>';
+    if (d.discDesc) h += '<div class="rpt-line" style="font-size:12px;color:var(--tl)">' + _escHtml(d.discDesc) + '</div>';
+    if (d.discScores) {
+      var cs = ['D','I','S','C'].map(function(k){
+        return '<span class="rpt-tag" style="background:#8B451315;color:#8B4513">' + k + ' ' + (d.discScores[k] || 0) + '</span>';
+      }).join('');
+      h += '<div style="margin-top:6px">' + cs + '</div>';
+    }
+    h += '<div class="rpt-line" style="font-size:11px;color:#aaa">测评时间：' + _escHtml(d.date || '-') + '</div>';
+  } else {
+    h += '<div class="rpt-line" style="color:#bbb">尚无性格测评</div>';
+  }
+  h += '</div>';
+
+  h += '<div class="rpt-foot">综合报告 · 生成于 ' + new Date().toLocaleString('zh-CN') + '</div>';
+
+  body.innerHTML = h;
+  modal.style.display = 'flex';
+}
+
 function renderHistoryPage(){
   var container = document.getElementById('hist-all-list');
   if (!container) return;
@@ -3846,72 +4003,47 @@ function renderHistoryPage(){
   var curId = ARCH.currentId();
 
   if (!list.length) {
-    container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--tl);font-size:14px">' +
-      '还没有档案。去「🔮 命理」排一次盘，或点下方按钮新建。</div>' +
-      '<div style="text-align:center;margin-top:6px"><button class="back-btn" onclick="openPersonPicker()">＋ 新建档案</button></div>';
+    container.innerHTML = '<div style="text-align:center;padding:36px;color:var(--tl);font-size:14px">还没有档案<br>去「🔮 命理」排一次盘，或新建一个</div>'
+      + '<div style="text-align:center;margin-top:8px"><button class="back-btn" onclick="openPersonPicker()">＋ 新建档案</button></div>';
     return;
   }
 
   container.innerHTML = list.map(function (p) {
-    var b = p.bazi, birth = '';
-    if (p.birth) {
-      birth = (p.gender || '') + ' · ' + p.birth.y + '-' + p.birth.m + '-' + p.birth.d + ' ' +
-              String(p.birth.h == null ? '' : p.birth.h).padStart(2, '0') + ':' +
-              String(p.birth.mi || 0).padStart(2, '0');
-    } else if (b) {
-      birth = (b.g || '') + ' · ' + (b.y || '') + '-' + (b.m || '') + '-' + (b.d || '');
+    var birth = p.birth
+      ? (p.birth.y + '-' + p.birth.m + '-' + p.birth.d + ' ' +
+         String(p.birth.h == null ? '' : p.birth.h).padStart(2, '0') + ':' +
+         String(p.birth.mi || 0).padStart(2, '0'))
+      : '未填生辰';
+
+    var t = _latest(p, 'tcm');
+    var d = _latest(p, 'disc');
+    var destiny = _destinyLabel(p);
+
+    function cell(kind, ico, label, val) {
+      var empty = !val;
+      return '<div class="pmod" onclick="openPersonModule(\'' + _escHtml(p.id) + '\',\'' + kind + '\')">'
+           +   '<div class="pmod-ico">' + ico + '</div>'
+           +   '<div class="pmod-label">' + label + '</div>'
+           +   '<div class="pmod-val' + (empty ? ' empty' : '') + '">' + _escHtml(val || '暂无') + '</div>'
+           + '</div>';
     }
-    var gz = b ? (b.eightchar || (b.result && b.result.bazi) || '') : '';
-    var isCur = (p.id === curId);
 
-    var tcmRows = (p.tcm || []).slice().sort(function (x, y) { return (+y.id || 0) - (+x.id || 0); })
-      .map(function (r) {
-        return '<div class="person-row" onclick="showTCMRecordDetail(' + r.id + ')">'
-             +   '<span class="pr-tag" style="background:#6B9E7A18;color:#4A7C59">🌿 体质</span>'
-             +   '<span class="pr-main">' + _escHtml(r.result || '') + '</span>'
-             +   '<span class="pr-date">' + _escHtml((r.date || '').split(' ')[0]) + '</span>'
-             + '</div>';
-      }).join('');
-
-    var discRows = (p.disc || []).slice().sort(function (x, y) { return (+y.id || 0) - (+x.id || 0); })
-      .map(function (r) {
-        var col = r.discColor || '#8B6914';
-        return '<div class="person-row" onclick="showDiscRecordDetail(' + r.id + ')">'
-             +   '<span class="pr-tag" style="background:' + _escHtml(col) + '18;color:' + _escHtml(col) + '">' +
-                   _escHtml(r.discEmoji || '🐯') + ' DISC</span>'
-             +   '<span class="pr-main">' + _escHtml(r.discSubLabel || '') + '</span>'
-             +   '<span class="pr-date">' + _escHtml((r.date || '').split(' ')[0]) + '</span>'
-             + '</div>';
-      }).join('');
-
-    var baziBlock = gz
-      ? '<div class="arch-sec-title">🔮 命理</div>'
-        + '<div class="arch-kv"><b>八字</b> ' + _escHtml(gz) + '</div>'
-        + '<div style="margin-top:8px"><button class="back-btn" style="font-size:12px;padding:5px 12px" onclick="openBaziPerson(\'' + _escHtml(p.id) + '\')">看盘 ›</button></div>'
-      : '<div class="arch-sec-title">🔮 命理</div>'
-        + '<div class="arch-kv" style="color:#bbb">尚未排盘</div>'
-        + '<div style="margin-top:8px"><button class="back-btn" style="font-size:12px;padding:5px 12px" onclick="showModule(\'bz\')">去排盘</button></div>';
-
-    var curTag = isCur
-      ? '<span class="person-go">当前 ›</span>'
-      : '<span class="person-go" style="background:#eee;color:#888" onclick="event.stopPropagation();ARCH.setCurrent(\'' + _escHtml(p.id) + '\');renderHistoryPage()">设为当前</span>';
-
-    return '<div class="person-card">'
-         +   '<div class="person-head" onclick="togglePerson(\'' + _escHtml(p.id) + '\')">'
-         +     '<div class="person-avatar" style="background:#8B451320;color:#8B4513">' + (isCur ? '👤' : '🙂') + '</div>'
-         +     '<div class="person-info">'
-         +       '<div class="person-name">' + _escHtml(p.name) + '</div>'
-         +       '<div class="person-sub">' + _escHtml(birth || '未填生辰') + '</div>'
-         +       (gz ? '<div class="person-gz">' + _escHtml(gz) + '</div>' : '')
-         +     '</div>'
-         +     curTag
+    return '<div class="prow">'
+         +   '<div class="prow-hd">'
+         +     '<span class="prow-name">' + _escHtml(p.name) + '</span>'
+         +     '<span class="prow-meta">' + _escHtml((p.gender || '-') + ' · ' + birth) + '</span>'
+         +     (p.id === curId ? '<span class="prow-cur">当前</span>' : '')
          +   '</div>'
-         +   '<div class="arch-expand" id="arch-exp-' + _escHtml(p.id) + '">'
-         +     baziBlock
-         +     '<div class="arch-sec-title">🌿 体质测评（' + (p.tcm || []).length + '）</div>'
-         +     (tcmRows || '<div class="person-empty">暂无</div>')
-         +     '<div class="arch-sec-title">🐯 DISC（' + (p.disc || []).length + '）</div>'
-         +     (discRows || '<div class="person-empty">暂无</div>')
+         +   '<div class="pmods">'
+         +     cell('tcm',  '🌿', '体质', t ? (t.result || '') : '')
+         +     cell('disc', '🐯', '性格', d ? (d.discSubLabel || d.discType || '') : '')
+         +     cell('bazi', '🔮', '命理', destiny)
+         +   '</div>'
+         +   '<div class="prow-ft">'
+         +     (p.id === curId
+                 ? '<button disabled style="opacity:.5">✓ 当前档案</button>'
+                 : '<button onclick="ARCH.setCurrent(\'' + _escHtml(p.id) + '\');renderArchiveBar();renderHistoryPage()">设为当前</button>')
+         +     '<button class="pbtn-main" onclick="showPersonReport(\'' + _escHtml(p.id) + '\')">📄 综合报告</button>'
          +   '</div>'
          + '</div>';
   }).join('');
