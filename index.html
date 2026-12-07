@@ -2697,6 +2697,8 @@ function showModule(mod){
   } else if(pageMap[mod]){
     var pg=document.getElementById(pageMap[mod]);
     if(pg){pg.classList.add('active');pg.style.display='flex'}
+    // 进入性格模块时重置到封面子页，否则上次残留的内联 display 会让它白屏
+    if(mod==='di' && typeof discShowCover==='function'){discShowCover()}
   }
   if(navMap[mod]){
     var nb=document.getElementById(navMap[mod]);
@@ -3253,12 +3255,20 @@ function startDISC(){
 function backToHome(){
   var d = document.getElementById('pDISC');
   if (d) d.classList.remove('active');
-  ['disc-page-cover','disc-page-test','disc-page-report'].forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) el.style.display = 'none';
-  });
+  // 不再把 DISC 子页设成内联 display:none —— 父容器隐藏已足够，
+  // 设内联 none 会盖过 CSS 的 .page.active .pageDISC{display:flex}，导致下次进入白屏
   showModule('home');
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ═══ DISC 性格模块：重置到封面子页（进入模块时调用）═══
+function discShowCover(){
+  var c = document.getElementById('disc-page-cover');
+  var t = document.getElementById('disc-page-test');
+  var r = document.getElementById('disc-page-report');
+  if (c) c.style.display = 'flex';
+  if (t) t.style.display = 'none';
+  if (r) r.style.display = 'none';
 }
 
 // ═══ 体质测评：从报告/答题回到测评封面 ═══
