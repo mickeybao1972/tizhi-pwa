@@ -2316,9 +2316,10 @@ function restoreLastUser() {
 
 function getUserInfo() {
 
+  var _curName = (window.ARCH && ARCH.current()) ? ARCH.current().name : '';
   return {
 
-    name: document.getElementById('uf-name')?.value?.trim() || '匿名',
+    name: document.getElementById('uf-name')?.value?.trim() || _curName || '匿名',
 
     gender: document.getElementById('uf-gender')?.value || '-',
 
@@ -2330,6 +2331,22 @@ function getUserInfo() {
 
   };
 
+}
+
+// ═══ 体质表单 ↔ 当前档案：进入「身体」时预填，避免重复输入 ═══
+function syncConstitutionFormFromArchive(){
+  if (!window.ARCH) return;
+  var p = ARCH.current();
+  if (!p) return;
+  var n  = document.getElementById('uf-name');
+  var g  = document.getElementById('uf-gender');
+  var a  = document.getElementById('uf-age');
+  if (n && !n.value && p.name && p.name !== '未命名') n.value = p.name;
+  if (g && (!g.value) && p.gender) g.value = p.gender;
+  if (a && !a.value && p.birth && p.birth.y) {
+    var age = new Date().getFullYear() - p.birth.y;
+    if (age > 0 && age < 130) a.value = age;
+  }
 }
 
 // 取“当前这个人”的姓名：命理表单 > 当前用户 > 体质表单 > 匿名
@@ -2442,11 +2459,13 @@ function saveRecord(judgeResult, scores) {
 
   localStorage.setItem(DB_KEY, JSON.stringify(records));
 
-  // 同步写入统一档案（以人归档）
+  // 同步写入统一档案（以人归档），并把这个人设为当前档案
   try {
     if (window.ARCH) {
       var _uname = (record.user && record.user.name) || record.name || '未命名';
-      ARCH.addTcmByName(_uname, record);
+      var _person = ARCH.ensure(_uname, { gender: record.user && record.user.gender });
+      ARCH.addTcm(_person.id, record);
+      ARCH.setCurrent(_person.id);
       renderArchiveBar();
     }
   } catch (e) { console.warn('[ARCH] 体质写入失败', e); }
@@ -2503,10 +2522,13 @@ function saveDiscRecord(judge, scores, chameleonScore) {
 
   localStorage.setItem(DISC_DB_KEY, JSON.stringify(records));
 
-  // 同步写入统一档案
+  // 同步写入统一档案，并把这个人设为当前档案
   try {
     if (window.ARCH) {
-      ARCH.addDiscByName(record.name || (typeof getActivePersonName === 'function' ? getActivePersonName() : '未命名'), record);
+      var _dname = record.name || (typeof getActivePersonName === 'function' ? getActivePersonName() : '未命名');
+      var _dperson = ARCH.ensure(_dname);
+      ARCH.addDisc(_dperson.id, record);
+      ARCH.setCurrent(_dperson.id);
       renderArchiveBar();
     }
   } catch (e) { console.warn('[ARCH] DISC 写入失败', e); }
@@ -2773,6 +2795,10 @@ function showModule(mod){
     if(pg){pg.classList.add('active');pg.style.display='flex'}
     // 进入性格模块时重置到封面子页，否则上次残留的内联 display 会让它白屏
     if(mod==='di' && typeof discShowCover==='function'){discShowCover()}
+    // 档案页：进入即按人渲染
+    if(mod==='ar' && typeof renderHistoryPage==='function'){renderHistoryPage()}
+    // 体质：进入时把当前档案预填进表单
+    if(mod==='th' && typeof syncConstitutionFormFromArchive==='function'){syncConstitutionFormFromArchive()}
   }
   if(navMap[mod]){
     var nb=document.getElementById(navMap[mod]);
@@ -3325,15 +3351,8 @@ function startDISC(){
 
 
 
-// ═══ 统一返回首页（任何子页面都可调用，带空值保护）═══
-function backToHome(){
-  var d = document.getElementById('pDISC');
-  if (d) d.classList.remove('active');
-  // 不再把 DISC 子页设成内联 display:none —— 父容器隐藏已足够，
-  // 设内联 none 会盖过 CSS 的 .page.active .pageDISC{display:flex}，导致下次进入白屏
-  showModule('home');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+// ═══ 统一返回首页（任何子页面都可调用）═══
+function backToHome(){ showModule('home'); }
 
 // ═══ DISC 性格模块：重置到封面子页（进入模块时调用）═══
 function discShowCover(){
@@ -3353,8 +3372,8 @@ function showCover(){
   if (cs) cs.style.display = 'flex';
   if (rs) rs.style.display = 'none';
   if (p0) p0.classList.remove('showing-report');
-  show('p0');
-  window.scrollTo({top:0,behavior:'smooth'});
+  showModule('th');                      // 统一入口：负责 display / active / 导航高亮 / 表单预填
+  if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
 }
 
 
@@ -3779,19 +3798,8 @@ function discRestart(){
 
 // === 历史记录全屏页 ===
 
-function showHistoryPage() {
-
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-
-  const hp = document.getElementById('p-history');
-
-  hp.classList.add('active');
-
-  hp.classList.remove('showing-report');
-
-  renderHistoryPage();
-
-}
+// 档案页入口统一走 showModule，避免自己操作 DOM 导致 display 与 active 不一致
+function showHistoryPage() { showModule('ar'); }
 
 
 
