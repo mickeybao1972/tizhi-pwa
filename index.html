@@ -101,6 +101,22 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 #hist-all-list { width:100%; max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
 
+.person-card { background:var(--card); border-radius:var(--r); padding:14px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+.person-head { display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px dashed var(--brd); cursor:pointer; }
+.person-head:hover .person-name { color:#8B4513; }
+.person-avatar { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.person-info { flex:1; min-width:0; }
+.person-name { font-size:15px; font-weight:700; color:var(--txt); transition:color .15s; }
+.person-sub { font-size:11px; color:var(--tl); margin-top:3px; }
+.person-gz { font-size:11px; color:#8B4513; margin-top:2px; }
+.person-go { font-size:11px; color:#8B4513; background:#8B451315; padding:4px 10px; border-radius:10px; white-space:nowrap; }
+.person-row { display:flex; align-items:center; gap:8px; padding:9px 0 9px 2px; border-bottom:1px solid #f5f1ea; font-size:12px; cursor:pointer; }
+.person-row:last-child { border-bottom:none; }
+.person-row:hover .pr-main { color:var(--p); }
+.pr-tag { font-size:11px; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+.pr-main { flex:1; color:var(--txt); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pr-date { font-size:11px; color:#aaa; white-space:nowrap; }
+.person-empty { padding:14px 0 4px; text-align:center; font-size:12px; color:#bbb; }
 .hist-card { background:var(--card); border-radius:var(--r); padding:14px; box-shadow:0 2px 8px rgba(0,0,0,0.05); position:relative; transition:transform .15s,box-shadow .15s; }
 
 .hist-card:active { transform:scale(.98); }
@@ -2293,6 +2309,24 @@ function getUserInfo() {
 
 }
 
+// 取“当前这个人”的姓名：命理表单 > 当前用户 > 体质表单 > 匿名
+// 档案按姓名归并，所以 DISC 这类没有表单的测评也要能记到人头上
+function getActivePersonName() {
+  try {
+    var bz = document.getElementById('bz-name');
+    if (bz && bz.value && bz.value.trim()) return bz.value.trim();
+  } catch (e) {}
+  try {
+    if (typeof currentUser !== 'undefined' && currentUser && currentUser.name &&
+        currentUser.name !== '匿名') return currentUser.name;
+  } catch (e) {}
+  try {
+    var uf = document.getElementById('uf-name');
+    if (uf && uf.value && uf.value.trim()) return uf.value.trim();
+  } catch (e) {}
+  return '匿名';
+}
+
 
 
 // ═══ 云端同步配置 ═══
@@ -2410,6 +2444,8 @@ function saveDiscRecord(judge, scores, chameleonScore) {
     date: new Date().toLocaleString('zh-CN'),
 
     kind: 'disc',
+
+    name: getActivePersonName(),
 
     discType: mainType.short,
 
@@ -3721,124 +3757,125 @@ function showHistoryPage() {
 
 
 
-function renderHistoryPage() {
+// ═══ 档案：以命理档案（人）为基准；体质/DISC 记录按姓名归到各人名下 ═══
+function _loadBaziArchives(){
+  return new Promise(function(resolve){
+    try {
+      if (typeof BZ_USE_API !== 'undefined' && BZ_USE_API && typeof BZ_API_BASE !== 'undefined') {
+        fetch(BZ_API_BASE + '/archives')
+          .then(function(r){ return r.json(); })
+          .then(function(d){ resolve((d && d.archives) || []); })
+          .catch(function(){ resolve(typeof _lsReadAll === 'function' ? _lsReadAll() : []); });
+      } else {
+        resolve(typeof _lsReadAll === 'function' ? _lsReadAll() : []);
+      }
+    } catch (e) { resolve([]); }
+  });
+}
 
-  const tcm = getRecords().slice(0, 20);
+// 进入命理页并加载某个人的盘（不用重新输入生辰）
+function openBaziPerson(id){
+  if (!id) return;
+  showModule('bz');
+  if (typeof loadBaziRecord === 'function') loadBaziRecord(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
-  const disc = getDiscRecords().slice(0, 20);
+function _escHtml(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 
+async function renderHistoryPage(){
+  var container = document.getElementById('hist-all-list');
+  if (!container) return;
+  container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--tl);font-size:14px">加载中…</div>';
 
+  var bazi = await _loadBaziArchives();
+  var tcm  = (typeof getRecords === 'function') ? getRecords() : [];
+  var disc = (typeof getDiscRecords === 'function') ? getDiscRecords() : [];
 
-  // 合并按时间排序
-
-  const all = [
-
-    ...tcm.map(r => ({...r, _sort: new Date(r.date)})),
-
-    ...disc.map(r => ({...r, _sort: new Date(r.date)}))
-
-  ].sort((a,b) => b._sort - a._sort);
-
-
-
-  const container = document.getElementById('hist-all-list');
-
-  if (all.length === 0) {
-
-    container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--tl);font-size:14px">'+i18nPick('hist_empty')+'</div>';
-
-    return;
-
+  var people = new Map();
+  function person(n){
+    var k = String(n == null ? '' : n).trim() || '未命名';
+    if (!people.has(k)) people.set(k, { name: k, bazi: null, tcm: [], disc: [], latest: 0 });
+    return people.get(k);
   }
 
+  bazi.forEach(function(b){
+    if (!b) return;
+    var p = person(b.name);
+    if (!p.bazi) p.bazi = b;
+    var t = Date.parse(b.updated_at || b.created_at || '') || 0;
+    if (t > p.latest) p.latest = t;
+  });
+  tcm.forEach(function(r){
+    var p = person((r.user && r.user.name) || r.name);
+    p.tcm.push(r);
+    if (+r.id > p.latest) p.latest = +r.id;
+  });
+  disc.forEach(function(r){
+    var p = person(r.name || (r.user && r.user.name));
+    p.disc.push(r);
+    if (+r.id > p.latest) p.latest = +r.id;
+  });
 
+  var list = Array.from(people.values()).sort(function(a, b){ return b.latest - a.latest; });
+  if (!list.length){
+    container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--tl);font-size:14px">' + i18nPick('hist_empty') + '</div>';
+    return;
+  }
 
-  container.innerHTML = all.map(r => {
-
-    if (r.kind === 'disc') {
-
-      const scores = r.discScores;
-
-      return `
-
-        <div class="hist-card hist-disc-card" onclick="loadBaziRecord('${r.id}')">
-
-          <div class="hist-card-left">
-
-            <div class="hist-card-icon" style="background:${r.discColor}20;color:${r.discColor}">${r.discEmoji}</div>
-
-            <div class="hist-card-meta">
-
-              <div class="hist-card-type" style="color:${r.discColor}">${r.discSubLabel}</div>
-
-              <div class="hist-card-date">${r.date.split(' ')[0]}</div>
-
-            </div>
-
-          </div>
-
-          <div class="hist-card-right">
-
-            <div class="hist-disc-bars">
-
-              ${['D','I','S','C'].map(k => `
-
-                <div class="hist-db-row">
-
-                  <span class="hist-db-label">${k}</span>
-
-                  <div class="hist-db-bar"><div style="width:${(scores[k]/30)*100}%;background:${k==='D'?'#E67E22':k==='I'?'#27AE60':k==='S'?'#2980B9':'#8E44AD'}"></div></div>
-
-                  <span class="hist-db-val">${scores[k]}</span>
-
-                </div>
-
-              `).join('')}
-
-            </div>
-
-          </div>
-
-          <button class="hist-del-btn" onclick="event.stopPropagation();deleteDiscRecord(${r.id})" title="删除">✕</button>
-
-        </div>`;
-
+  container.innerHTML = list.map(function(p){
+    var b = p.bazi, head;
+    if (b){
+      var birth = (b.g || '') + ' · ' + (b.y || '') + '-' + (b.m || '') + '-' + (b.d || '') + ' ' +
+                  String(b.h == null ? '' : b.h).padStart(2, '0') + ':' +
+                  String(b.mi || 0).padStart(2, '0');
+      var gz = b.eightchar || (b.result && b.result.bazi) || '';
+      head = '<div class="person-head" onclick="openBaziPerson(\'' + _escHtml(b.id) + '\')">'
+           +   '<div class="person-avatar" style="background:#8B451320;color:#8B4513">🔮</div>'
+           +   '<div class="person-info">'
+           +     '<div class="person-name">' + _escHtml(p.name) + '</div>'
+           +     '<div class="person-sub">' + _escHtml(birth) + '</div>'
+           +     (gz ? '<div class="person-gz">' + _escHtml(gz) + '</div>' : '')
+           +   '</div>'
+           +   '<span class="person-go">看盘 ›</span>'
+           + '</div>';
     } else {
-
-      const badge = r.resultType === '平和质' ? '#6B9E7A' : '#C49A6C';
-
-      return `
-
-        <div class="hist-card hist-tcm-card" onclick="showTCMRecordDetail(${r.id})">
-
-          <div class="hist-card-left">
-
-            <div class="hist-card-icon" style="background:#6B9E7A20;color:#4A7C59">🌿</div>
-
-            <div class="hist-card-meta">
-
-              <div class="hist-card-type" style="color:#4A7C59">${r.result}</div>
-
-              <div class="hist-card-date">${r.date.split(' ')[0]}</div>
-
-            </div>
-
-          </div>
-
-          <div class="hist-card-right">
-
-            <div class="hist-tcm-tags">${Object.entries(r.scores||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v]) => `<span style="background:#6B9E7A15;color:#4A7C59;font-size:11px;padding:2px 7px;border-radius:10px">${k} ${v}</span>`).join('')}</div>
-
-          </div>
-
-          <button class="hist-del-btn" onclick="event.stopPropagation();deleteRecord(${r.id})" title="删除">✕</button>
-
-        </div>`;
-
+      head = '<div class="person-head" style="cursor:default">'
+           +   '<div class="person-avatar" style="background:#eee;color:#999">👤</div>'
+           +   '<div class="person-info">'
+           +     '<div class="person-name">' + _escHtml(p.name) + '</div>'
+           +     '<div class="person-sub">无命理档案</div>'
+           +   '</div>'
+           +   '<button class="back-btn" style="font-size:11px;padding:4px 10px" onclick="showModule(\'bz\')">去排盘</button>'
+           + '</div>';
     }
 
-  }).join('');
+    var rows = '';
+    p.tcm.slice().sort(function(x, y){ return (+y.id || 0) - (+x.id || 0); }).forEach(function(r){
+      rows += '<div class="person-row" onclick="showTCMRecordDetail(' + r.id + ')">'
+           +   '<span class="pr-tag" style="background:#6B9E7A18;color:#4A7C59">🌿 体质</span>'
+           +   '<span class="pr-main">' + _escHtml(r.result || '') + '</span>'
+           +   '<span class="pr-date">' + _escHtml((r.date || '').split(' ')[0]) + '</span>'
+           +   '<button class="hist-del-btn" style="position:static;margin-left:6px" onclick="event.stopPropagation();deleteRecord(' + r.id + ')">✕</button>'
+           + '</div>';
+    });
+    p.disc.slice().sort(function(x, y){ return (+y.id || 0) - (+x.id || 0); }).forEach(function(r){
+      var col = r.discColor || '#8B6914';
+      rows += '<div class="person-row" onclick="showDiscRecordDetail(' + r.id + ')">'
+           +   '<span class="pr-tag" style="background:' + _escHtml(col) + '18;color:' + _escHtml(col) + '">' + _escHtml(r.discEmoji || '🐯') + ' DISC</span>'
+           +   '<span class="pr-main">' + _escHtml(r.discSubLabel || '') + '</span>'
+           +   '<span class="pr-date">' + _escHtml((r.date || '').split(' ')[0]) + '</span>'
+           +   '<button class="hist-del-btn" style="position:static;margin-left:6px" onclick="event.stopPropagation();deleteDiscRecord(' + r.id + ')">✕</button>'
+           + '</div>';
+    });
+    if (!rows) rows = '<div class="person-empty">暂无体质 / DISC 记录</div>';
 
+    return '<div class="person-card">' + head + rows + '</div>';
+  }).join('');
 }
 
 
