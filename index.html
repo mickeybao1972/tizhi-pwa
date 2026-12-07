@@ -4224,15 +4224,8 @@ function closeHistModal() {
 
     </div>
 
-    <div style="background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
-
-      <h3 style="font-size:13px;color:#8B4513;margin:0 0 8px;border-left:3px solid #8B4513;padding-left:8px">📂 历史存档</h3>
-
-      <div id="bz-storage-path" style="font-size:10px;color:#999;margin-bottom:4px">档案存储路径：加载中...</div>
-
-      <div id="bz-history-list" style="font-size:12px;color:#666"></div>
-
-    </div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="bzSaveNow()" style="flex:1;background:#8B4513;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;cursor:pointer">💾 存档</button><button onclick="bzExportAll()" style="flex:1;background:#1565c0;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;cursor:pointer">📤 导出</button><label style="flex:1;background:#2e7d32;color:#fff;border-radius:6px;padding:6px;font-size:12px;cursor:pointer;text-align:center;display:inline-block">📥 导入<input type="file" accept=".json,application/json" onchange="bzImportFromFile(event)" style="display:none"></label><button onclick="bzImportFromText()" style="flex:1;background:#6a1b9a;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;cursor:pointer">📝 粘贴</button></div><div id="bz-storage-msg" style="margin-top:6px;font-size:11px;color:#888"></div>
+    <!-- 命理页不再维护自己的存档列表：档案统一在「📋 档案」里按人管理 -->
+    <div style="display:flex;gap:6px;margin-top:8px"><button onclick="bzSaveNow()" style="flex:1;background:#8B4513;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;cursor:pointer">💾 存入当前档案</button><button onclick="bzExportAll()" style="flex:1;background:#1565c0;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;cursor:pointer">📤 导出</button><label style="flex:1;background:#2e7d32;color:#fff;border-radius:6px;padding:6px;font-size:12px;cursor:pointer;text-align:center;display:inline-block">📥 导入<input type="file" accept=".json,application/json" onchange="bzImportFromFile(event)" style="display:none"></label><button onclick="bzImportFromText()" style="flex:1;background:#6a1b9a;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;cursor:pointer">📝 粘贴</button></div><div id="bz-storage-msg" style="margin-top:6px;font-size:11px;color:#888"></div>
 
     
 
