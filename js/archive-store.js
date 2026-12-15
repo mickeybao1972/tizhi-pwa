@@ -175,6 +175,44 @@
       return ARCH.addDisc(p.id, rec);
     },
 
+    /* ---------- 聚合读取（模块读路径统一走这里） ---------- */
+    allTcm: function () {
+      var out = [];
+      read().forEach(function (p) { (p.tcm || []).forEach(function (r) { out.push(r); }); });
+      return out.sort(function (a, b) { return (+b.id || 0) - (+a.id || 0); });
+    },
+    allDisc: function () {
+      var out = [];
+      read().forEach(function (p) { (p.disc || []).forEach(function (r) { out.push(r); }); });
+      return out.sort(function (a, b) { return (+b.id || 0) - (+a.id || 0); });
+    },
+
+    /* ---------- 按记录 id 删除（跨人） ---------- */
+    removeTcm: function (id) {
+      var arr = read(), changed = false;
+      arr.forEach(function (p) {
+        if (!p.tcm) return;
+        var before = p.tcm.length;
+        p.tcm = p.tcm.filter(function (r) { return String(r.id) !== String(id); });
+        if (p.tcm.length !== before) changed = true;
+      });
+      if (changed) write(arr);
+      return changed;
+    },
+    removeDisc: function (id) {
+      var arr = read(), changed = false;
+      arr.forEach(function (p) {
+        if (!p.disc) return;
+        var before = p.disc.length;
+        p.disc = p.disc.filter(function (r) { return String(r.id) !== String(id); });
+        if (p.disc.length !== before) changed = true;
+      });
+      if (changed) write(arr);
+      return changed;
+    },
+    clearTcm: function () { var arr = read(); arr.forEach(function (p) { p.tcm = []; }); write(arr); },
+    clearDisc: function () { var arr = read(); arr.forEach(function (p) { p.disc = []; }); write(arr); },
+
     /* ---------- 迁移旧数据 ---------- */
     migrate: function (force) {
       if (!force && localStorage.getItem(MIGRATED) === '1') return { skipped: true };
