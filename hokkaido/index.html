@@ -213,6 +213,35 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
 .small-poem p{font-family:var(--script);font-size:21px;line-height:1.8;color:#f0e8d8;margin:10px 0 0}
 .youth-close{font-family:var(--script);font-size:17px;color:#d8c9ad;margin-top:36px}
 
+/* ---------- behind ---------- */
+.behind{background:var(--deep);color:#f0ebe0;padding:86px 0 78px;position:relative;overflow:hidden}
+.behind::after{content:"家";position:absolute;right:-20px;bottom:-110px;font-family:var(--serif);font-size:360px;line-height:1;color:rgba(255,255,255,.045);pointer-events:none}
+.behind .container{position:relative;z-index:1}
+.behind-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:54px;align-items:start}
+.behind .eyebrow{color:rgba(255,255,255,.5)}
+.behind h2{font-family:var(--serif);font-size:clamp(34px,4vw,46px);font-weight:600;letter-spacing:.08em;margin:6px 0 8px;color:#fff}
+.behind-sub{font-family:var(--script);font-size:17px;color:rgba(255,255,255,.68);margin:0 0 18px}
+.behind .lead{font-size:18px;line-height:2;color:#f1e9da;margin:0 0 14px}
+.behind p{font-size:14px;line-height:2;color:rgba(255,255,255,.72);margin:0 0 12px}
+.behind .pullquote{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.behind .pullquote p{font-family:var(--script);font-size:21px;line-height:1.7;color:#f1e9da;margin:0}
+.behind .pullquote footer{color:rgba(255,255,255,.45);margin-top:8px}
+.behind-side{display:flex;flex-direction:column;gap:14px;padding-top:22px}
+.behind-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);padding:20px 22px;display:flex;flex-direction:column;gap:4px}
+.behind-tag{font-family:var(--num);font-size:10px;letter-spacing:.2em;color:#c7a76b}
+.behind-card b{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.06em;color:#fff}
+.behind-card small{font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+
+/* ---------- daily poems ---------- */
+.daily{margin-top:54px;padding-top:38px;border-top:1px solid var(--line)}
+.daily .section-head{margin-bottom:26px}
+.daily-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.daily-card{background:var(--paper-2);border:1px solid var(--line);padding:26px 24px 24px;display:flex;flex-direction:column}
+.daily-tag{font-family:var(--num);font-size:9px;letter-spacing:.18em;color:var(--red);margin-bottom:12px}
+.daily-card h4{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:0 0 12px}
+.daily-card p{font-family:var(--serif);font-size:16px;line-height:2;margin:0;color:var(--ink)}
+.daily-note{margin:20px 0 0;font-family:var(--script);font-size:16px;color:var(--muted)}
+
 /* ---------- next ---------- */
 .next{margin-top:70px;background:var(--deep);color:#f0ebe0;padding:80px 0 74px;position:relative;overflow:hidden}
 .next::before{content:"❄";position:absolute;right:-30px;top:-60px;font-size:320px;line-height:1;color:rgba(255,255,255,.035);font-family:var(--serif)}
@@ -253,6 +282,10 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
   .poem-grid{grid-template-columns:1fr 1fr}
   .youth-grid{grid-template-columns:1fr}
   .youth-side{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding-left:0;padding-top:24px}
+  .behind-grid{grid-template-columns:1fr;gap:30px}
+  .behind-side{flex-direction:row;flex-wrap:wrap;padding-top:0}
+  .behind-card{flex:1;min-width:220px}
+  .daily-grid{grid-template-columns:1fr 1fr}
   .intro-cols{grid-template-columns:1fr;gap:8px}
   .route-line{grid-template-columns:repeat(4,1fr);row-gap:26px}
   .stop:nth-child(4)::before{left:50%}
@@ -280,6 +313,12 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
   .poem-grid{grid-template-columns:1fr}
   .youth{padding:28px 22px 30px}
   .youth-poem p{font-size:17px}
+  .behind{padding:66px 0 56px}
+  .behind-side{flex-direction:column}
+  .daily{padding-top:30px}
+  .daily-grid{grid-template-columns:1fr}
+  .daily-card{padding:22px 20px}
+  .daily-card p{font-size:15px}
   .route-line{grid-template-columns:repeat(3,1fr)}
   .next-list li{grid-template-columns:1fr;gap:6px}
   .foot-meta{text-align:left}
@@ -666,6 +705,45 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
   </div>
 </article>
 
+<!-- ================= BEHIND ================= -->
+<section class="behind" id="behind">
+  <div class="container">
+    <div class="behind-grid">
+      <div>
+        <span class="eyebrow">THE ONES BEHIND THE SNOW</span>
+        <h2>送行的人</h2>
+        <p class="behind-sub">雪道之外，四个大人</p>
+        <p class="lead">12月16日凌晨，Mickey 和 Mary 把 Tom 送到浦东机场。送完机，Mary 一个人坐公交回去——来回奔波，只为了送这一程。</p>
+        <p>James 的爸爸妈妈 Ricky 和茹蓝，把这八天的酒店、交通和一路的转场提前排好。旅行只有八天，准备却很长。</p>
+        <p>四个大人没有上雪道。他们把牵挂拆成一条条消息、一张张预订、一次次“到了说一声”，把浓浓的爱，铺在两个少年的脚下。</p>
+        <blockquote class="pullquote">
+          <p>“孩子的第一次远行，也是四个大人的一次放手。”</p>
+          <footer>写给 Mickey、Mary、Ricky 与 茹蓝</footer>
+        </blockquote>
+        <p class="note-line" style="margin-top:16px;color:rgba(255,255,255,.55)">照片里没有他们，但每一张照片里都有他们。</p>
+      </div>
+      <div class="behind-side">
+        <div class="behind-card">
+          <span class="behind-tag">送机</span>
+          <b>Mickey &amp; Mary</b>
+          <small>Tom 的爸爸妈妈</small>
+        </div>
+        <div class="behind-card">
+          <span class="behind-tag">排程</span>
+          <b>Ricky &amp; 茹蓝</b>
+          <small>James 的爸爸妈妈</small>
+        </div>
+        <div class="behind-card">
+          <span class="behind-tag">James 的爸爸</span>
+          <b>超级奶爸</b>
+          <small>Ricky</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- ================= POEMS ================= -->
 <section class="poems" id="poems">
   <div class="container">
@@ -736,6 +814,32 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
           <p class="youth-close">青春醉美，恰在出发时。</p>
         </div>
       </div>
+    </div>
+
+    <div class="daily" id="daily">
+      <div class="section-head">
+        <span class="eyebrow">ONE POEM A DAY</span>
+        <h2>每日一诗</h2>
+        <p>一天一首，给这八天留一行诗。第 1–3 天先放在这里；后面的，等每天滑完再续。</p>
+      </div>
+      <div class="daily-grid">
+        <article class="daily-card">
+          <div class="daily-tag">DAY 01 · 12.16</div>
+          <h4>落地</h4>
+          <p>四点十分，上海还睡在灯里，<br>行李箱滚过安静的小区。<br>八点半，云层之上，<br>两个少年把“独立”二字<br>偷偷写进登机牌。<br>十一点二十九，雪落在新千岁，<br>他们第一次，自己接住了冬天。</p>
+        </article>
+        <article class="daily-card">
+          <div class="daily-tag">DAY 02 · 12.17</div>
+          <h4>小樽的灯</h4>
+          <p>小樽的雪，把运河写成一条省略号，<br>把海写成灰蓝。<br>九张照片拍不完一个家，<br>只把灯留着——<br>窗外是零下的街，<br>窗内是两个正在长大的少年。</p>
+        </article>
+        <article class="daily-card">
+          <div class="daily-tag">DAY 03 · 12.18</div>
+          <h4>第一趟</h4>
+          <p>缆车把雪场慢慢抬高，<br>雪板把午后滑成一道弧。<br>“第一趟结束。”<br>“雪票有点亏，但是安全第一。”<br>“过瘾。第一天得收敛一点。”<br>等了一年的汉堡，在傍晚冒着热气。<br>20:25，新住处的灯亮了：<br>房间很小，世界很大。</p>
+        </article>
+      </div>
+      <p class="daily-note">12.19 起，等每天滑完，再续一首。</p>
     </div>
   </div>
 </section>
