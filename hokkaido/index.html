@@ -292,6 +292,7 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
 .atlas-flight span{font-family:var(--num);font-size:9px;letter-spacing:.2em;color:#c7a76b}
 .atlas-flight b{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.06em;color:#fff}
 .atlas-flight small{font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+.atlas-progress{font-family:var(--num);font-size:10px;letter-spacing:.08em;color:#f0c08a;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;margin:0}
 .atlas-legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:11.5px;letter-spacing:.04em;color:rgba(255,255,255,.72)}
 .atlas-legend span{display:flex;align-items:center;gap:8px}
 .atlas-legend i.line{display:inline-block;width:26px;height:3px;border-radius:2px}
@@ -307,6 +308,9 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
 .atlas-list li.now{color:#fff}
 .atlas-list li.now span{color:#f0c08a}
 .atlas-list li.now p{font-weight:600}
+.atlas-list li.upcoming{color:#fff}
+.atlas-list li.upcoming span{color:#f0c08a}
+.atlas-list li.upcoming p{font-weight:600}
 .atlas-credit{margin:0;font-size:9.5px;line-height:1.75;letter-spacing:.02em;color:rgba(255,255,255,.34)}
 .atlas-credit a{color:rgba(255,255,255,.48);text-decoration:underline;text-underline-offset:2px}
 .hk-map .now-ring{animation:mapPulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -525,6 +529,7 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
           <b>上海 ⇄ 新千岁</b>
           <small>12.16 去程 · 12.23 回程</small>
         </div>
+        <p class="atlas-progress">D1–D4 已走过 · 下一站 D5 旭川</p>
         <div class="atlas-legend">
           <span><i class="line done"></i>已经走过</span>
           <span><i class="line plan"></i>接下来</span>
@@ -533,8 +538,8 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
         <ol class="atlas-list">
           <li class="done"><span>D1</span><p>新千岁 → 札幌</p></li>
           <li class="done"><span>D2</span><p>札幌 → 小樽</p></li>
-          <li class="now"><span>D3–4</span><p>小樽 → 二世古 · 俱知安</p></li>
-          <li><span>D5</span><p>二世古 → 旭川</p></li>
+          <li class="done"><span>D3–4</span><p>小樽 → 二世古 · 俱知安</p></li>
+          <li class="upcoming"><span>D5</span><p>二世古 → 旭川</p></li>
           <li><span>D6</span><p>旭川 ↔ 美瑛</p></li>
           <li><span>D7</span><p>旭川 → 札幌</p></li>
           <li><span>D8</span><p>札幌 → 新千岁 → 上海</p></li>
