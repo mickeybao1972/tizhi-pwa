@@ -134,11 +134,6 @@ a{color:inherit}
 .pullquote{margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
 .pullquote p{font-family:var(--script);font-size:21px;line-height:1.7;margin:0;color:var(--ink)}
 .pullquote footer{margin-top:7px;font-size:11px;letter-spacing:.14em;color:var(--muted)}
-.day-stats{display:grid;grid-template-columns:repeat(5,1fr);margin:22px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-2)}
-.day-stats div{padding:12px 4px;text-align:center;border-right:1px solid var(--line-2)}
-.day-stats div:last-child{border-right:0}
-.day-stats b{display:block;font-family:var(--num);font-size:21px;line-height:1.1;color:var(--deep)}
-.day-stats span{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.08em;color:var(--muted)}
 
 /* gallery */
 .masonry{columns:2;column-gap:20px}
@@ -147,6 +142,27 @@ a{color:inherit}
 .old-photos figure{margin:0}
 .old-photos .ph{aspect-ratio:4/5;border-width:4px;box-shadow:0 10px 24px rgba(23,35,49,.12)}
 .old-photos .ph img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- ski data report ---------- */
+.datareport{padding:82px 0 70px;border-top:1px solid var(--line);background:var(--paper-2)}
+.dr-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:44px;align-items:start;margin-top:30px}
+.dr-card{background:var(--deep);color:#f3eee3;padding:28px 26px 24px}
+.dr-card .eyebrow{color:rgba(255,255,255,.42)}
+.dr-card h3{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.08em;color:#fff;margin:6px 0 20px}
+.dr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.13)}
+.dr-stat{background:var(--deep);padding:16px 8px 14px;text-align:center}
+.dr-stat b{display:block;font-family:var(--num);font-size:26px;line-height:1.05;color:#fff}
+.dr-stat span{display:block;margin-top:5px;font-size:8.5px;letter-spacing:.04em;color:rgba(255,255,255,.55)}
+.dr-card p{margin:16px 0 0;font-size:11px;line-height:1.85;color:rgba(255,255,255,.65)}
+.dr-copy h3{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.08em;color:var(--ink);margin:0 0 10px}
+.dr-copy h3:not(:first-child){margin-top:26px}
+.dr-copy ol{margin:0;padding-left:1.3em}
+.dr-copy ol li{font-size:13px;line-height:1.85;color:#3b464e;margin-bottom:7px}
+.dr-copy ul{list-style:none;margin:0;padding:0}
+.dr-copy ul li{font-size:12.5px;line-height:1.85;color:#3b464e;margin-bottom:8px;padding-left:14px;position:relative}
+.dr-copy ul li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;background:var(--gold);border-radius:50%}
+.dr-quote{margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line);font-family:var(--script);font-size:18px;line-height:1.75;color:var(--ink)}
+.dr-by{margin:8px 0 0;font-size:11px;letter-spacing:.1em;color:var(--muted)}
 figure{margin:0}
 .ph{position:relative;overflow:hidden;background:#d8d3c7;border:6px solid #fff;box-shadow:0 14px 34px rgba(23,35,49,.13)}
 .ph img{width:100%;height:auto;cursor:zoom-in;transition:transform .7s ease}
@@ -323,6 +339,7 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
   .container{padding:0 26px}
   .cover-inner{padding:26px 26px 26px}
   .day-body{grid-template-columns:1fr;gap:34px}
+  .dr-grid{grid-template-columns:1fr;gap:30px}
   .roomhead{grid-template-columns:1fr;gap:12px;align-items:start}
   .progress-panel{grid-template-columns:1fr}
   .progress-art{min-height:300px}
@@ -360,7 +377,8 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
   .stat:last-child{border-bottom:0}
   .masonry{columns:1}
   .old-photos{grid-template-columns:repeat(2,1fr)}
-  .day-stats{grid-template-columns:repeat(3,1fr)}
+  .dr-card{padding:22px 18px}
+  .dr-quote{font-size:16px}
   .roomgrid{grid-template-columns:1fr 1fr}
   .quote-grid{grid-template-columns:1fr}
   .poem-grid{grid-template-columns:1fr}
@@ -884,13 +902,6 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
         <span class="eyebrow">16:15 — 22:24 · 收工、汉堡与下一站</span>
         <h3 class="subhead">雪没停过</h3>
         <p class="lead">16:15，Tom 说：“收工吃饭去。” “手套都结冰了。” “还想滑，但是体力不支持了。” “安全第一。” 16:59，滑呗记录发进群里：13 趟、5 小时 31 分、29 公里、累计落差 5670 米、最高时速 52 公里。爸爸一条条拆开看：“不是随便划两圈打卡，是实打实刷了大半天。”</p>
-        <div class="day-stats" aria-label="Tom 的滑呗记录">
-          <div><b>13</b><span>滑行趟数</span></div>
-          <div><b>5:31</b><span>滑行时长</span></div>
-          <div><b>29</b><span>滑行里程 km</span></div>
-          <div><b>5670</b><span>累计落差 m</span></div>
-          <div><b>52</b><span>最高时速 km/h</span></div>
-        </div>
         <ul class="timeline">
           <li><time>16:15</time><div><span class="say">“收工吃饭去。”</span><span class="who">Tom</span></div></li>
           <li><time>16:16</time><div><span class="say">“手套都结冰了。”</span><span class="who">Tom</span></div></li>
@@ -921,6 +932,48 @@ figcaption b{font-family:var(--script);font-weight:500;font-size:14px;color:var(
     </div>
   </div>
 </article>
+
+<!-- ================= SKI DATA ================= -->
+<section class="datareport" id="datareport">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">NISEKO UNITED · 12.19</span>
+      <h2>滑呗记录</h2>
+      <p>这是二世谷 Niseko United 的滑呗记录。数据拆解与建议来自群聊。</p>
+    </div>
+    <div class="dr-grid">
+      <div class="dr-card">
+        <span class="eyebrow">DATA BREAKDOWN</span>
+        <h3>数据拆解</h3>
+        <div class="dr-stats">
+          <div class="dr-stat"><b>13</b><span>滑行趟数</span></div>
+          <div class="dr-stat"><b>5:31</b><span>记录时长</span></div>
+          <div class="dr-stat"><b>29 km</b><span>滑行里程</span></div>
+          <div class="dr-stat"><b>5670 m</b><span>累计落差</span></div>
+          <div class="dr-stat"><b>30°</b><span>最大坡度 · 58%</span></div>
+          <div class="dr-stat"><b>52</b><span>最高瞬时速度 km/h</span></div>
+        </div>
+        <p>记录时长 5 小时 31 分（包含排队坐缆车、休息，不是全程都在滑）。</p>
+        <p>累计滑行落差 5670 m（二世谷整座山单趟完整落差约 900–1000 m，多次换不同雪道，这个数字很合理）。</p>
+      </div>
+      <div class="dr-copy">
+        <h3>水平怎么看</h3>
+        <ol>
+          <li>最高时速 52 km/h：属于扎实的进阶休闲滑手区间，不是新手冲出来的速度，也不是竞速选手那种七八十以上。</li>
+          <li>13 趟、29 km、5 个半小时：不是随便划两圈打卡，是实打实刷了大半天，二世谷雪道很长，来回串四个雪场很耗体力。</li>
+          <li>30° 的最大坡度：已经摸到很陡的黑钻级坡面，能控速滑下来，不是硬冲。</li>
+        </ol>
+        <h3>两个小提醒</h3>
+        <ul>
+          <li>GPS 数据有误差：树林里、缆车段偶尔会飘，最高速度只能当参考，不能直接当考级依据。</li>
+          <li>速度不等于全部实力：二世谷最值钱的是粉雪、树区，能在深粉里流畅转弯，比单纯冲 60 km/h 更见功底。</li>
+        </ul>
+        <blockquote class="dr-quote">滑呗累计 352 km、第 728 天记录，说明是长期在滑，不是一次性玩票。整体看，底子很好，往国际教练体系的方向练完全有基础。</blockquote>
+        <p class="dr-by">—— 爸爸 · 12.19 21:51</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= BEHIND ================= -->
 <section class="behind" id="behind">
