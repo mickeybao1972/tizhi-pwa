@@ -94,10 +94,90 @@
     },
 
     remove: function (id) {
-      var arr = read().filter(function (x) { return x.id !== id; });
+      var arr = read();
+      var p = null;
+      for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { p = arr[i]; break; }
+      arr = arr.filter(function (x) { return x.id !== id; });
       write(arr);
+      // 同时清理旧存储里的副本，避免删除后又被回退读取出来
+      if (p) {
+        try {
+          var tid = {};
+          (p.tcm || []).forEach(function (r) { tid[String(r.id)] = 1; });
+          var t = readLegacy(LEGACY.tcm).filter(function (r) { return !tid[String(r.id)]; });
+          localStorage.setItem(LEGACY.tcm, JSON.stringify(t));
+          var did = {};
+          (p.disc || []).forEach(function (r) { did[String(r.id)] = 1; });
+          var d = readLegacy(LEGACY.disc).filter(function (r) { return !did[String(r.id)]; });
+          localStorage.setItem(LEGACY.disc, JSON.stringify(d));
+          if (p.bazi && p.bazi.id) {
+            var b = readLegacy(LEGACY.bazi).filter(function (r) { return String(r.id) !== String(p.bazi.id); });
+            localStorage.setItem(LEGACY.bazi, JSON.stringify(b));
+          }
+        } catch (e) {}
+      }
       if (ARCH.currentId() === id) ARCH.setCurrent('');
       return arr;
+    },
+
+    // 改名（同步更新记录里内嵌的姓名与旧存储副本）
+    rename: function (id, newName) {
+      var nn = normName(newName);
+      var arr = read(), p = null;
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i].id === id) p = arr[i];
+        else if (arr[i].name === nn) return { error: '已存在同名档案：' + nn };
+      }
+      if (!p) return { error: '档案不存在' };
+      var oldName = p.name;
+      if (nn === oldName) return { ok: true, person: p };
+      p.name = nn;
+      (p.tcm || []).forEach(function (r) { if (r.user) r.user.name = nn; else r.name = nn; });
+      (p.disc || []).forEach(function (r) { r.name = nn; });
+      if (p.bazi) p.bazi.name = nn;
+      p.updated_at = nowISO();
+      write(arr);
+      try {
+        var tid = {};
+        (p.tcm || []).forEach(function (r) { tid[String(r.id)] = 1; });
+        var t = readLegacy(LEGACY.tcm);
+        t.forEach(function (r) { if (tid[String(r.id)]) { if (!r.user) r.user = {}; r.user.name = nn; } });
+        localStorage.setItem(LEGACY.tcm, JSON.stringify(t));
+        var did = {};
+        (p.disc || []).forEach(function (r) { did[String(r.id)] = 1; });
+        var d = readLegacy(LEGACY.disc);
+        d.forEach(function (r) { if (did[String(r.id)]) r.name = nn; });
+        localStorage.setItem(LEGACY.disc, JSON.stringify(d));
+        var b = readLegacy(LEGACY.bazi);
+        b.forEach(function (r) {
+          if ((p.bazi && p.bazi.id && String(r.id) === String(p.bazi.id)) || r.name === oldName) r.name = nn;
+        });
+        localStorage.setItem(LEGACY.bazi, JSON.stringify(b));
+      } catch (e) {}
+      return { ok: true, person: p };
+    },
+
+    // 本地 API 模式下，把此前只迁入了概要的命理档案补成完整记录
+    hydrateBazi: function () {
+      try {
+        if (!(typeof BZ_USE_API !== 'undefined' && BZ_USE_API && typeof fetch === 'function' && typeof BZ_API_BASE === 'string')) return;
+        var need = read().filter(function (p) { return p.bazi && p.bazi.id && !p.bazi.eightchar; });
+        if (!need.length) return;
+        need.forEach(function (p) {
+          fetch(BZ_API_BASE + '/archive/' + encodeURIComponent(p.bazi.id))
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (!d || !d.success || !d.archive) return;
+              var cur = ARCH.get(p.id); if (!cur) return;
+              var rec = d.archive;
+              if (!rec.id) rec.id = p.bazi.id;
+              cur.bazi = rec;
+              ARCH._applyBazi(cur, rec);
+              if (typeof renderHistoryPage === 'function') renderHistoryPage();
+            })
+            .catch(function () {});
+        });
+      } catch (e) {}
     },
 
     /* ---------- 当前人 ---------- */
@@ -254,11 +334,25 @@
           fetch(BZ_API_BASE + '/archives')
             .then(function (r) { return r.json(); })
             .then(function (d) {
-              (d.archives || []).forEach(function (r) {
-                var p = ARCH.ensure(r.name);
-                if (!p.bazi) { ARCH._applyBazi(p, r); added.bazi++; }
+              var list = d.archives || [];
+              return Promise.all(list.map(function (a) {
+                return fetch(BZ_API_BASE + '/archive/' + encodeURIComponent(a.id))
+                  .then(function (x) { return x.json(); })
+                  .then(function (dd) {
+                    if (dd && dd.success && dd.archive) {
+                      if (!dd.archive.id) dd.archive.id = a.id;
+                      return dd.archive;
+                    }
+                    return a;
+                  })
+                  .catch(function () { return a; });
+              })).then(function (fulls) {
+                fulls.forEach(function (r) {
+                  var p = ARCH.ensure(r.name);
+                  if (!p.bazi) { ARCH._applyBazi(p, r); added.bazi++; }
+                });
+                done();
               });
-              done();
             })
             .catch(done);
           return added;

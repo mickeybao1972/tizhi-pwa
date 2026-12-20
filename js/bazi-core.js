@@ -798,7 +798,16 @@ function saveBaziRecordAuto(){
 
       .then(function(data){
 
-        if(data.success){ console.log('[Archive] Saved:', data.id); renderBaziHistory(); }
+        if(data.success){
+          try {
+            if (window.ARCH) {
+              var _p = ARCH.byName(name);
+              if (_p && _p.bazi) { _p.bazi.id = data.id; ARCH.save(_p); }
+            }
+          } catch (_e) {}
+          console.log('[Archive] Saved:', data.id);
+          renderBaziHistory();
+        }
 
         else { console.error('[Archive] Save failed:', data.error); }
 
@@ -809,6 +818,13 @@ function saveBaziRecordAuto(){
   } else {
 
     var id = _lsUpsert(rec);
+
+    try {
+      if (window.ARCH) {
+        var _p2 = ARCH.byName(name);
+        if (_p2 && _p2.bazi) { _p2.bazi.id = id; ARCH.save(_p2); }
+      }
+    } catch (_e) {}
 
     console.log('[Archive] Saved:', id);
 

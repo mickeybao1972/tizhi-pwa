@@ -959,6 +959,14 @@ async function genReport(){
 
   const record = saveRecord(j, S);
 
+  // 报告标注：这条结果归到了谁的档案
+  try {
+    var _ra = document.getElementById('report-archive');
+    if (_ra) _ra.textContent = record && record.user && record.user.name
+      ? ('📁 已存入档案：' + record.user.name)
+      : '';
+  } catch (e) {}
+
   renderReportHistory();
 
   
@@ -1195,6 +1203,14 @@ function showReportFromRecord(record){
 
   renderReportUI(record.scores, j);
 
+  // 报告标注：记录归属的人
+  try {
+    var _ra2 = document.getElementById('report-archive');
+    if (_ra2) _ra2.textContent = record && record.user && record.user.name
+      ? ('📁 记录归属：' + record.user.name)
+      : '';
+  } catch (e) {}
+
   document.getElementById('cover-section').style.display='none';
 
   document.getElementById('report-section').style.display='block';
@@ -1306,9 +1322,10 @@ function syncConstitutionFormFromArchive(){
   var n  = document.getElementById('uf-name');
   var g  = document.getElementById('uf-gender');
   var a  = document.getElementById('uf-age');
-  if (n && !n.value && p.name && p.name !== '未命名') n.value = p.name;
-  if (g && (!g.value) && p.gender) g.value = p.gender;
-  if (a && !a.value && p.birth && p.birth.y) {
+  // 以「当前档案」为准覆盖，避免上一次测试留下的旧姓名把这次结果带到别人名下
+  if (n && p.name && p.name !== '未命名') n.value = p.name;
+  if (g && p.gender) g.value = p.gender;
+  if (a && p.birth && p.birth.y) {
     var age = new Date().getFullYear() - p.birth.y;
     if (age > 0 && age < 130) a.value = age;
   }
@@ -1503,8 +1520,9 @@ function saveDiscRecord(judge, scores, chameleonScore) {
 }
 
 function getDiscRecords() {
-  // 统一读路径：优先读统一档案（以人归档），无档案时才回落旧存储
+  // 迁移完成后统一档案就是唯一数据源（即使为空也不回退，避免删掉的记录复活）
   if (window.ARCH && typeof ARCH.allDisc === 'function') {
+    if (localStorage.getItem('archives_v2_migrated') === '1') return ARCH.allDisc();
     var a = ARCH.allDisc();
     if (a.length) return a;
   }
@@ -1523,8 +1541,9 @@ function deleteDiscRecord(id) {
 // 获取当前用户的记录（仅返回匹配 userId 的记录）
 
 function getRecords() {
-  // 统一读路径：优先读统一档案，无档案时才回落旧存储
+  // 迁移完成后统一档案就是唯一数据源（即使为空也不回退）
   if (window.ARCH && typeof ARCH.allTcm === 'function') {
+    if (localStorage.getItem('archives_v2_migrated') === '1') return ARCH.allTcm();
     var a = ARCH.allTcm();
     if (a.length) return a;
   }
@@ -1541,6 +1560,7 @@ function getRecords() {
 
 function getAllRecords() {
   if (window.ARCH && typeof ARCH.allTcm === 'function') {
+    if (localStorage.getItem('archives_v2_migrated') === '1') return ARCH.allTcm();
     var a = ARCH.allTcm();
     if (a.length) return a;
   }

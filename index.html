@@ -113,6 +113,15 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 .arch-pick-row:hover{background:#f5f1ea}
 .arch-pick-row .apr-sub{font-size:11px;color:var(--tl)}
 .arch-pick-row .apr-cur{font-size:11px;color:#8B4513;white-space:nowrap}
+.arch-pick-ops{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.arch-pick-btn{width:26px;height:26px;padding:0;border:1px solid var(--brd);border-radius:8px;background:#fff;
+  color:#8B4513;font-size:12px;line-height:1;cursor:pointer;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.arch-pick-btn:hover{background:#f5f1ea}
+.arch-pick-btn.del{color:#c62828}
+.arch-form-label{font-size:12px;color:var(--tl);margin:12px 0 4px}
+.arch-form-input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--brd);
+  border-radius:8px;font-family:inherit;font-size:13px;outline:none;background:#fff}
 .arch-pick-new{display:flex;gap:8px;margin-top:14px}
 .arch-pick-new input{flex:1;padding:9px 11px;border:1px solid var(--brd);border-radius:8px;
   font-family:inherit;font-size:13px;outline:none}
@@ -732,7 +741,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
       <span class="bb-spacer"></span>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
-    </div><div class="rhd"><h1 data-i18n="report_title">🧘 体质评估报告</h1><p data-i18n="report_sub">依据《中医体质分类与判定》国标运算</p><div id="sync-status" style="font-size:12px;color:var(--tl);margin-top:8px;opacity:0;transition:opacity 0.3s"></div></div>
+    </div><div class="rhd"><h1 data-i18n="report_title">🧘 体质评估报告</h1><p data-i18n="report_sub">依据《中医体质分类与判定》国标运算</p><div id="sync-status" style="font-size:12px;color:var(--tl);margin-top:8px;opacity:0;transition:opacity 0.3s"></div><div id="report-archive" style="font-size:12px;color:#8B4513;margin-top:6px"></div></div>
 
 
 
@@ -1214,6 +1223,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
     <h2 data-i18n="hist_title">📋 测试档案</h2>
 
       <p data-i18n="hist_keep">命理 · 体质 · 性格，三个模块各自归档</p>
+
+      <div style="margin-top:8px"><button class="back-btn" style="font-size:12px;padding:5px 14px" onclick="openPersonPicker()">⚙ 档案管理（新建 / 改名 / 删除）</button></div>
 
     </div>
 

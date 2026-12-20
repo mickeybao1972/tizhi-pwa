@@ -906,7 +906,8 @@ function openPersonPicker(){
   });
   var curId = ARCH.currentId();
 
-  var html = '<div style="font-size:15px;font-weight:700;margin-bottom:14px;color:#8B4513">选择当前档案</div>';
+  var html = '<div style="font-size:15px;font-weight:700;margin-bottom:4px;color:#8B4513">当前档案 · 管理</div>';
+  html += '<div style="font-size:11px;color:var(--tl);margin-bottom:12px">点击姓名切换当前档案；✎ 改名 / 改性别；✕ 删除档案（含其全部记录）</div>';
   if (!list.length) {
     html += '<div style="font-size:13px;color:#aaa;margin-bottom:10px">还没有档案，先新建一个</div>';
   } else {
@@ -917,7 +918,11 @@ function openPersonPicker(){
       html += '<div class="arch-pick-row" onclick="archPickPerson(\'' + _escHtml(p.id) + '\')">'
            +   '<div><div>' + _escHtml(p.name) + '</div>'
            +   '<div class="apr-sub">' + _escHtml(sub) + '</div></div>'
-           +   (p.id === curId ? '<span class="apr-cur">当前</span>' : '')
+           +   '<div class="arch-pick-ops">'
+           +     (p.id === curId ? '<span class="apr-cur">当前</span>' : '')
+           +     '<button class="arch-pick-btn" title="改名 / 改性别" onclick="event.stopPropagation();archEditPerson(\'' + _escHtml(p.id) + '\')">✎</button>'
+           +     '<button class="arch-pick-btn del" title="删除档案" onclick="event.stopPropagation();archDeletePerson(\'' + _escHtml(p.id) + '\')">✕</button>'
+           +   '</div>'
            + '</div>';
     });
   }
@@ -935,6 +940,7 @@ function openPersonPicker(){
 function archPickPerson(id){
   ARCH.setCurrent(id);
   renderArchiveBar();
+  if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
   closeHistModal();
   renderHistoryPage();
 }
@@ -946,8 +952,134 @@ function archCreatePerson(){
   var p = ARCH.ensure(name);
   ARCH.setCurrent(p.id);
   renderArchiveBar();
+  if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
   closeHistModal();
   renderHistoryPage();
+}
+
+// ═══ 档案管理：改名 / 改性别 ═══
+function archEditPerson(id){
+  if (!window.ARCH) return;
+  var p = ARCH.get(id); if (!p) return;
+  var modal = document.getElementById('hist-modal');
+  var body = document.getElementById('hist-modal-body');
+  if (!modal || !body) return;
+  var g = p.gender || '';
+  body.innerHTML =
+      '<div style="font-size:15px;font-weight:700;margin-bottom:4px;color:#8B4513">修改档案</div>'
+    + '<div style="font-size:11px;color:var(--tl);margin-bottom:12px">改名会同步到该人的体质 / DISC / 命理记录</div>'
+    + '<div class="arch-form-label">姓名</div>'
+    + '<input id="arch-edit-name" class="arch-form-input" maxlength="20" value="' + _escHtml(p.name) + '">'
+    + '<div class="arch-form-label">性别</div>'
+    + '<select id="arch-edit-gender" class="arch-form-input">'
+    +   '<option value="">未填</option><option value="男">男</option><option value="女">女</option>'
+    + '</select>'
+    + '<div style="display:flex;gap:8px;margin-top:16px">'
+    +   '<button onclick="archSavePerson(\'' + _escHtml(p.id) + '\')" style="flex:1;padding:10px;border:none;border-radius:8px;background:var(--p);color:#fff;font-size:13px;cursor:pointer;font-family:inherit">保存</button>'
+    +   '<button onclick="openPersonPicker()" style="flex:1;padding:10px;border:1px solid var(--brd);border-radius:8px;background:#fff;color:var(--tl);font-size:13px;cursor:pointer;font-family:inherit">取消</button>'
+    + '</div>'
+    + (p.bazi ? '<div style="margin-top:12px;text-align:center"><button onclick="archDeleteBaziOnly(\'' + _escHtml(p.id) + '\')" style="background:none;border:none;color:#c62828;font-size:12px;cursor:pointer;font-family:inherit">删除该人的命理档案</button></div>' : '');
+  modal.style.display = 'flex';
+  var sel = document.getElementById('arch-edit-gender');
+  if (sel) sel.value = g;
+  var inp = document.getElementById('arch-edit-name');
+  if (inp) { inp.focus(); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') archSavePerson(id); }); }
+}
+
+function archSavePerson(id){
+  if (!window.ARCH) return;
+  var nameEl = document.getElementById('arch-edit-name');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { alert('请输入姓名'); return; }
+  var gEl = document.getElementById('arch-edit-gender');
+  var gender = gEl ? gEl.value : '';
+  var res = ARCH.rename(id, name);
+  if (!res || res.error) { alert((res && res.error) || '保存失败'); return; }
+  var p = ARCH.get(id);
+  if (p && gender && p.gender !== gender) {
+    p.gender = gender;
+    (p.tcm || []).forEach(function (r) { if (r.user) r.user.gender = gender; });
+    if (p.bazi) p.bazi.g = gender;
+    ARCH.save(p);
+  }
+  // 本地 API 模式下同步磁盘命理档案的名字/性别（先取完整记录再写回，避免覆盖丢数据）
+  try {
+    if (p && p.bazi && p.bazi.id && typeof BZ_USE_API !== 'undefined' && BZ_USE_API &&
+        typeof fetch === 'function' && typeof BZ_API_BASE === 'string') {
+      fetch(BZ_API_BASE + '/archive/' + encodeURIComponent(p.bazi.id))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.success || !d.archive) return;
+          var a = d.archive;
+          a.name = p.name;
+          if (gender) a.g = gender;
+          return fetch(BZ_API_BASE + '/archive', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(a) });
+        })
+        .catch(function () {});
+    }
+  } catch (e) {}
+  renderArchiveBar();
+  if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
+  renderHistoryPage();
+  openPersonPicker();
+}
+
+// ═══ 档案管理：删除整个档案（连带记录） ═══
+function archDeleteBaziStorage(p){
+  if (!p || !p.bazi) return;
+  var rec = p.bazi;
+  var bid = rec.id;
+  try {
+    if (typeof _lsReadAll === 'function' && typeof _lsWriteAll === 'function') {
+      var arr = _lsReadAll().filter(function (r) {
+        if (bid && String(r.id) === String(bid)) return false;
+        if (!bid && r.name === rec.name && r.y == rec.y && r.m == rec.m && r.d == rec.d && r.h == rec.h && r.mi == rec.mi) return false;
+        return true;
+      });
+      _lsWriteAll(arr);
+    }
+  } catch (e) {}
+  try {
+    if (bid && typeof BZ_USE_API !== 'undefined' && BZ_USE_API &&
+        typeof fetch === 'function' && typeof BZ_API_BASE === 'string') {
+      fetch(BZ_API_BASE + '/archive/' + encodeURIComponent(bid), { method: 'DELETE' }).catch(function () {});
+    }
+  } catch (e) {}
+}
+
+function archDeletePerson(id){
+  if (!window.ARCH) return;
+  var p = ARCH.get(id); if (!p) return;
+  var n1 = (p.tcm || []).length, n2 = (p.disc || []).length;
+  var msg = '删除档案「' + p.name + '」？\n将同时删除体质记录 ' + n1 + ' 条、DISC 记录 ' + n2 + ' 条'
+          + (p.bazi ? '、命理档案 1 份' : '') + '，删除后不可恢复。';
+  if (!confirm(msg)) return;
+  archDeleteBaziStorage(p);
+  // 旧存储里的 tcm/disc 副本由 ARCH.remove 内部清理
+  ARCH.remove(id);
+  if (!ARCH.current()) {
+    var rest = ARCH.all().slice().sort(function (a, b) {
+      return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+    });
+    if (rest.length) ARCH.setCurrent(rest[0].id);
+  }
+  renderArchiveBar();
+  if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
+  renderHistoryPage();
+  openPersonPicker();
+}
+
+// ═══ 档案管理：只删除命理档案（保留体质/DISC） ═══
+function archDeleteBaziOnly(id){
+  if (!window.ARCH) return;
+  var p = ARCH.get(id); if (!p || !p.bazi) return;
+  if (!confirm('删除「' + p.name + '」的命理档案？体质 / DISC 记录不受影响。')) return;
+  archDeleteBaziStorage(p);
+  p.bazi = null;
+  ARCH.save(p);
+  renderArchiveBar();
+  renderHistoryPage();
+  openPersonPicker();
 }
 
 // ═══ 初始化：迁移旧数据 + 渲染当前人 ═══
@@ -956,6 +1088,7 @@ function initArchives(){
   try {
     ARCH.migrate();
     ARCH.ensureCurrent();
+    if (typeof ARCH.hydrateBazi === 'function') ARCH.hydrateBazi();
     renderArchiveBar();
   } catch (e) { console.warn('[ARCH] 初始化失败', e); }
 }
@@ -1007,6 +1140,10 @@ function showDiscRecordDetail(id) {
 
       `).join('')}
 
+    </div>
+
+    <div style="text-align:center;margin-top:4px">
+      <button onclick="if(confirm('删除这条 DISC 记录？')){deleteDiscRecord(${r.id});closeHistModal();}" style="background:none;border:none;color:#c62828;font-size:12px;cursor:pointer;font-family:inherit">删除这条记录</button>
     </div>
 
   `;
@@ -1063,6 +1200,10 @@ function showTCMRecordDetail(id) {
 
       `).join('')}
 
+    </div>
+
+    <div style="text-align:center;margin-top:4px">
+      <button onclick="if(confirm('删除这条体质记录？')){deleteRecord(${r.id});closeHistModal();}" style="background:none;border:none;color:#c62828;font-size:12px;cursor:pointer;font-family:inherit">删除这条记录</button>
     </div>
 
   `;
