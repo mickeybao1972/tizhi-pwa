@@ -101,22 +101,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 #hist-all-list { width:100%; max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
 
-.person-card { background:var(--card); border-radius:var(--r); padding:14px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
-.person-head { display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px dashed var(--brd); cursor:pointer; }
-.person-head:hover .person-name { color:#8B4513; }
-.person-avatar { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
-.person-info { flex:1; min-width:0; }
-.person-name { font-size:15px; font-weight:700; color:var(--txt); transition:color .15s; }
-.person-sub { font-size:11px; color:var(--tl); margin-top:3px; }
-.person-gz { font-size:11px; color:#8B4513; margin-top:2px; }
-.person-go { font-size:11px; color:#8B4513; background:#8B451315; padding:4px 10px; border-radius:10px; white-space:nowrap; }
-.person-row { display:flex; align-items:center; gap:8px; padding:9px 0 9px 2px; border-bottom:1px solid #f5f1ea; font-size:12px; cursor:pointer; }
-.person-row:last-child { border-bottom:none; }
-.person-row:hover .pr-main { color:var(--p); }
-.pr-tag { font-size:11px; padding:2px 8px; border-radius:10px; white-space:nowrap; }
-.pr-main { flex:1; color:var(--txt); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.pr-date { font-size:11px; color:#aaa; white-space:nowrap; }
-.person-empty { padding:14px 0 4px; text-align:center; font-size:12px; color:#bbb; }
+
 /* ===== 统一档案：当前人 chip + 选择器 ===== */
 .arch-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#8B4513;
   background:#8B451315;border:1px solid #8B451330;padding:5px 12px;border-radius:14px;
@@ -133,30 +118,31 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   font-family:inherit;font-size:13px;outline:none}
 .arch-pick-new button{padding:9px 16px;border:none;border-radius:8px;background:var(--p);
   color:#fff;font-size:13px;cursor:pointer;font-family:inherit}
-.arch-expand{display:none;padding-top:12px}
-.arch-expand.open{display:block}
-.arch-sec-title{font-size:12px;font-weight:700;color:#8B4513;margin:14px 0 6px;
-  border-left:3px solid #8B4513;padding-left:8px}
-.arch-kv{font-size:12px;color:var(--tl);line-height:1.9}
-.arch-kv b{color:var(--txt);font-weight:600}
-/* ===== 人员列表（档案主页） ===== */
-.prow{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:10px}
-.prow-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.prow-name{font-size:16px;font-weight:700;color:var(--txt)}
-.prow-meta{font-size:12px;color:var(--tl)}
-.prow-cur{font-size:10px;color:#8B4513;background:#8B451315;border:1px solid #8B451330;padding:2px 7px;border-radius:9px;margin-left:auto}
-.pmods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pmod{border:1px solid var(--brd);border-radius:10px;padding:9px 8px;cursor:pointer;text-align:center;background:#fff;transition:background .15s,border-color .15s;min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:3px}
-.pmod:hover{background:#f7f3ec;border-color:#d9c9b5}
-.pmod-ico{font-size:16px;line-height:1}
-.pmod-label{font-size:10px;color:var(--tl)}
-.pmod-val{font-size:12px;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pmod-val.empty{color:#bbb;font-weight:400}
-.prow-ft{display:flex;gap:8px;margin-top:10px}
-.prow-ft button{flex:1;font-size:12px;padding:7px 10px;border-radius:8px;border:1px solid var(--brd);background:#fff;color:#8B4513;cursor:pointer;font-family:inherit}
-.prow-ft button:hover{background:#8B451315}
-.prow-ft .pbtn-main{background:#8B4513;color:#fff;border-color:#8B4513}
-.prow-ft .pbtn-main:hover{background:#74400f}
+
+/* ===== 档案页：三模块单列，统一行卡片 ===== */
+.arc-sec{margin-bottom:18px}
+.arc-sec-hd{display:flex;align-items:center;gap:7px;padding:0 2px 8px}
+.arc-sec-ico{font-size:14px;line-height:1}
+.arc-sec-title{font-size:13px;font-weight:700;color:var(--txt)}
+.arc-sec-cnt{font-size:11px;color:var(--tl);background:#f1ece3;border-radius:9px;padding:1px 8px}
+.arc-row{display:flex;align-items:center;gap:11px;background:var(--card);border-radius:var(--r);
+  padding:11px 13px;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer;margin-bottom:8px;
+  transition:background .15s,transform .1s}
+.arc-row:hover{background:#fbf7f0}
+.arc-row:active{transform:scale(.99)}
+.arc-ico{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0}
+.arc-main{flex:1;min-width:0}
+.arc-t1{font-size:14px;font-weight:600;color:var(--txt);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.arc-t2{font-size:11px;color:var(--tl);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:9px;
+  background:#8B451315;color:#8B4513;white-space:nowrap}
+.arc-btn{font-size:11px;padding:5px 10px;border-radius:8px;border:1px solid var(--brd);
+  background:#fff;color:#8B4513;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0}
+.arc-btn:hover{background:#8B451315}
+.arc-go{color:#c9b79f;font-size:17px;flex-shrink:0;line-height:1}
+.arc-empty{background:var(--card);border-radius:var(--r);padding:16px;text-align:center;
+  font-size:12px;color:#b6ada0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 /* ===== 综合报告 ===== */
 .rpt-hd{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #8B4513}
 .rpt-name{font-size:22px;font-weight:700;color:#5D2E0A}
@@ -1225,9 +1211,9 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
       <span class="bb-spacer"></span><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
-    <h2 data-i18n="hist_title">📋 测试历史记录</h2>
+    <h2 data-i18n="hist_title">📋 测试档案</h2>
 
-      <p data-i18n="hist_keep">保留最近 20 条记录</p>
+      <p data-i18n="hist_keep">命理 · 体质 · 性格，三个模块各自归档</p>
 
     </div>
 

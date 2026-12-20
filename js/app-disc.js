@@ -662,13 +662,6 @@ function openBaziPerson(id){
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// 展开/收起某人的详情
-function togglePerson(id){
-  var el = document.getElementById('arch-exp-' + id);
-  if (!el) return;
-  el.classList.toggle('open');
-}
-
 // ═══ 档案主页：人员列表 + 三模块入口 + 综合报告 ═══
 var GAN_WX = { '甲':'木','乙':'木','丙':'火','丁':'火','戊':'土','己':'土','庚':'金','辛':'金','壬':'水','癸':'水' };
 
@@ -689,29 +682,6 @@ function _latest(p, key){
   var arr = (p && p[key]) || [];
   if (!arr.length) return null;
   return arr.slice().sort(function (a, b) { return (+b.id || 0) - (+a.id || 0); })[0];
-}
-
-// 点模块格子：有记录就打开详情，没有就进对应模块
-function openPersonModule(pid, kind){
-  var p = window.ARCH ? ARCH.get(pid) : null;
-  if (!p) return;
-  if (kind === 'bazi') {
-    if (p.bazi) { openBaziPerson(pid); }
-    else { ARCH.setCurrent(pid); showModule('bz'); }
-    return;
-  }
-  if (kind === 'tcm') {
-    var t = _latest(p, 'tcm');
-    if (t) { showTCMRecordDetail(t.id); }
-    else { ARCH.setCurrent(pid); showModule('th'); }
-    return;
-  }
-  if (kind === 'disc') {
-    var d = _latest(p, 'disc');
-    if (d) { showDiscRecordDetail(d.id); }
-    else { ARCH.setCurrent(pid); showModule('di'); }
-    return;
-  }
 }
 
 // 生成某个人的综合报告
@@ -797,6 +767,42 @@ function showPersonReport(pid){
   modal.style.display = 'flex';
 }
 
+// ═══ 档案页：三个模块各自单列（命理 / 体质 / DISC），统一行卡片风格 ═══
+function _arcBirthText(p){
+  if (p && p.birth && p.birth.y) {
+    return p.gender ? (p.gender + ' · ' + p.birth.y + '-' + p.birth.m + '-' + p.birth.d)
+                    : (p.birth.y + '-' + p.birth.m + '-' + p.birth.d);
+  }
+  var b = p && p.bazi;
+  if (b && b.y) {
+    return (b.g || '') + ' ' + b.y + '-' + b.m + '-' + b.d;
+  }
+  return '';
+}
+
+function _arcSection(ico, title, count, rowsHtml, emptyText){
+  return '<div class="arc-sec">'
+       +   '<div class="arc-sec-hd">'
+       +     '<span class="arc-sec-ico">' + ico + '</span>'
+       +     '<span class="arc-sec-title">' + title + '</span>'
+       +     '<span class="arc-sec-cnt">' + count + '</span>'
+       +   '</div>'
+       +   (rowsHtml || ('<div class="arc-empty">' + emptyText + '</div>'))
+       + '</div>';
+}
+
+function _arcRow(ico, icoBg, t1, t2, onclick, extra){
+  return '<div class="arc-row" onclick="' + onclick + '">'
+       +   '<div class="arc-ico" style="background:' + icoBg + '">' + ico + '</div>'
+       +   '<div class="arc-main">'
+       +     '<div class="arc-t1">' + t1 + '</div>'
+       +     '<div class="arc-t2">' + t2 + '</div>'
+       +   '</div>'
+       +   (extra || '')
+       +   '<div class="arc-go">›</div>'
+       + '</div>';
+}
+
 function renderHistoryPage(){
   var container = document.getElementById('hist-all-list');
   if (!container) return;
@@ -805,56 +811,76 @@ function renderHistoryPage(){
     return;
   }
 
-  var list = ARCH.all().slice().sort(function (a, b) {
-    return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+  var people = ARCH.all();
+
+  // 命理：有八字档案的人
+  var baziPeople = people.filter(function (p) { return !!p.bazi; })
+    .sort(function (a, b) { return String(b.updated_at || '').localeCompare(String(a.updated_at || '')); });
+
+  // 体质记录：跨人摊平
+  var tcmRows = [];
+  people.forEach(function (p) {
+    (p.tcm || []).forEach(function (r) { tcmRows.push({ p: p, r: r }); });
   });
-  var curId = ARCH.currentId();
+  tcmRows.sort(function (a, b) { return (+b.r.id || 0) - (+a.r.id || 0); });
 
-  if (!list.length) {
-    container.innerHTML = '<div style="text-align:center;padding:36px;color:var(--tl);font-size:14px">还没有档案<br>去「🔮 命理」排一次盘，或新建一个</div>'
-      + '<div style="text-align:center;margin-top:8px"><button class="back-btn" onclick="openPersonPicker()">＋ 新建档案</button></div>';
-    return;
-  }
+  // DISC 记录：跨人摊平
+  var discRows = [];
+  people.forEach(function (p) {
+    (p.disc || []).forEach(function (r) { discRows.push({ p: p, r: r }); });
+  });
+  discRows.sort(function (a, b) { return (+b.r.id || 0) - (+a.r.id || 0); });
 
-  container.innerHTML = list.map(function (p) {
-    var birth = p.birth
-      ? (p.birth.y + '-' + p.birth.m + '-' + p.birth.d + ' ' +
-         String(p.birth.h == null ? '' : p.birth.h).padStart(2, '0') + ':' +
-         String(p.birth.mi || 0).padStart(2, '0'))
-      : '未填生辰';
-
-    var t = _latest(p, 'tcm');
-    var d = _latest(p, 'disc');
+  // ---- 命理行 ----
+  var baziHtml = baziPeople.map(function (p) {
     var destiny = _destinyLabel(p);
-
-    function cell(kind, ico, label, val) {
-      var empty = !val;
-      return '<div class="pmod" onclick="openPersonModule(\'' + _escHtml(p.id) + '\',\'' + kind + '\')">'
-           +   '<div class="pmod-ico">' + ico + '</div>'
-           +   '<div class="pmod-label">' + label + '</div>'
-           +   '<div class="pmod-val' + (empty ? ' empty' : '') + '">' + _escHtml(val || '暂无') + '</div>'
-           + '</div>';
-    }
-
-    return '<div class="prow">'
-         +   '<div class="prow-hd">'
-         +     '<span class="prow-name">' + _escHtml(p.name) + '</span>'
-         +     '<span class="prow-meta">' + _escHtml((p.gender || '-') + ' · ' + birth) + '</span>'
-         +     (p.id === curId ? '<span class="prow-cur">当前</span>' : '')
-         +   '</div>'
-         +   '<div class="pmods">'
-         +     cell('tcm',  '🌿', '体质', t ? (t.result || '') : '')
-         +     cell('disc', '🐯', '性格', d ? (d.discSubLabel || d.discType || '') : '')
-         +     cell('bazi', '🔮', '命理', destiny)
-         +   '</div>'
-         +   '<div class="prow-ft">'
-         +     (p.id === curId
-                 ? '<button disabled style="opacity:.5">✓ 当前档案</button>'
-                 : '<button onclick="ARCH.setCurrent(\'' + _escHtml(p.id) + '\');renderArchiveBar();renderHistoryPage()">设为当前</button>')
-         +     '<button class="pbtn-main" onclick="showPersonReport(\'' + _escHtml(p.id) + '\')">📄 综合报告</button>'
-         +   '</div>'
-         + '</div>';
+    var birth = _arcBirthText(p);
+    var gz = (p.bazi && p.bazi.eightchar) || '';
+    var t1 = _escHtml(p.name) + (destiny ? '<span class="arc-tag">' + _escHtml(destiny) + '</span>' : '');
+    var parts = [];
+    if (birth) parts.push(birth);
+    if (gz) parts.push(gz);
+    var t2 = _escHtml(parts.join(' · ') || '未填生辰');
+    var extra = '<button class="arc-btn" onclick="event.stopPropagation();showPersonReport(\''
+              + _escHtml(p.id) + '\')">📄 报告</button>';
+    return _arcRow('🔮', '#f3e5f5', t1, t2, 'openBaziPerson(\'' + _escHtml(p.id) + '\')', extra);
   }).join('');
+
+  // ---- 体质行 ----
+  var tcmHtml = tcmRows.map(function (x) {
+    var r = x.r, p = x.p;
+    var name = (r.user && r.user.name) || p.name || '未命名';
+    var result = r.result || '';
+    var type = r.resultType || '';
+    var t1 = _escHtml(name)
+           + (result ? '<span class="arc-tag" style="background:#e8f5e9;color:#4a7c59">'
+                     + _escHtml(result) + (type ? ' · ' + _escHtml(type) : '') + '</span>' : '');
+    var t2 = _escHtml((r.date || '').split(' ')[0] || '');
+    if (r.description) t2 += ' · ' + _escHtml(r.description);
+    return _arcRow('🌿', '#e8f5e9', t1, t2, 'showTCMRecordDetail(' + r.id + ')', '');
+  }).join('');
+
+  // ---- DISC 行 ----
+  var discHtml = discRows.map(function (x) {
+    var r = x.r, p = x.p;
+    var name = r.name || (r.user && r.user.name) || p.name || '未命名';
+    var label = r.discSubLabel || r.discType || '';
+    var col = r.discColor || '#8B6914';
+    var t1 = _escHtml(name)
+           + (label ? '<span class="arc-tag" style="background:' + _escHtml(col) + '18;color:' + _escHtml(col) + '">'
+                    + _escHtml((r.discEmoji || '🐯') + ' ' + label) + '</span>' : '');
+    var t2 = _escHtml((r.date || '').split(' ')[0] || '');
+    if (r.discDesc) t2 += ' · ' + _escHtml(r.discDesc);
+    return _arcRow('🐯', '#fff8e1', t1, t2, 'showDiscRecordDetail(' + r.id + ')', '');
+  }).join('');
+
+  container.innerHTML =
+      _arcSection('🔮', '命理档案', baziPeople.length, baziHtml,
+                  '还没有命理档案，去「🔮 命理」排一次盘')
+    + _arcSection('🌿', '体质记录', tcmRows.length, tcmHtml,
+                  '还没有体质测评，去「🌿 身体」测一次')
+    + _arcSection('🐯', 'DISC 记录', discRows.length, discHtml,
+                  '还没有 DISC 测评，去「🐯 性格」测一次');
 }
 
 // ═══ 当前档案 chip：全站统一渲染 ═══

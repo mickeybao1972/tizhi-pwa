@@ -62,7 +62,7 @@ const I18N = {
 
     disclaimer:'This assessment is for TCM constitution reference only and is not a basis for disease diagnosis or treatment. The constitution classification, organ tendency, and wellness advice are for reference only and cannot replace professional TCM diagnosis and treatment. If you have obvious discomfort, please consult a TCM practitioner or visit a medical institution.',
 
-    hist_title:'Test History', hist_keep:'Keeps the latest 20 records', hist_empty:'No test records yet',
+    hist_title:'Test Archive', hist_keep:'Bazi / Constitution / DISC, listed separately', hist_empty:'No test records yet',
 
     btn_prev:'<- Previous', btn_next:'Next ->', btn_result:'View Result ->',
 
