@@ -937,12 +937,35 @@ function openPersonPicker(){
   if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') archCreatePerson(); });
 }
 
+// ═══ 切换当前档案后，让正在看的体质报告跟随新档案 ═══
+function archRefreshBodyReport(){
+  try {
+    var p = window.ARCH ? ARCH.current() : null;
+    if (!p) return;
+    var p0 = document.getElementById('p0');
+    var rs = document.getElementById('report-section');
+    if (!p0 || !rs) return;
+    if (!p0.classList.contains('active')) return;
+    if (rs.style.display !== 'block') return;   // 只在报告正在显示时刷新
+    var t = _latest(p, 'tcm');
+    if (t) {
+      showReportFromRecord(t);
+    } else {
+      // 这个人没有体质记录：回到封面，让用户去测
+      if (typeof showCover === 'function') showCover();
+      if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
+      alert('「' + p.name + '」还没有体质测评记录，先测一次吧。');
+    }
+  } catch (e) { console.warn('[ARCH] archRefreshBodyReport', e); }
+}
+
 function archPickPerson(id){
   ARCH.setCurrent(id);
   renderArchiveBar();
   if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
   closeHistModal();
   renderHistoryPage();
+  archRefreshBodyReport();
 }
 
 function archCreatePerson(){
@@ -955,6 +978,7 @@ function archCreatePerson(){
   if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
   closeHistModal();
   renderHistoryPage();
+  archRefreshBodyReport();
 }
 
 // ═══ 档案管理：改名 / 改性别 ═══
@@ -1021,6 +1045,7 @@ function archSavePerson(id){
   renderArchiveBar();
   if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
   renderHistoryPage();
+  archRefreshBodyReport();
   openPersonPicker();
 }
 
@@ -1066,6 +1091,7 @@ function archDeletePerson(id){
   renderArchiveBar();
   if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
   renderHistoryPage();
+  archRefreshBodyReport();
   openPersonPicker();
 }
 
