@@ -1206,12 +1206,11 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <!-- 历史详情弹窗 -->
 
   <div id="hist-modal" onclick="if(event.target===this)closeHistModal()">
-
+  <div id="hist-modal-box">
+    <button id="hist-modal-close" onclick="closeHistModal()" aria-label="关闭弹窗" title="关闭">✕</button>
     <div id="hist-modal-body"></div>
-
-    <button id="hist-modal-close" onclick="closeHistModal()">关闭</button>
-
   </div>
+</div>
 
 
 
@@ -1768,6 +1767,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 @media (prefers-reduced-motion:reduce){
   .orb, .page.active{animation:none !important;}
   *{scroll-behavior:auto !important;}
+}
+
+/* ---------- 详情弹窗：关闭按钮固定贴窗口右上角（不随内容滚动跑远） ---------- */
+#hist-modal-box{position:relative;width:100%;max-width:400px;max-height:86vh;display:flex;flex-direction:column;}
+#hist-modal-body{max-height:86vh;padding:56px 20px 24px;box-sizing:border-box;}
+#hist-modal-close{position:absolute;top:10px;right:10px;z-index:6;display:flex;align-items:center;justify-content:center;
+  width:36px;height:36px;padding:0;margin:0;border-radius:50%;
+  background:rgba(255,255,255,.86);color:#7A5425;border:1px solid rgba(140,112,76,.24);
+  box-shadow:0 2px 8px rgba(80,60,30,.12);font-size:17px;font-weight:700;line-height:1;cursor:pointer;font-family:inherit;
+  transition:background .18s,color .18s,transform .18s;}
+#hist-modal-close:hover{background:linear-gradient(135deg,#356B4C,#5B9270);color:#fff;border-color:transparent;transform:scale(1.04);}
+#hist-modal-close:active{transform:scale(.97);}
+@media (max-width:520px){
+  #hist-modal{padding:14px;}
+  #hist-modal-box{max-height:88vh;}
+  #hist-modal-body{max-height:88vh;padding-top:54px;}
 }
 </style>
 
