@@ -570,21 +570,12 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 <body>
 <div class="bg-scene" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="orb orb-d"></span></div>
 
-<!-- 总菜单栏：顶部吸顶、靠左排列 -->
-<div id="bottom-nav">
-  <button class="nav-btn active" id="nav-home" onclick="showModule('home')"><span class="nv-ic">🏠</span>首页</button>
-  <button class="nav-btn" id="nav-th" onclick="showModule('th')"><span class="nv-ic">🌿</span>身体</button>
-  <button class="nav-btn" id="nav-di" onclick="showModule('di')"><span class="nv-ic">🐯</span>性格</button>
-  <button class="nav-btn" id="nav-bz" onclick="showModule('bz')"><span class="nv-ic">🔮</span>命理</button>
-  <button class="nav-btn" id="nav-ar" onclick="showModule('ar')"><span class="nv-ic">📋</span>档案</button>
-</div>
-
 <!-- ═══ 三生系统首页 ═══ -->
 <div id="home-page" class="page active">
 
   <div class="backbar home-bar">
     <div class="home-brand"><span class="brand-seal">三</span><span class="brand-name">三生系统</span></div>
-    <span class="bb-spacer"></span>
+    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
     <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div>
 
@@ -657,7 +648,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
  <div id="cover-section" style="display:flex;flex-direction:column;align-items:center;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <span class="bb-spacer"></span>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
@@ -712,7 +703,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div id="report-section" style="display:none;width:100%;max-width:760px">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <span class="bb-spacer"></span>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div><div class="rhd"><h1 data-i18n="report_title">🧘 体质评估报告</h1><p data-i18n="report_sub">依据《中医体质分类与判定》国标运算</p><div id="sync-status" style="font-size:12px;color:var(--tl);margin-top:8px;opacity:0;transition:opacity 0.3s"></div><div id="report-archive" style="font-size:12px;color:#8B4513;margin-top:6px"></div></div>
 
@@ -790,7 +781,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   
   <div class="backbar">
     <button class="back-btn" onclick="showCover()">← 返回测评</button>
-    <span class="bb-spacer"></span>
+    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
     <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div><div class="thdr">
 
@@ -984,7 +975,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <div class="backbar">
     <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-    <span class="bb-spacer"></span>
+    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
     <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div>
 
@@ -1197,7 +1188,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
     <div class="hist-page-hd">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <span class="bb-spacer"></span><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
     <h2 data-i18n="hist_title">📋 测试档案</h2>
 
@@ -1232,7 +1223,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <span class="bb-spacer"></span><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
     <div class="bz-hero" style="text-align:center;margin-bottom:16px">
@@ -1819,6 +1810,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   #bottom-nav{padding-left:6px; padding-right:6px;}
   #bottom-nav .nav-btn{min-width:48px; padding-left:9px; padding-right:9px;}
   .backbar{top:calc(68px + env(safe-area-inset-top,0px));}
+}
+
+/* ---------- 顶部合并为单行：返回 + 总菜单 + 当前档案 ---------- */
+.backbar{top:calc(6px + env(safe-area-inset-top,0px)); padding:5px 7px; gap:5px; border-radius:16px;}
+.backbar .back-btn{font-size:11px; padding:6px 8px; min-height:32px; gap:2px;}
+.backbar .arch-chip{font-size:11px; padding:6px 8px; min-height:32px; max-width:96px; border-radius:12px;}
+.backbar .topnav{display:flex; flex:1 1 auto; min-width:0; align-items:center; justify-content:flex-start; gap:1px;}
+.backbar .topnav .nav-btn{flex:1 1 0; min-width:0; max-width:64px; min-height:36px; padding:3px 1px;
+  border-radius:10px; font-size:9.5px; line-height:1.1; gap:1px; white-space:nowrap;}
+.backbar .topnav .nav-btn .nv-ic{font-size:15px; line-height:1;}
+.backbar .topnav .nav-btn.active{color:var(--pd); background:linear-gradient(180deg, rgba(63,118,86,.14), rgba(63,118,86,.04));}
+.backbar .topnav .nav-btn:hover{color:var(--p);}
+.backbar .home-brand{gap:6px;}
+.backbar .home-brand .brand-seal{width:26px; height:26px; font-size:14px; border-radius:8px;}
+.backbar .home-brand .brand-name{font-size:13px; letter-spacing:1px;}
+@media (max-width:520px){
+  .backbar{top:calc(5px + env(safe-area-inset-top,0px)); padding:4px 6px; gap:4px;}
+  .backbar .back-btn{font-size:10.5px; padding:5px 6px; min-height:30px;}
+  .backbar .arch-chip{font-size:10.5px; padding:5px 6px; min-height:30px; max-width:88px; max-width:min(88px,24vw);}
+  .backbar .topnav .nav-btn{min-height:34px; font-size:9px; padding:2px 0; max-width:56px;}
+  .backbar .topnav .nav-btn .nv-ic{font-size:14px;}
+  .backbar .home-brand{gap:5px;}
+  .backbar .home-brand .brand-name{font-size:12px; letter-spacing:.5px;}
+  .backbar .home-brand .brand-seal{width:24px; height:24px; font-size:13px;}
 }
 </style>
 

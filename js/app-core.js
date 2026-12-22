@@ -1801,8 +1801,7 @@ var _currentModule='home';
 function showModule(mod){
   _currentModule=mod;
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');p.style.display='none'});
-  var bn=document.getElementById('bottom-nav');
-  if(bn){bn.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')})}
+  document.querySelectorAll('.nav-btn[data-navmod]').forEach(function(b){b.classList.remove('active')})
   var pageMap={th:'p0',di:'pDISC',bz:'p-bazi',ar:'p-history'};
   var navMap={th:'nav-th',di:'nav-di',bz:'nav-bz',ar:'nav-ar',home:'nav-home'};
   if(mod==='home'){
@@ -1821,10 +1820,7 @@ function showModule(mod){
     // 命理：进入时自动带出当前档案的八字（有命盘直接出盘；只有生辰则排盘；都没有则清空避免串人）
     if(mod==='bz' && typeof syncBaziFromArchive==='function'){syncBaziFromArchive(true)}
   }
-  if(navMap[mod]){
-    var nb=document.getElementById(navMap[mod]);
-    if(nb && bn){nb.classList.add('active')}
-  }
+  document.querySelectorAll('.nav-btn[data-navmod="' + mod + '"]').forEach(function(b){b.classList.add('active')});
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
