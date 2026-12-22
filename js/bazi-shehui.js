@@ -133,11 +133,43 @@ for(var i=0;i<rels.length;i++){
       tIn:inner[rels[i].id]/maxIn, tOut:outer[rels[i].id]/maxOut};
   }
 
+  // 外圈环衬底：本命五行评分最高的五行
+  var strongestEl='木', strongestScore=-1;
+  try {
+    var _wxScores=(window.BZ_LAST_RESULT&&window.BZ_LAST_RESULT.wuxing)||null;
+    if(!_wxScores && window.BZ_LAST_RESULT && window.BZ_LAST_RESULT.wuxingCount) _wxScores=BZ_LAST_RESULT.wuxingCount;
+    if(!_wxScores && typeof calculateWuXingForPillars==='function' && typeof BZ_PILLARS!=='undefined' && BZ_PILLARS) _wxScores=calculateWuXingForPillars(BZ_PILLARS);
+    if(_wxScores){
+      ['木','火','土','金','水'].forEach(function(k){
+        var v=Number(_wxScores[k]||0);
+        if(v>strongestScore){ strongestScore=v; strongestEl=k; }
+      });
+    }
+  } catch(e) {}
+  if(!(strongestScore>0)) strongestEl=DM_WX;
+  var strongestColor=WX_COLOR_MAP[strongestEl]||DM_COLOR;
+  function _ringTint(hex, ratio){
+    var h=String(hex||'').replace('#','');
+    if(h.length===3) h=h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
+    if(h.length!==6) return hex;
+    var rr=parseInt(h.slice(0,2),16), gg=parseInt(h.slice(2,4),16), bb=parseInt(h.slice(4,6),16);
+    if(isNaN(rr)||isNaN(gg)||isNaN(bb)) return hex;
+    return 'rgb('+Math.round(rr+(255-rr)*ratio)+','+Math.round(gg+(255-gg)*ratio)+','+Math.round(bb+(255-bb)*ratio)+')';
+  }
+  var innerBandColor=_ringTint(DM_COLOR,0.82);   // 日主颜色浅色
+  var outerBandColor=_ringTint(strongestColor,0.68); // 最强五行颜色（稍浅衬底）
+
   var svg='<svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:880px;height:auto;background:#fff;border-radius:8px;display:block;margin:0 auto">';
 
-  // 内外圈底色环（淡）
-  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R2+'" fill="none" stroke="#f0f0f0" stroke-width="1"/>';
-  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R1+'" fill="none" stroke="#f0f0f0" stroke-width="1"/>';
+  // 内外圈彩色衬底环：内圈=日主五行浅色；外圈=本命最强五行颜色
+  // 先画宽环衬底，再叠加关系线/节点；文字自带白描边，依然清晰
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R2+'" fill="none" stroke="'+outerBandColor+'" stroke-width="52" opacity="0.95"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R1+'" fill="none" stroke="'+innerBandColor+'" stroke-width="44" opacity="0.95"/>';
+  // 环边缘细线：用对应原色画一圈，让衬底边界更清楚
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R2+26)+'" fill="none" stroke="'+strongestColor+'" stroke-width="1.2" opacity="0.28"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R2-26)+'" fill="none" stroke="'+strongestColor+'" stroke-width="1.2" opacity="0.22"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R1+22)+'" fill="none" stroke="'+DM_COLOR+'" stroke-width="1.2" opacity="0.28"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R1-22)+'" fill="none" stroke="'+DM_COLOR+'" stroke-width="1.2" opacity="0.22"/>';
 
   // 内圈关系线（结构）
   for(var e=0;e<edges.length;e++){
@@ -219,9 +251,14 @@ for(var i=0;i<rels.length;i++){
   var LEGEND_HTML='<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:11.5px;color:#555;padding:2px 4px;margin-top:2px"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:3px;background:#555;display:inline-block"></span>日主→内圈(本命骨架)</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:3px;background:#1e88e5;display:inline-block"></span>十神合化(亲密同类)</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:3px;background:#fb8c00;display:inline-block"></span>内→外橙线=当前被激发</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:0;border-top:2px dashed #bbb;display:inline-block"></span>内→外灰虚=沉寂</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:0;border-top:2px solid #43a047;display:inline-block"></span><span style="width:12px;height:0;border-top:2px solid #e53935;display:inline-block"></span><span style="width:12px;height:0;border-top:2px solid #fb8c00;display:inline-block"></span>内圈关系:相生/相克/中性</span></div>';
   var html='<div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">';
   html+='<h3 style="font-size:13px;color:#8B4513;margin:0 0 6px;border-left:3px solid #8B4513;padding-left:8px">🌐 社会关系总览 — 十神能量(本命内圈 × 后天外圈)</h3>';
-  html+='<p style="color:#666;margin:0 0 12px 0;font-size:12px">内圈=你天生的十神能量(本命四柱)；外圈=所选大运/流年/流月/流日激发的能量(未选时取今日)。节点越大该十神越强。外圈标签含：十神名·六亲(分男女)·脏腑·社会身份。日主到内圈灰线是本性骨架，内外橙线表示此刻正被运势激发。</p>';
+  html+='<p style="color:#666;margin:0 0 12px 0;font-size:12px">内圈=你天生的十神能量(本命四柱)；外圈=所选大运/流年/流月/流日激发的能量(未选时取今日)。节点越大该十神越强。外圈标签含：十神名·六亲(分男女)·脏腑·社会身份。日主到内圈灰线是本性骨架，内外橙线表示此刻正被运势激发。内圈环衬底取日主五行的浅色，外圈环衬底取本命五行评分最高者的颜色。</p>';
   html+='<div style="display:flex;justify-content:center;flex-wrap:wrap;margin-bottom:16px">'+svg+'</div>';
+  var RING_LEGEND='<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:11.5px;color:#555;padding:6px 4px 0">'
+    + '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:10px;border-radius:5px;background:'+innerBandColor+';display:inline-block;border:1px solid '+DM_COLOR+'33"></span>内圈环衬底：日主'+DM_WX+'（浅色）</span>'
+    + '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:10px;border-radius:5px;background:'+outerBandColor+';display:inline-block;border:1px solid '+strongestColor+'33"></span>外圈环衬底：本命最强五行 '+strongestEl+'</span>'
+    + '</div>';
   html+=LEGEND_HTML;
+  html+=RING_LEGEND;
   html+='</div>';
   box.innerHTML=html;
   box.style.display='block';
