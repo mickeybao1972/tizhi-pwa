@@ -163,13 +163,13 @@ for(var i=0;i<rels.length;i++){
 
   // 内外圈彩色衬底环：内圈=日主五行浅色；外圈=本命最强五行颜色
   // 先画宽环衬底，再叠加关系线/节点；文字自带白描边，依然清晰
-  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R2+'" fill="none" stroke="'+outerBandColor+'" stroke-width="52" opacity="0.95"/>';
-  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R1+'" fill="none" stroke="'+innerBandColor+'" stroke-width="44" opacity="0.95"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R2+'" fill="none" stroke="'+outerBandColor+'" stroke-width="78" opacity="0.95"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R1+'" fill="none" stroke="'+innerBandColor+'" stroke-width="64" opacity="0.95"/>';
   // 环边缘细线：用对应原色画一圈，让衬底边界更清楚
-  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R2+26)+'" fill="none" stroke="'+strongestColor+'" stroke-width="1.2" opacity="0.28"/>';
-  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R2-26)+'" fill="none" stroke="'+strongestColor+'" stroke-width="1.2" opacity="0.22"/>';
-  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R1+22)+'" fill="none" stroke="'+DM_COLOR+'" stroke-width="1.2" opacity="0.28"/>';
-  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R1-22)+'" fill="none" stroke="'+DM_COLOR+'" stroke-width="1.2" opacity="0.22"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R2+39)+'" fill="none" stroke="'+strongestColor+'" stroke-width="1.2" opacity="0.28"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R2-39)+'" fill="none" stroke="'+strongestColor+'" stroke-width="1.2" opacity="0.22"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R1+32)+'" fill="none" stroke="'+DM_COLOR+'" stroke-width="1.2" opacity="0.28"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R1-32)+'" fill="none" stroke="'+DM_COLOR+'" stroke-width="1.2" opacity="0.22"/>';
 
   // 内圈关系线（结构）
   for(var e=0;e<edges.length;e++){
