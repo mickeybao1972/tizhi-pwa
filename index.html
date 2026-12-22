@@ -74,6 +74,20 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 .disc { background:#FFF8F0; border:1px solid var(--al); border-radius:12px; padding:12px; font-size:11px; color:#8B6914; line-height:1.6; }
 
 .btn { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,var(--p),var(--pl)); color:#fff; border:none; padding:13px 32px; border-radius:40px; font-size:15px; font-weight:600; cursor:pointer; transition:all .3s; box-shadow:0 4px 16px rgba(74,124,89,0.3); }
+/* ===== 体质测评：版本选择器 ===== */
+.ver-pick{max-width:480px;width:100%;box-sizing:border-box;background:var(--card);border-radius:var(--r);
+  padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin:0 auto 12px}
+.ver-pick-hd{font-size:12px;font-weight:700;color:var(--tl);margin-bottom:8px}
+.ver-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ver-btn{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid var(--brd);
+  background:#fff;border-radius:10px;padding:10px 8px;cursor:pointer;font-family:inherit;transition:all .15s;color:var(--txt)}
+.ver-btn:hover{border-color:#cdb9a0;background:#faf7f1}
+.ver-btn.active{border-color:#8B4513;background:#8B451312;box-shadow:0 0 0 1px #8B451355 inset}
+.ver-name{font-size:13px;font-weight:700}
+.ver-btn.active .ver-name{color:#8B4513}
+.ver-meta{font-size:10px;color:var(--tl)}
+.ver-hint{font-size:11px;color:var(--tl);line-height:1.6;margin-top:8px}
+
 
 .btn:hover { transform:translateY(-2px); }
 
@@ -724,16 +738,23 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-  <button class="btn" onclick="start('lite')" style="max-width:480px;justify-content:center;width:auto;margin:0 auto 10px" data-i18n="btn_start">开始测评 · 快速版 →</button>
-
-
-
-  <!-- 完整版入口（快速版为主入口，此处仅提供切换） -->
-  <div style="width:auto;max-width:480px;margin:10px auto 0">
-    <button class="btn" onclick="start('full')" style="max-width:480px;justify-content:center;width:100%;font-size:13px;padding:10px 20px;background:none;border:1px solid var(--brd);color:var(--tl);box-shadow:none">
-      📖 改用国标完整版 · 61 题（约 10 分钟）
-    </button>
+  <!-- 版本选择：快速版 / 国标完整版 -->
+  <div class="ver-pick">
+    <div class="ver-pick-hd">选择测评版本</div>
+    <div class="ver-seg" role="group" aria-label="测评版本">
+      <button type="button" class="ver-btn active" id="ver-btn-lite" onclick="selectTestMode('lite')">
+        <span class="ver-name">⚡ 快速版</span>
+        <span class="ver-meta">34 题 · 约 3 分钟</span>
+      </button>
+      <button type="button" class="ver-btn" id="ver-btn-full" onclick="selectTestMode('full')">
+        <span class="ver-name">📖 国标完整版</span>
+        <span class="ver-meta">70 题 · 约 10 分钟</span>
+      </button>
+    </div>
+    <div class="ver-hint" id="ver-hint"></div>
   </div>
+
+  <button class="btn" id="btn-start-main" onclick="startSelectedMode()" style="max-width:480px;justify-content:center;width:100%;margin:0 auto 10px" data-i18n="btn_start">开始测评 →</button>
 
  </div>
 

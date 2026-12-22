@@ -421,6 +421,43 @@ function useBank(mode){
   else                      { Q = Q_LITE;  GC = GC_LITE;  MOD = MOD_LITE; }
 }
 
+// ═══ 版本选择（快速版 / 国标完整版）═══
+var TCM_VER_KEY = 'tcm_test_mode';
+
+function _savedTestMode(){
+  try { return localStorage.getItem(TCM_VER_KEY) === 'full' ? 'full' : 'lite'; } catch (e) { return 'lite'; }
+}
+
+function renderTestModeUI(){
+  var lite = document.getElementById('ver-btn-lite');
+  var full = document.getElementById('ver-btn-full');
+  var hint = document.getElementById('ver-hint');
+  var isFull = (TEST_MODE === 'full');
+  if (lite) lite.classList.toggle('active', !isFull);
+  if (full) full.classList.toggle('active', isFull);
+  if (hint) {
+    hint.textContent = isFull
+      ? '国标完整版：61 题问诊（国标）+ 望 4 / 闻 4 / 切 1，共 70 题，约 10 分钟'
+      : '快速版：25 题问诊（MECE 不重叠）+ 望 4 / 闻 4 / 切 1，共 34 题，约 3 分钟';
+  }
+}
+
+function selectTestMode(mode){
+  useBank(mode);
+  try { localStorage.setItem(TCM_VER_KEY, TEST_MODE); } catch (e) {}
+  renderTestModeUI();
+}
+
+function startSelectedMode(){
+  start(TEST_MODE);
+}
+
+function initTestModeUI(){
+  var saved = _savedTestMode();
+  if (saved === 'full') useBank('full'); else useBank('lite');
+  renderTestModeUI();
+}
+
 
 
 // 五脏映射
@@ -1771,8 +1808,9 @@ function showModule(mod){
     if(mod==='di' && typeof discShowCover==='function'){discShowCover()}
     // 档案页：进入即按人渲染
     if(mod==='ar' && typeof renderHistoryPage==='function'){renderHistoryPage()}
-    // 体质：进入时把当前档案预填进表单
+    // 体质：进入时把当前档案预填进表单 + 刷新版本选择器
     if(mod==='th' && typeof syncConstitutionFormFromArchive==='function'){syncConstitutionFormFromArchive()}
+    if(mod==='th' && typeof renderTestModeUI==='function'){renderTestModeUI()}
   }
   if(navMap[mod]){
     var nb=document.getElementById(navMap[mod]);
@@ -1780,6 +1818,8 @@ function showModule(mod){
   }
   window.scrollTo({top:0,behavior:'smooth'});
 }
+
+try { initTestModeUI(); } catch (e) {}
 
 refreshLang();
 
