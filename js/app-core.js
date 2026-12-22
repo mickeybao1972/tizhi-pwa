@@ -1333,22 +1333,22 @@ function restoreLastUser() {
 
 
 function getUserInfo() {
-
-  var _curName = (window.ARCH && ARCH.current()) ? ARCH.current().name : '';
+  // 受测者信息全部来自「当前档案」（封面的受测者信息表单已移除）
+  var p = (window.ARCH && typeof ARCH.current === 'function') ? ARCH.current() : null;
+  var name = (p && p.name) ? p.name : '匿名';
+  var gender = (p && p.gender) || '-';
+  var age = '-';
+  if (p && p.birth && p.birth.y) {
+    var _age = new Date().getFullYear() - p.birth.y;
+    if (_age > 0 && _age < 130) age = String(_age);
+  }
   return {
-
-    name: document.getElementById('uf-name')?.value?.trim() || _curName || '匿名',
-
-    gender: document.getElementById('uf-gender')?.value || '-',
-
-    age: document.getElementById('uf-age')?.value || '-',
-
-    phone: document.getElementById('uf-phone')?.value?.trim() || '-',
-
-    address: document.getElementById('uf-address')?.value?.trim() || '-'
-
+    name: name,
+    gender: gender,
+    age: age,
+    phone: (p && p.phone) || '-',
+    address: (p && p.address) || '-'
   };
-
 }
 
 // ═══ 体质表单 ↔ 当前档案：进入「身体」时预填，避免重复输入 ═══
@@ -1371,6 +1371,13 @@ function syncConstitutionFormFromArchive(){
 // 取“当前这个人”的姓名：命理表单 > 当前用户 > 体质表单 > 匿名
 // 档案按姓名归并，所以 DISC 这类没有表单的测评也要能记到人头上
 function getActivePersonName() {
+  // 以当前档案为准（受测者信息表单已移除）
+  try {
+    if (window.ARCH && typeof ARCH.current === 'function') {
+      var cp = ARCH.current();
+      if (cp && cp.name) return cp.name;
+    }
+  } catch (e) {}
   try {
     var bz = document.getElementById('bz-name');
     if (bz && bz.value && bz.value.trim()) return bz.value.trim();
@@ -1378,10 +1385,6 @@ function getActivePersonName() {
   try {
     if (typeof currentUser !== 'undefined' && currentUser && currentUser.name &&
         currentUser.name !== '匿名') return currentUser.name;
-  } catch (e) {}
-  try {
-    var uf = document.getElementById('uf-name');
-    if (uf && uf.value && uf.value.trim()) return uf.value.trim();
   } catch (e) {}
   return '匿名';
 }
@@ -1482,7 +1485,11 @@ function saveRecord(judgeResult, scores) {
   try {
     if (window.ARCH) {
       var _uname = (record.user && record.user.name) || record.name || '未命名';
-      var _person = ARCH.ensure(_uname, { gender: record.user && record.user.gender });
+      var _person = ARCH.ensure(_uname, {
+        gender: record.user && record.user.gender,
+        phone: record.user && record.user.phone,
+        address: record.user && record.user.address
+      });
       ARCH.addTcm(_person.id, record);
       ARCH.setCurrent(_person.id);
       renderArchiveBar();

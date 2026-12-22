@@ -1011,6 +1011,10 @@ function archEditPerson(id){
     + '</div>'
     + '<div class="arch-form-label">地点（可选，用于真太阳时）</div>'
     + '<input id="arch-edit-loc" class="arch-form-input" maxlength="30" placeholder="省市区" value="' + _escHtml(bt.loc || '') + '">'
+    + '<div class="arch-form-label">手机号（可选）</div>'
+    + '<input id="arch-edit-phone" class="arch-form-input" maxlength="30" placeholder="联系电话" value="' + _escHtml(p.phone || '') + '">'
+    + '<div class="arch-form-label">通讯地址（可选）</div>'
+    + '<input id="arch-edit-address" class="arch-form-input" maxlength="80" placeholder="省市区/街道" value="' + _escHtml(p.address || '') + '">'
     + '<div class="arch-form-hint">时辰按 23:00–00:59 为子时；年柱以立春为界。修改生辰后，原有命理排盘需重新排盘。</div>'
     + '<div style="display:flex;gap:8px;margin-top:16px">'
     +   '<button onclick="archSavePerson(\'' + _escHtml(p.id) + '\')" style="flex:1;padding:10px;border:none;border-radius:8px;background:var(--p);color:#fff;font-size:13px;cursor:pointer;font-family:inherit">保存</button>'
@@ -1036,6 +1040,7 @@ function archSavePerson(id){
   function _sv(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
   var by = _sv('arch-edit-y'), bm = _sv('arch-edit-m'), bd = _sv('arch-edit-d');
   var bh = _sv('arch-edit-h'), bmi = _sv('arch-edit-mi'), bloc = _sv('arch-edit-loc');
+  var phone = _sv('arch-edit-phone'), address = _sv('arch-edit-address');
   var anyDate = by || bm || bd || bh || bmi;
   var birth = null;
   if (anyDate || bloc) {
@@ -1080,6 +1085,14 @@ function archSavePerson(id){
     p.gender = gender;
     (p.tcm || []).forEach(function (r) { if (r.user) r.user.gender = gender; });
     if (p.bazi) p.bazi.g = gender;
+  }
+  if (phone && phone !== (p.phone || '')) {
+    p.phone = phone;
+    (p.tcm || []).forEach(function (r) { if (r.user) r.user.phone = phone; });
+  }
+  if (address && address !== (p.address || '')) {
+    p.address = address;
+    (p.tcm || []).forEach(function (r) { if (r.user) r.user.address = address; });
   }
   ARCH.save(p);
   // 本地 API 模式下同步磁盘命理档案的名字/性别（先取完整记录再写回，避免覆盖丢数据）

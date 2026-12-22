@@ -66,7 +66,7 @@
       for (var i = 0; i < arr.length; i++) if (arr[i].name === n) { p = arr[i]; break; }
       if (!p) {
         p = {
-          id: uid(), name: n, gender: '', birth: null,
+          id: uid(), name: n, gender: '', birth: null, phone: '', address: '',
           bazi: null, tcm: [], disc: [],
           created_at: nowISO(), updated_at: nowISO()
         };
@@ -75,6 +75,8 @@
       if (extra) {
         if (extra.gender && !p.gender) p.gender = extra.gender;
         if (extra.birth && !p.birth) p.birth = extra.birth;
+        if (extra.phone && extra.phone !== '-' && !p.phone) p.phone = extra.phone;
+        if (extra.address && extra.address !== '-' && !p.address) p.address = extra.address;
       }
       p.updated_at = nowISO();
       write(arr);
@@ -300,7 +302,11 @@
 
       readLegacy(LEGACY.tcm).forEach(function (r) {
         var name = (r.user && r.user.name) || r.name || '未命名';
-        var p = ARCH.ensure(name, { gender: (r.user && r.user.gender) || '' });
+        var p = ARCH.ensure(name, {
+          gender: (r.user && r.user.gender) || '',
+          phone: r.user && r.user.phone,
+          address: r.user && r.user.address
+        });
         p.tcm = p.tcm || [];
         var has = false;
         for (var i = 0; i < p.tcm.length; i++) if (sameId(p.tcm[i].id, r.id)) { has = true; break; }
