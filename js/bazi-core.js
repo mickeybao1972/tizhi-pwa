@@ -363,9 +363,55 @@ const BZ_CITIES={'北京':116.4,'上海':121.5,'天津':117.2,'重庆':106.5,'�
 
 function bzTrueSolarOffset(city){if(!city)return 0;var lon=BZ_CITIES[city];if(!lon)return 0;return Math.round((lon-120)*4);}// 返回分钟（正值=当地比北京慢，需加；负值=比北京快）
 
-function toggleCal(){}
+function _bzLunarInputToSolar(y, m, d) {
+  if (typeof Lunar === 'undefined') throw new Error('日历库未加载');
+  var mi = Math.floor(m), di = Math.floor(d);
+  if (!(y >= 1900 && y <= 2200)) throw new Error('阴历年份请在 1900–2200 之间');
+  if (mi < 1 || mi > 12 || m !== mi && m !== mi + 0.5) throw new Error('阴历月份请填 1–12（闰月如 5.5）');
+  if (di < 1 || di > 30 || d !== di) throw new Error('阴历日期请填 1–30 的整数');
+  // lunar.js 约定：负数月份表示闰月（如 -4 = 闰四月）
+  var lunar = Lunar.fromYmd(+y, (m !== mi) ? -mi : mi, di);
+  return lunar.getSolar();
+}
 
-function getBaziDateTime(){var name=document.getElementById('bz-name').value.trim();var h=+document.getElementById('bz-h').value,miv=+document.getElementById('bz-mi').value;if(!(h>=0)){return{err:'请填写时'};}var yv=+document.getElementById('bz-y').value,mv=+document.getElementById('bz-m').value,dv=+document.getElementById('bz-d').value;if(!(yv&&mv&&dv)){return{err:'请把阳历年月日填完整'};}return{dt:new Date(yv,mv-1,dv,h,miv,0),name:name};}
+function toggleCal() {
+  var el = document.getElementById('bz-cal');
+  var cal = el ? el.value : 'solar';
+  var hint = document.getElementById('bz-lunar-hint');
+  if (hint) hint.style.display = cal === 'lunar' ? 'block' : 'none';
+  var m = document.getElementById('bz-m');
+  if (m) {
+    m.step = '0.5';
+    m.max = cal === 'lunar' ? '12.5' : '12';
+    m.placeholder = cal === 'lunar' ? '如5.5' : '1-12';
+  }
+  var d = document.getElementById('bz-d');
+  if (d) d.max = cal === 'lunar' ? '30' : '31';
+}
+
+function getBaziDateTime() {
+  var calEl = document.getElementById('bz-cal');
+  var cal = calEl ? calEl.value : 'solar';
+  var name = document.getElementById('bz-name').value.trim();
+  var h = +document.getElementById('bz-h').value, miv = +document.getElementById('bz-mi').value;
+  if (!(h >= 0) || h > 23) return { err: '请填写时（0–23）' };
+  if (!(miv >= 0)) miv = 0;
+  var yv = +document.getElementById('bz-y').value, mv = +document.getElementById('bz-m').value, dv = +document.getElementById('bz-d').value;
+  if (cal === 'lunar') {
+    if (!(yv && mv && dv)) return { err: '请把阴历年月日填完整' };
+    try {
+      var solar = _bzLunarInputToSolar(yv, mv, dv);
+      return { dt: new Date(solar.getYear(), solar.getMonth() - 1, solar.getDay(), h, miv, 0), name: name, cal: 'lunar', lunarYear: yv, lunarMonth: mv, lunarDay: dv };
+    } catch (e) { return { err: '阴历日期无效：' + e.message }; }
+  }
+  if (!(yv && mv && dv)) return { err: '请把阳历年月日填完整' };
+  if (mv < 1 || mv > 12 || Math.floor(mv) !== mv || dv < 1 || dv > 31 || Math.floor(dv) !== dv || yv < 1900 || yv > 2100) {
+    return { err: '请填写有效的阳历年月日（1900–2100）' };
+  }
+  var dt = new Date(yv, mv - 1, dv, h, miv, 0);
+  if (dt.getFullYear() !== yv || dt.getMonth() !== mv - 1 || dt.getDate() !== dv) return { err: '阳历日期不存在，请检查' };
+  return { dt: dt, name: name, cal: 'solar', lunarYear: null, lunarMonth: null, lunarDay: null };
+}
 
 // ========== 档案存储：电脑端走 Flask API，手机端走 localStorage ==========
 
@@ -764,9 +810,12 @@ function saveBaziRecordAuto(){
 
   var y=+document.getElementById('bz-y').value,m=+document.getElementById('bz-m').value,d=+document.getElementById('bz-d').value,h=+document.getElementById('bz-h').value,mi=+document.getElementById('bz-mi').value;
 
+  var calEl=document.getElementById('bz-cal');
+  var cal=calEl?calEl.value:'solar';
+
   var rec={
 
-    name:name,y:y,m:m,d:d,h:h,mi:mi,loc:loc,
+    name:name,y:y,m:m,d:d,h:h,mi:mi,loc:loc,cal:cal,
 
     g:document.getElementById('bz-g').value,
 
@@ -779,6 +828,9 @@ function saveBaziRecordAuto(){
     eightchar:(window.BZ_LAST_BAZI||'')
 
   };
+  if(cal==='lunar'){
+    try{ var _solRec=_bzLunarInputToSolar(y,m,d); rec.solar={y:_solRec.getYear(),m:_solRec.getMonth(),d:_solRec.getDay()}; }catch(_calEx){}
+  }
 
   // 同步写入统一档案（以人归档）
   try {
@@ -927,6 +979,10 @@ function loadBaziRecord(id){
 function _fillFormAndRun(rec){
 
   document.getElementById('bz-name').value=rec.name||'';
+
+  var _calEl=document.getElementById('bz-cal');
+  if(_calEl)_calEl.value=rec.cal||'solar';
+  if(typeof toggleCal==='function')toggleCal();
 
   document.getElementById('bz-g').value=rec.g||'男';
 
@@ -2222,9 +2278,19 @@ function runBazi(isReload, rec){
 
   if(isReload && rec){
 
-    var y=rec.y||1990,m=rec.m||1,d=rec.d||1,h=rec.h||12,mi=rec.mi||0;
-
-    dt=new Date(y,m-1,d,h,mi,0);name=rec.name||'';birthYear=rec.birthYear||y;
+    var y=rec.y||1990,m=rec.m||1,d=rec.d||1,h=(rec.h==null?12:rec.h),mi=rec.mi||0;
+    try{
+      if(rec.cal==='lunar'){
+        var _solR=_bzLunarInputToSolar(y,m,d);
+        dt=new Date(_solR.getYear(),_solR.getMonth()-1,_solR.getDay(),h,mi,0);
+        window.BZ_INPUT_CAL='lunar';window.BZ_INPUT_LUNAR={y:y,m:m,d:d};
+      }else{
+        dt=new Date(y,m-1,d,h,mi,0);
+        window.BZ_INPUT_CAL='solar';window.BZ_INPUT_LUNAR=null;
+      }
+    }catch(ex){err.textContent='阴历日期无效：'+ex.message;return;}
+    var _offR=bzTrueSolarOffset(rec.loc||'');if(_offR!==0){dt=new Date(dt.getTime()+_offR*60000);}
+    name=rec.name||'';birthYear=rec.birthYear||dt.getFullYear();
 
   }else{
 

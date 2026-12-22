@@ -650,6 +650,8 @@ function _escHtml(s){
 
 // 进入命理页并加载某个人的盘
 function _bzSetDefaultForm(){
+  var _dc = document.getElementById('bz-cal');
+  if (_dc) { _dc.value = 'solar'; if (typeof toggleCal === 'function') toggleCal(); }
   var defs = { y: 1990, m: 1, d: 1, h: 12, mi: 0 };
   ['y','m','d','h','mi'].forEach(function (k) {
     var el = document.getElementById('bz-' + k);

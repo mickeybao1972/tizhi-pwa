@@ -241,7 +241,19 @@
       if (!p || !data) return p;
       if (!p.bazi) p.bazi = data;
       if (data.g && !p.gender) p.gender = data.g;
-      if (data.y) {
+      // 生辰统一用阳历存：阴历输入优先用保存好的 solar；旧阴历记录现场换算
+      var by = null, bm = null, bd = null;
+      if (data.solar && data.solar.y) { by = data.solar.y; bm = data.solar.m; bd = data.solar.d; }
+      else if (data.cal === 'lunar' && typeof Lunar !== 'undefined') {
+        try {
+          var _lm = Math.floor(data.m), _ld = Math.floor(data.d);
+          var _so = Lunar.fromYmd(data.y, data.m !== _lm ? -_lm : _lm, _ld).getSolar();
+          by = _so.getYear(); bm = _so.getMonth(); bd = _so.getDay();
+        } catch (e) {}
+      }
+      if (by && bm && bd) {
+        p.birth = { y: by, m: bm, d: bd, h: data.h, mi: data.mi, loc: data.loc || '' };
+      } else if (data.y) {
         p.birth = { y: data.y, m: data.m, d: data.d, h: data.h, mi: data.mi, loc: data.loc || '' };
       }
       return ARCH.save(p);

@@ -1241,11 +1241,18 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         <div style="display:flex;flex-direction:column;font-size:11px;color:#666"><label>姓名</label><input id="bz-name" type="text" placeholder="张三" style="width:64px;padding:6px;border:1px solid #ddd;border-radius:6px"></div>
 
+        <div style="display:flex;flex-direction:column;font-size:11px;color:#666"><label>历法</label>
+          <select id="bz-cal" onchange="toggleCal()" style="padding:6px;border:1px solid #ddd;border-radius:6px;font-size:11px">
+            <option value="solar">公历</option>
+            <option value="lunar">阴历</option>
+          </select>
+        </div>
+
         
 
         <div style="display:flex;flex-direction:column;font-size:11px;color:#666"><label>年</label><input id="bz-y" type="number" value="1990" min="1900" max="2100" style="width:64px;padding:6px;border:1px solid #ddd;border-radius:6px"></div>
 
-        <div style="display:flex;flex-direction:column;font-size:11px;color:#666"><label>月</label><input id="bz-m" type="number" value="1" min="1" max="12" style="width:56px;padding:6px;border:1px solid #ddd;border-radius:6px"></div>
+        <div style="display:flex;flex-direction:column;font-size:11px;color:#666"><label>月</label><input id="bz-m" type="number" value="1" min="1" max="12" step="0.5" style="width:56px;padding:6px;border:1px solid #ddd;border-radius:6px"></div>
 
         <div style="display:flex;flex-direction:column;font-size:11px;color:#666"><label>日</label><input id="bz-d" type="number" value="1" min="1" max="31" style="width:56px;padding:6px;border:1px solid #ddd;border-radius:6px"></div>
 
@@ -1281,6 +1288,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         </datalist>
 
+        <div id="bz-lunar-hint" style="display:none;flex-basis:100%;font-size:10px;color:#888;margin-top:-4px">阴历：年、月、日按农历填写；闰月请在月份上加 0.5（如闰五月填 5.5），日期填 1–30。</div>
+
         
 
       </div>
@@ -1298,7 +1307,6 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
     </div>
 
     <!-- 命理页不再维护自己的存档列表：档案统一在「📋 档案」里按人管理 -->
-    <div style="display:flex;gap:6px;margin-top:8px"><button onclick="bzSaveNow()" style="flex:1;background:#8B4513;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;cursor:pointer">💾 存入当前档案</button><button onclick="bzExportAll()" style="flex:1;background:#1565c0;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;cursor:pointer">📤 导出</button><label style="flex:1;background:#2e7d32;color:#fff;border-radius:6px;padding:6px;font-size:12px;cursor:pointer;text-align:center;display:inline-block">📥 导入<input type="file" accept=".json,application/json" onchange="bzImportFromFile(event)" style="display:none"></label><button onclick="bzImportFromText()" style="flex:1;background:#6a1b9a;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;cursor:pointer">📝 粘贴</button></div><div id="bz-storage-msg" style="margin-top:6px;font-size:11px;color:#888"></div>
 
     
 
