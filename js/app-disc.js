@@ -875,12 +875,12 @@ function renderHistoryPage(){
   }).join('');
 
   container.innerHTML =
-      _arcSection('🔮', '命理档案', baziPeople.length, baziHtml,
-                  '还没有命理档案，去「🔮 命理」排一次盘')
-    + _arcSection('🌿', '体质记录', tcmRows.length, tcmHtml,
+      _arcSection('🌿', '体质记录', tcmRows.length, tcmHtml,
                   '还没有体质测评，去「🌿 身体」测一次')
     + _arcSection('🐯', 'DISC 记录', discRows.length, discHtml,
-                  '还没有 DISC 测评，去「🐯 性格」测一次');
+                  '还没有 DISC 测评，去「🐯 性格」测一次')
+    + _arcSection('🔮', '命理档案', baziPeople.length, baziHtml,
+                  '还没有命理档案，去「🔮 命理」排一次盘');
 }
 
 // ═══ 当前档案 chip：全站统一渲染 ═══
