@@ -668,7 +668,7 @@ function syncBaziFromArchive(resetIfEmpty){
   try {
     var b = p.bazi;
     if (b) {
-      // 有完整命盘数据（eightchar/result）直接重排，不需要走网络
+      // 有完整命盘数据（eightchar/result/y）直接重排，不需要走网络
       if (b.eightchar || b.result || b.y) {
         if (typeof _fillFormAndRun === 'function') {
           var rec = {};
@@ -684,10 +684,13 @@ function syncBaziFromArchive(resetIfEmpty){
         } else if (b.id && typeof loadBaziRecord === 'function') {
           loadBaziRecord(b.id);
         }
-      } else if (b.id && typeof loadBaziRecord === 'function') {
-        loadBaziRecord(b.id); // 只有概要的旧档案，按 id 拉完整记录
+        return;
       }
-      return;
+      // 概要命盘但档案里有生辰：直接按生辰重排，避免再按 id 去读一个找不到的旧档案
+      if (!(p.birth && p.birth.y) && b.id && typeof loadBaziRecord === 'function') {
+        loadBaziRecord(b.id);
+        return;
+      }
     }
     // 没有命盘但有生辰：按档案里的生辰排盘（会写回命理档案）
     if (p.birth && p.birth.y) {

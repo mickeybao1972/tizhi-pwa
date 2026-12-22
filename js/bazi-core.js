@@ -861,23 +861,62 @@ function deleteBaziRecord(id){
 
 }
 
+// 命理读取失败时，从统一档案（archives_v2）按 id 或人找回
+function _baziFallbackFromArchive(id){
+  try {
+    if (!window.ARCH || typeof ARCH.all !== 'function') return false;
+    var arr = ARCH.all();
+    for (var i = 0; i < arr.length; i++) {
+      var p = arr[i];
+      if (p.id === id || (p.bazi && p.bazi.id === id)) {
+        if (p.bazi && p.bazi.y) {
+          var rec = {};
+          for (var k in p.bazi) rec[k] = p.bazi[k];
+          rec.name = rec.name || p.name || '';
+          rec.g = rec.g || p.gender || '男';
+          if (rec.m == null) rec.m = 1;
+          if (rec.d == null) rec.d = 1;
+          if (rec.h == null) rec.h = 0;
+          if (rec.mi == null) rec.mi = 0;
+          rec.loc = rec.loc || '';
+          _fillFormAndRun(rec);
+          return true;
+        }
+        if (p.birth && p.birth.y) {
+          _fillFormAndRun({
+            name: p.name || '', g: p.gender || '男',
+            y: p.birth.y, m: p.birth.m || 1, d: p.birth.d || 1,
+            h: (p.birth.h == null ? 0 : p.birth.h), mi: (p.birth.mi || 0),
+            loc: p.birth.loc || ''
+          });
+          return true;
+        }
+      }
+    }
+  } catch (e) {}
+  return false;
+}
+
 function loadBaziRecord(id){
 
   if(BZ_USE_API){
 
     fetch(BZ_API_BASE + '/archive/'+id).then(function(r){return r.json()}).then(function(data){
 
-      if(!data.success){ alert('加载失败: '+data.error); return; }
+      if(!data.success){ if(!_baziFallbackFromArchive(id)){ var _e1=document.getElementById('bz-err'); if(_e1)_e1.textContent='未找到该档案的命理数据，请重新排盘保存'; } return; }
 
       _fillFormAndRun(data.archive);
 
-    }).catch(function(e){ alert('加载失败: '+e.message); });
+    }).catch(function(e){ if(!_baziFallbackFromArchive(id)){ var _e2=document.getElementById('bz-err'); if(_e2)_e2.textContent='命理档案读取失败：'+(e && e.message ? e.message : '请检查网络'); } });
 
   } else {
 
     var rec = _lsGet(id);
 
-    if(!rec){ alert('档案不存在'); return; }
+    if(!rec){
+      if (!_baziFallbackFromArchive(id)){ var _e3=document.getElementById('bz-err'); if(_e3)_e3.textContent='未找到该档案的命理数据，请重新排盘保存'; }
+      return;
+    }
 
     _fillFormAndRun(rec);
 
