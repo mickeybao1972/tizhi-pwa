@@ -664,7 +664,7 @@ function _bzSetDefaultForm(){
 
 // 命理上下文：命理主页 + 面诊 + 十二正经 两个独立页
 function _inBaziContext(){
-  var ids = ['p-bazi', 'p-mianzhen', 'p-jingluo'];
+  var ids = ['p-bazi', 'p-mianzhen', 'p-jingluo', 'p-children', 'p-wuxing'];
   for (var i = 0; i < ids.length; i++) {
     var el = document.getElementById(ids[i]);
     if (el && el.classList.contains('active')) return true;
@@ -734,6 +734,14 @@ function syncBaziFromArchive(resetIfEmpty){
       if (_jlEl) _jlEl.innerHTML = '<div style="font-size:12px;color:#999;padding:12px">请先排盘，再查看十二正经能量分布。</div>';
       var _mzEl = document.getElementById('bz-mianzhen-content');
       if (_mzEl) _mzEl.innerHTML = '<div style="font-size:12px;color:#999;padding:12px">请先排盘，再查看面诊参考。</div>';
+      var _chEl = document.getElementById('bz-children');
+      if (_chEl) _chEl.innerHTML = '<div style="font-size:12px;color:#999;padding:12px">请先排盘，再查看子女推算。</div>';
+      var _ch2El = document.getElementById('bz-children-v2');
+      if (_ch2El) { _ch2El.innerHTML = ''; _ch2El.style.display = 'none'; }
+      var _wxEl = document.getElementById('bz-wuxing-box');
+      if (_wxEl) _wxEl.innerHTML = '<div style="font-size:12px;color:#999;padding:12px">请先排盘，再查看当日五行能量图。</div>';
+      var _wxc = document.getElementById('bz-wuxing-trend-canvas');
+      if (_wxc) { try { _wxc.width = 0; _wxc.height = 0; } catch (e) {} }
     }
   } catch (e) { console.warn('[BZ] syncBaziFromArchive', e); }
 }

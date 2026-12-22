@@ -1828,7 +1828,8 @@ function showModule(mod){
 function showBaziSubpage(which){
   // 先走命理入口：带入当前档案的八字，并重新渲染两个参考模块
   showModule('bz');
-  var id = which === 'mianzhen' ? 'p-mianzhen' : (which === 'jingluo' ? 'p-jingluo' : '');
+  var _map = { mianzhen: 'p-mianzhen', jingluo: 'p-jingluo', children: 'p-children', wuxing: 'p-wuxing' };
+  var id = _map[which] || '';
   if (!id) return;
   var el = document.getElementById(id);
   if (!el) return;
@@ -1840,6 +1841,8 @@ function showBaziSubpage(which){
   try {
     if (which === 'mianzhen' && typeof renderMianZhen === 'function') renderMianZhen();
     if (which === 'jingluo' && typeof renderJingLuo === 'function') renderJingLuo();
+    // 五行趋势 canvas 在隐藏页里宽高为 0，切到可见后再画一次
+    if (which === 'wuxing' && typeof renderWuXingTrend === 'function') renderWuXingTrend();
   } catch (e) {}
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }

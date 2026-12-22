@@ -1317,6 +1317,9 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="bz-ext-links">
         <button type="button" class="bz-ext-link" onclick="showBaziSubpage('mianzhen')" title="面诊参考">🌿 面诊参考<small>望而知之谓之神 · 五行望诊</small></button>
         <button type="button" class="bz-ext-link" onclick="showBaziSubpage('jingluo')" title="十二正经能量分布（子午流注）">🩺 十二正经能量<small>子午流注 · 十二经络分布</small></button>
+      
+        <button type="button" class="bz-ext-link" onclick="showBaziSubpage('children')" title="子女推算">👶 子女推算<small>大运 · 流年 · 应期参考</small></button>
+        <button type="button" class="bz-ext-link" onclick="showBaziSubpage('wuxing')" title="当日五行能量图">🌿 当日五行能量图<small>今日五行 · 一生能量趋势</small></button>
       </div>
 
 
@@ -1333,42 +1336,9 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div id="bz-social" style="display:none"></div>
       <div id="bz-analysis" style="display:none"><div id="bz-vice" style="background:#fff;border-radius:10px;padding:12px;text-align:center;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)"></div></div>
 
-      <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
+      
 
-        <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
-
-        <h3 style="font-size:13px;color:#8B4513;margin:0 0 10px;border-left:3px solid #8B4513;padding-left:8px">👶 子女推算</h3>
-
-        <div id="bz-children"></div>
-        <div id="bz-children-v2" style="margin-top:12px;padding:12px;background:#f0f8f0;border-radius:8px;border:1px solid #4A7C59;display:none"></div>
-
-        <p style="font-size:10px;color:#888;text-align:center;margin-top:8px">子女星以大运、流年寻应期（15–50岁生育窗口），月份流日仅作参考，纯娱乐</p>
-
-      </div>
-
-      </div>
-
-      <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
-
-        <h3 style="font-size:13px;color:#4A7C59;margin:0 0 10px;border-left:3px solid #4A7C59;padding-left:8px">🌿 当日五行能量图</h3>
-
-        <div id="bz-wuxing-box"></div>
-
-        <div id="bz-wuxing-trend" style="margin-top:15px;padding:12px;background:#f8f9fa;border-radius:8px">
-
-          <div style="font-size:11px;color:#666;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed #ddd;line-height:1.6">
-
-            📊 <b>历史趋势图算法说明</b><br/>
-
-            横轴=年龄（0→100岁，101 点），纵轴=五行能量；每岁一算：本命（天干10/地支8/藏干6·3）+ 起运后大运（×15）+ 流年（×12）
-
-          </div>
-
-          <canvas id="bz-wuxing-trend-canvas" style="width:100%;height:200px"></canvas>
-
-        </div>
-
-      </div>
+      
 
       
 
@@ -1471,6 +1441,61 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         </div>
   </div>
 </div>
+
+<!-- 命理独立模块：子女推算 -->
+<div id="p-children" class="page" style="padding:16px 12px 100px">
+  <div style="max-width:720px;margin:0 auto;width:100%">
+    <div class="backbar">
+      <button class="back-btn" onclick="showModule('bz')">← 命理</button>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+    </div>
+<div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
+
+        <h3 style="font-size:13px;color:#8B4513;margin:0 0 10px;border-left:3px solid #8B4513;padding-left:8px">👶 子女推算</h3>
+
+        <div id="bz-children"></div>
+        <div id="bz-children-v2" style="margin-top:12px;padding:12px;background:#f0f8f0;border-radius:8px;border:1px solid #4A7C59;display:none"></div>
+
+        <p style="font-size:10px;color:#888;text-align:center;margin-top:8px">子女星以大运、流年寻应期（15–50岁生育窗口），月份流日仅作参考，纯娱乐</p>
+
+      </div>
+  </div>
+</div>
+
+<!-- 命理独立模块：当日五行能量图 -->
+<div id="p-wuxing" class="page" style="padding:16px 12px 100px">
+  <div style="max-width:720px;margin:0 auto;width:100%">
+    <div class="backbar">
+      <button class="back-btn" onclick="showModule('bz')">← 命理</button>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+    </div>
+<div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
+
+        <h3 style="font-size:13px;color:#4A7C59;margin:0 0 10px;border-left:3px solid #4A7C59;padding-left:8px">🌿 当日五行能量图</h3>
+
+        <div id="bz-wuxing-box"></div>
+
+        <div id="bz-wuxing-trend" style="margin-top:15px;padding:12px;background:#f8f9fa;border-radius:8px">
+
+          <div style="font-size:11px;color:#666;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed #ddd;line-height:1.6">
+
+            📊 <b>历史趋势图算法说明</b><br/>
+
+            横轴=年龄（0→100岁，101 点），纵轴=五行能量；每岁一算：本命（天干10/地支8/藏干6·3）+ 起运后大运（×15）+ 流年（×12）
+
+          </div>
+
+          <canvas id="bz-wuxing-trend-canvas" style="width:100%;height:200px"></canvas>
+
+        </div>
+
+      </div>
+  </div>
+</div>
+
+
 
 
 
@@ -1878,7 +1903,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   transition:transform .18s,box-shadow .18s;}
 .bz-ext-link small{font-size:10px;color:#8A7A62;font-weight:500;}
 .bz-ext-link:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(88,66,38,.15);}
-#p-mianzhen .backbar,#p-jingluo .backbar{max-width:720px;}
+#p-mianzhen .backbar,#p-jingluo .backbar,#p-children .backbar,#p-wuxing .backbar{max-width:720px;}
 @media (max-width:360px){.bz-ext-links{grid-template-columns:1fr;}}
 </style>
 
