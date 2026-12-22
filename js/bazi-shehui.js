@@ -133,19 +133,20 @@ for(var i=0;i<rels.length;i++){
       tIn:inner[rels[i].id]/maxIn, tOut:outer[rels[i].id]/maxOut};
   }
 
-  // 外圈环衬底：本命五行评分最高的五行
+  // 外圈环衬底：后天外圈（所选大运/流年/流月/流日，未选时取今日）的最强五行
+  // 用上面已经算好的 outer 十神能量，按“十神→五行”归并后取最高；
+  // 这与外圈节点用的是同一套后天数据，不再读本命四柱的五行评分。
+  var outerElementScore={'木':0,'火':0,'土':0,'金':0,'水':0};
+  keys.forEach(function(k){
+    var twx=TEN_WX[k];
+    var wx=twx?((WX_CYCLE[DM_WX]||{})[twx]||DM_WX):DM_WX;
+    outerElementScore[wx]+=(outer[k]||0);
+  });
   var strongestEl='木', strongestScore=-1;
-  try {
-    var _wxScores=(window.BZ_LAST_RESULT&&window.BZ_LAST_RESULT.wuxing)||null;
-    if(!_wxScores && window.BZ_LAST_RESULT && window.BZ_LAST_RESULT.wuxingCount) _wxScores=BZ_LAST_RESULT.wuxingCount;
-    if(!_wxScores && typeof calculateWuXingForPillars==='function' && typeof BZ_PILLARS!=='undefined' && BZ_PILLARS) _wxScores=calculateWuXingForPillars(BZ_PILLARS);
-    if(_wxScores){
-      ['木','火','土','金','水'].forEach(function(k){
-        var v=Number(_wxScores[k]||0);
-        if(v>strongestScore){ strongestScore=v; strongestEl=k; }
-      });
-    }
-  } catch(e) {}
+  ['木','火','土','金','水'].forEach(function(k){
+    var v=Number(outerElementScore[k]||0);
+    if(v>strongestScore){ strongestScore=v; strongestEl=k; }
+  });
   if(!(strongestScore>0)) strongestEl=DM_WX;
   var strongestColor=WX_COLOR_MAP[strongestEl]||DM_COLOR;
   function _ringTint(hex, ratio){
@@ -251,11 +252,11 @@ for(var i=0;i<rels.length;i++){
   var LEGEND_HTML='<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:11.5px;color:#555;padding:2px 4px;margin-top:2px"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:3px;background:#555;display:inline-block"></span>日主→内圈(本命骨架)</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:3px;background:#1e88e5;display:inline-block"></span>十神合化(亲密同类)</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:3px;background:#fb8c00;display:inline-block"></span>内→外橙线=当前被激发</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:0;border-top:2px dashed #bbb;display:inline-block"></span>内→外灰虚=沉寂</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:0;border-top:2px solid #43a047;display:inline-block"></span><span style="width:12px;height:0;border-top:2px solid #e53935;display:inline-block"></span><span style="width:12px;height:0;border-top:2px solid #fb8c00;display:inline-block"></span>内圈关系:相生/相克/中性</span></div>';
   var html='<div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">';
   html+='<h3 style="font-size:13px;color:#8B4513;margin:0 0 6px;border-left:3px solid #8B4513;padding-left:8px">🌐 社会关系总览 — 十神能量(本命内圈 × 后天外圈)</h3>';
-  html+='<p style="color:#666;margin:0 0 12px 0;font-size:12px">内圈=你天生的十神能量(本命四柱)；外圈=所选大运/流年/流月/流日激发的能量(未选时取今日)。节点越大该十神越强。外圈标签含：十神名·六亲(分男女)·脏腑·社会身份。日主到内圈灰线是本性骨架，内外橙线表示此刻正被运势激发。内圈环衬底取日主五行的浅色，外圈环衬底取本命五行评分最高者的颜色。</p>';
+  html+='<p style="color:#666;margin:0 0 12px 0;font-size:12px">内圈=你天生的十神能量(本命四柱)；外圈=所选大运/流年/流月/流日激发的能量(未选时取今日)。节点越大该十神越强。外圈标签含：十神名·六亲(分男女)·脏腑·社会身份。日主到内圈灰线是本性骨架，内外橙线表示此刻正被运势激发。内圈环衬底取日主五行的浅色，外圈环衬底取当前所选大运/流年/流月/流日（未选时取今日）的最强五行颜色。</p>';
   html+='<div style="display:flex;justify-content:center;flex-wrap:wrap;margin-bottom:16px">'+svg+'</div>';
   var RING_LEGEND='<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:11.5px;color:#555;padding:6px 4px 0">'
     + '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:10px;border-radius:5px;background:'+innerBandColor+';display:inline-block;border:1px solid '+DM_COLOR+'33"></span>内圈环衬底：日主'+DM_WX+'（浅色）</span>'
-    + '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:10px;border-radius:5px;background:'+outerBandColor+';display:inline-block;border:1px solid '+strongestColor+'33"></span>外圈环衬底：本命最强五行 '+strongestEl+'</span>'
+    + '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:10px;border-radius:5px;background:'+outerBandColor+';display:inline-block;border:1px solid '+strongestColor+'33"></span>外圈环衬底：后天最强五行 '+strongestEl+'</span>'
     + '</div>';
   html+=LEGEND_HTML;
   html+=RING_LEGEND;
