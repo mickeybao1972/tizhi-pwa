@@ -659,6 +659,7 @@ function _bzSetDefaultForm(){
   });
   var loc = document.getElementById('bz-loc');
   if (loc) loc.value = '';
+  if (typeof _bzUpdateCalPreview === 'function') _bzUpdateCalPreview();
 }
 
 // ═══ 命理 ↔ 当前档案：进入命理/切换当前档案时立即带出八字 ═══

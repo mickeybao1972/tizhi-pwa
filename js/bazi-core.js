@@ -374,9 +374,59 @@ function _bzLunarInputToSolar(y, m, d) {
   return lunar.getSolar();
 }
 
-function toggleCal() {
+function _bzSolarToLunarInput(y, m, d) {
+  var lunar = Lunar.fromSolar(Solar.fromYmd(y, m, d));
+  var lm = lunar.getMonth();
+  return { y: lunar.getYear(), m: lm < 0 ? (-lm + 0.5) : lm, d: lunar.getDay() };
+}
+
+function _bzUpdateCalPreview() {
+  var el = document.getElementById('bz-cal-preview');
+  if (!el) return;
+  var calEl = document.getElementById('bz-cal');
+  var cal = calEl ? calEl.value : 'solar';
+  var y = +document.getElementById('bz-y').value, m = +document.getElementById('bz-m').value, d = +document.getElementById('bz-d').value;
+  if (!(y && m && d)) { el.textContent = ''; return; }
+  try {
+    if (cal === 'lunar') {
+      var s = _bzLunarInputToSolar(y, m, d);
+      el.textContent = '对应阳历：' + s.getYear() + '年' + s.getMonth() + '月' + s.getDay() + '日';
+    } else {
+      var dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) { el.textContent = ''; return; }
+      var lunar = Lunar.fromSolar(Solar.fromYmd(y, m, d));
+      el.textContent = '对应阴历：' + lunar.getYear() + '年' + lunar.getMonthInChinese() + '月' + lunar.getDayInChinese();
+    }
+  } catch (e) { el.textContent = ''; }
+}
+
+function _bzConvertDateFields(fromCal, toCal) {
+  var yEl = document.getElementById('bz-y'), mEl = document.getElementById('bz-m'), dEl = document.getElementById('bz-d');
+  if (!yEl || !mEl || !dEl) return;
+  var y = +yEl.value, m = +mEl.value, d = +dEl.value;
+  if (!(y && m && d)) return;
+  try {
+    var out;
+    if (fromCal === 'solar' && toCal === 'lunar') {
+      var dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return;
+      out = _bzSolarToLunarInput(y, m, d);
+    } else if (fromCal === 'lunar' && toCal === 'solar') {
+      var sol = _bzLunarInputToSolar(y, m, d);
+      out = { y: sol.getYear(), m: sol.getMonth(), d: sol.getDay() };
+    } else { return; }
+    yEl.value = out.y; mEl.value = out.m; dEl.value = out.d;
+  } catch (e) { /* 日期无效时保留输入，预览行会自动消失 */ }
+}
+
+// convert 仅在用户从下拉切换历法时为 true：把已经填写的生日换算到另一套历法。
+// 程序回显档案（_fillFormAndRun）不传参数，避免把档案里的原始历法值再转一次。
+function toggleCal(convert) {
   var el = document.getElementById('bz-cal');
   var cal = el ? el.value : 'solar';
+  var prev = window.__bzCalPrev || 'solar';
+  if (convert && prev !== cal) _bzConvertDateFields(prev, cal);
+  window.__bzCalPrev = cal;
   var hint = document.getElementById('bz-lunar-hint');
   if (hint) hint.style.display = cal === 'lunar' ? 'block' : 'none';
   var m = document.getElementById('bz-m');
@@ -387,7 +437,9 @@ function toggleCal() {
   }
   var d = document.getElementById('bz-d');
   if (d) d.max = cal === 'lunar' ? '30' : '31';
+  _bzUpdateCalPreview();
 }
+window.__bzCalPrev = window.__bzCalPrev || 'solar';
 
 function getBaziDateTime() {
   var calEl = document.getElementById('bz-cal');
@@ -997,6 +1049,8 @@ function _fillFormAndRun(rec){
   document.getElementById('bz-h').value=rec.h||12;
 
   document.getElementById('bz-mi').value=rec.mi||0;
+
+  _bzUpdateCalPreview();
 
   runBazi(true,rec);
 
