@@ -662,6 +662,16 @@ function _bzSetDefaultForm(){
   if (typeof _bzUpdateCalPreview === 'function') _bzUpdateCalPreview();
 }
 
+// 命理上下文：命理主页 + 面诊 + 十二正经 两个独立页
+function _inBaziContext(){
+  var ids = ['p-bazi', 'p-mianzhen', 'p-jingluo'];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el && el.classList.contains('active')) return true;
+  }
+  return false;
+}
+
 // ═══ 命理 ↔ 当前档案：进入命理/切换当前档案时立即带出八字 ═══
 // resetIfEmpty: 当前档案没有命盘也没有生辰时，重置表单并收起旧盘，避免把上一个人的盘留在页面
 function syncBaziFromArchive(resetIfEmpty){
@@ -716,7 +726,14 @@ function syncBaziFromArchive(resetIfEmpty){
       _bzSetDefaultForm();
       var res = document.getElementById('bz-result');
       if (res) res.style.display = 'none';
-      try { window.BZ_LAST_RESULT = undefined; window.BZ_LAST_EIGHTCHAR = undefined; } catch (e) {}
+      try {
+        window.BZ_LAST_RESULT = undefined; window.BZ_LAST_EIGHTCHAR = undefined;
+        window.BZ_LAST_BAZI = ''; window.BZ_PILLARS = null;
+      } catch (e) {}
+      var _jlEl = document.getElementById('bz-jingluo-list');
+      if (_jlEl) _jlEl.innerHTML = '<div style="font-size:12px;color:#999;padding:12px">请先排盘，再查看十二正经能量分布。</div>';
+      var _mzEl = document.getElementById('bz-mianzhen-content');
+      if (_mzEl) _mzEl.innerHTML = '<div style="font-size:12px;color:#999;padding:12px">请先排盘，再查看面诊参考。</div>';
     }
   } catch (e) { console.warn('[BZ] syncBaziFromArchive', e); }
 }
@@ -1133,12 +1150,8 @@ function archPickPerson(id){
     var rs = document.getElementById('report-section');
     onReport = !!(p0 && p0.classList.contains('active') && rs && rs.style.display === 'block');
   } catch (e) {}
-  // 如果此刻正在命理页，切人后立即按新档案出八字
-  var onBz = false;
-  try {
-    var bzpg = document.getElementById('p-bazi');
-    onBz = !!(bzpg && bzpg.classList.contains('active'));
-  } catch (e) {}
+  // 如果此刻在命理主页或命理的独立参考页（面诊/十二正经），切人后立即按新档案出八字
+  var onBz = _inBaziContext();
   closeHistModal();
   renderHistoryPage();
   archRefreshBodyReport();
@@ -1158,8 +1171,7 @@ function archCreatePerson(){
   ARCH.setCurrent(p.id);
   renderArchiveBar();
   if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
-  var onBz = false;
-  try { var bzpg2 = document.getElementById('p-bazi'); onBz = !!(bzpg2 && bzpg2.classList.contains('active')); } catch (e) {}
+  var onBz = _inBaziContext();
   closeHistModal();
   renderHistoryPage();
   archRefreshBodyReport();

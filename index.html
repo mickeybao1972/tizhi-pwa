@@ -1314,6 +1314,12 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
     <div id="bz-result" style="display:none">
 
+      <div class="bz-ext-links">
+        <button type="button" class="bz-ext-link" onclick="showBaziSubpage('mianzhen')" title="面诊参考">🌿 面诊参考<small>望而知之谓之神 · 五行望诊</small></button>
+        <button type="button" class="bz-ext-link" onclick="showBaziSubpage('jingluo')" title="十二正经能量分布（子午流注）">🩺 十二正经能量<small>子午流注 · 十二经络分布</small></button>
+      </div>
+
+
       <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)" id="bz-basic-panel">
 
         <h3 style="font-size:13px;color:#8B4513;margin:0 0 6px;border-left:3px solid #8B4513;padding-left:8px">基本命盘</h3><div id="bz-time-control-row" style="display:grid;grid-template-columns:140px repeat(8,1fr);width:100%;gap:0;align-items:center;margin-bottom:8px;font-size:12px"><div style="grid-column:1 / 6;display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0;overflow:hidden"><span style="color:#8B4513;font-weight:600;white-space:nowrap">时间维度</span><span id="bz-birth-dt-inline" style="color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span><button onclick="bzToggleLiuQin()" style="background:#f5f0e8;border:1px solid #c9b99a;color:#8B4513;border-radius:20px;padding:3px 10px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0" id="bz-liuqin-btn">十神</button></div><div id="bz-time-btns" style="grid-column:6 / 10;display:flex;flex-direction:column;gap:2px"></div></div><div id="bz-pan" style="overflow-x:auto"></div>
@@ -1364,19 +1370,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
       </div>
 
-      <div id="bz-jingluo" style="margin-top:18px;padding:14px;background:linear-gradient(135deg,#f8f9fa 0%,#fff5e6 100%);border-radius:10px;border-left:4px solid #8B4513;box-shadow:0 2px 6px rgba(139,69,19,.15)">
-
-          <div style="font-size:13px;color:#5D2E0A;margin-bottom:10px;padding-bottom:10px;border-bottom:2px solid #8B4513;line-height:1.6">
-
-            🩺 <b>十二正经能量分布</b> <span style="font-size:10px;color:#8B4513;background:#FFE0B2;padding:2px 6px;border-radius:4px;font-weight:normal">脏(阴经0.6) + 腑(阳经0.4)</span><br/>
-
-            <span style="font-size:11px;color:#666">十二经络 = 五行按阴阳两分；权重：阴经0.6（脏）/ 阳经0.4（腑）；分数继承堆叠柱状图总分</span>
-
-          </div>
-
-          <div id="bz-jingluo-list"></div>
-
-        </div>
+      
 
       <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
 
@@ -1412,7 +1406,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
       </div>
 
-    <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)"><h3 style="font-size:13px;color:#8B4513;margin:0 0 10px;border-left:3px solid #8B4513;padding-left:8px">🌿 面诊 — 望而知之谓之神</h3><div id="bz-mianzhen" style="background:#FFFDE7;border:1px solid #FFD54F;border-radius:8px;padding:12px"><div id="bz-mianzhen-content"></div></div></div>
+    
 
 
 
@@ -1441,6 +1435,44 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
     </div>
 
   </div>
+
+<!-- 命理独立模块：面诊 -->
+<div id="p-mianzhen" class="page" style="padding:16px 12px 100px">
+  <div style="max-width:720px;margin:0 auto;width:100%">
+    <div class="backbar">
+      <button class="back-btn" onclick="showModule('bz')">← 命理</button>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+    </div>
+<div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)"><h3 style="font-size:13px;color:#8B4513;margin:0 0 10px;border-left:3px solid #8B4513;padding-left:8px">🌿 面诊 — 望而知之谓之神</h3><div id="bz-mianzhen" style="background:#FFFDE7;border:1px solid #FFD54F;border-radius:8px;padding:12px"><div id="bz-mianzhen-content"></div></div></div>
+  </div>
+</div>
+
+<!-- 命理独立模块：十二正经能量分布（子午流注） -->
+<div id="p-jingluo" class="page" style="padding:16px 12px 100px">
+  <div style="max-width:720px;margin:0 auto;width:100%">
+    <div class="backbar">
+      <button class="back-btn" onclick="showModule('bz')">← 命理</button>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+    </div>
+<div id="bz-jingluo" style="margin-top:0;padding:14px;background:linear-gradient(135deg,#f8f9fa 0%,#fff5e6 100%);border-radius:10px;border-left:4px solid #8B4513;box-shadow:0 2px 6px rgba(139,69,19,.15)">
+
+          <div style="font-size:13px;color:#5D2E0A;margin-bottom:10px;padding-bottom:10px;border-bottom:2px solid #8B4513;line-height:1.6">
+
+            🩺 <b>十二正经能量分布</b> <span style="font-size:10px;color:#8B4513;background:#FFE0B2;padding:2px 6px;border-radius:4px;font-weight:normal">脏(阴经0.6) + 腑(阳经0.4)</span><br/>
+
+            <span style="font-size:11px;color:#666">十二经络 = 五行按阴阳两分；权重：阴经0.6（脏）/ 阳经0.4（腑）；分数继承堆叠柱状图总分</span>
+
+          </div>
+
+          <div id="bz-jingluo-list"></div>
+
+        </div>
+  </div>
+</div>
+
+
 
 </div>
 
@@ -1835,6 +1867,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .backbar .home-brand .brand-name{font-size:12px; letter-spacing:.5px;}
   .backbar .home-brand .brand-seal{width:24px; height:24px; font-size:13px;}
 }
+
+/* ---------- 命理拆出的独立模块：入口按钮 + 独立页顶部栏宽度 ---------- */
+.bz-ext-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:0 auto 14px;width:100%;}
+.bz-ext-link{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.65);
+  background:linear-gradient(135deg,rgba(255,253,248,.92),rgba(255,249,238,.74));
+  box-shadow:0 8px 22px rgba(88,66,38,.09);cursor:pointer;font-family:inherit;
+  color:#6B3E17;font-size:13px;font-weight:700;line-height:1.3;
+  transition:transform .18s,box-shadow .18s;}
+.bz-ext-link small{font-size:10px;color:#8A7A62;font-weight:500;}
+.bz-ext-link:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(88,66,38,.15);}
+#p-mianzhen .backbar,#p-jingluo .backbar{max-width:720px;}
+@media (max-width:360px){.bz-ext-links{grid-template-columns:1fr;}}
 </style>
 
 </body>

@@ -1824,6 +1824,26 @@ function showModule(mod){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+// ═══ 命理独立模块：面诊 / 十二正经能量分布（子午流注） ═══
+function showBaziSubpage(which){
+  // 先走命理入口：带入当前档案的八字，并重新渲染两个参考模块
+  showModule('bz');
+  var id = which === 'mianzhen' ? 'p-mianzhen' : (which === 'jingluo' ? 'p-jingluo' : '');
+  if (!id) return;
+  var el = document.getElementById(id);
+  if (!el) return;
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); p.style.display = 'none'; });
+  el.classList.add('active');
+  el.style.display = 'flex';
+  document.querySelectorAll('.nav-btn[data-navmod]').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.nav-btn[data-navmod="bz"]').forEach(function(b){ b.classList.add('active'); });
+  try {
+    if (which === 'mianzhen' && typeof renderMianZhen === 'function') renderMianZhen();
+    if (which === 'jingluo' && typeof renderJingLuo === 'function') renderJingLuo();
+  } catch (e) {}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 try { initTestModeUI(); } catch (e) {}
 
 refreshLang();
