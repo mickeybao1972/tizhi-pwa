@@ -786,6 +786,7 @@ function saveBaziRecordAuto(){
       var _ap = ARCH.ensure(name, { gender: rec.g });
       _ap.bazi = rec;
       ARCH._applyBazi(_ap, rec);
+      if (typeof ARCH.setCurrent === 'function') ARCH.setCurrent(_ap.id);
       if (typeof renderArchiveBar === 'function') renderArchiveBar();
     }
   } catch (_ex) { console.warn('[ARCH] 八字写入失败', _ex); }

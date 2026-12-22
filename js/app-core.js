@@ -1818,6 +1818,8 @@ function showModule(mod){
     // 体质：进入时把当前档案预填进表单 + 刷新版本选择器
     if(mod==='th' && typeof syncConstitutionFormFromArchive==='function'){syncConstitutionFormFromArchive()}
     if(mod==='th' && typeof renderTestModeUI==='function'){renderTestModeUI()}
+    // 命理：进入时自动带出当前档案的八字（有命盘直接出盘；只有生辰则排盘；都没有则清空避免串人）
+    if(mod==='bz' && typeof syncBaziFromArchive==='function'){syncBaziFromArchive(true)}
   }
   if(navMap[mod]){
     var nb=document.getElementById(navMap[mod]);

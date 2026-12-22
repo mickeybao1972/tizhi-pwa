@@ -649,16 +649,77 @@ function _escHtml(s){
 }
 
 // 进入命理页并加载某个人的盘
+function _bzSetDefaultForm(){
+  var defs = { y: 1990, m: 1, d: 1, h: 12, mi: 0 };
+  ['y','m','d','h','mi'].forEach(function (k) {
+    var el = document.getElementById('bz-' + k);
+    if (el) el.value = defs[k];
+  });
+  var loc = document.getElementById('bz-loc');
+  if (loc) loc.value = '';
+}
+
+// ═══ 命理 ↔ 当前档案：进入命理/切换当前档案时立即带出八字 ═══
+// resetIfEmpty: 当前档案没有命盘也没有生辰时，重置表单并收起旧盘，避免把上一个人的盘留在页面
+function syncBaziFromArchive(resetIfEmpty){
+  if (!window.ARCH) return;
+  var p = ARCH.current();
+  if (!p) return;
+  try {
+    var b = p.bazi;
+    if (b) {
+      // 有完整命盘数据（eightchar/result）直接重排，不需要走网络
+      if (b.eightchar || b.result || b.y) {
+        if (typeof _fillFormAndRun === 'function') {
+          var rec = {};
+          for (var k in b) rec[k] = b[k];
+          rec.name = b.name || p.name || '';
+          rec.g = b.g || p.gender || '男';
+          if (rec.m == null) rec.m = 1;
+          if (rec.d == null) rec.d = 1;
+          if (rec.h == null) rec.h = 0;
+          if (rec.mi == null) rec.mi = 0;
+          rec.loc = rec.loc || '';
+          _fillFormAndRun(rec);
+        } else if (b.id && typeof loadBaziRecord === 'function') {
+          loadBaziRecord(b.id);
+        }
+      } else if (b.id && typeof loadBaziRecord === 'function') {
+        loadBaziRecord(b.id); // 只有概要的旧档案，按 id 拉完整记录
+      }
+      return;
+    }
+    // 没有命盘但有生辰：按档案里的生辰排盘（会写回命理档案）
+    if (p.birth && p.birth.y) {
+      if (typeof _fillFormAndRun === 'function') {
+        _fillFormAndRun({
+          name: p.name || '', g: p.gender || '男',
+          y: p.birth.y, m: p.birth.m || 1, d: p.birth.d || 1,
+          h: (p.birth.h == null ? 0 : p.birth.h), mi: (p.birth.mi || 0),
+          loc: p.birth.loc || ''
+        });
+      }
+      return;
+    }
+    // 既无命盘也无生辰：只带出姓名/性别；重置日期并收起旧结果
+    var n = document.getElementById('bz-name');
+    if (n) n.value = (p.name && p.name !== '未命名') ? p.name : '';
+    var g = document.getElementById('bz-g');
+    if (g && p.gender) g.value = p.gender;
+    if (resetIfEmpty) {
+      _bzSetDefaultForm();
+      var res = document.getElementById('bz-result');
+      if (res) res.style.display = 'none';
+      try { window.BZ_LAST_RESULT = undefined; window.BZ_LAST_EIGHTCHAR = undefined; } catch (e) {}
+    }
+  } catch (e) { console.warn('[BZ] syncBaziFromArchive', e); }
+}
+
 function openBaziPerson(id){
   var p = window.ARCH ? ARCH.get(id) : null;
   if (!p) return;
-  showModule('bz');
-  if (p.bazi && typeof loadBaziRecord === 'function') {
-    loadBaziRecord(p.bazi.id || id);
-  } else if (p.birth && typeof _fillFormAndRun === 'function') {
-    _fillFormAndRun({ name: p.name, g: p.gender, y: p.birth.y, m: p.birth.m,
-                      d: p.birth.d, h: p.birth.h, mi: p.birth.mi, loc: p.birth.loc });
-  }
+  if (typeof ARCH.setCurrent === 'function') ARCH.setCurrent(p.id);
+  showModule('bz'); // showModule('bz') 会调用 syncBaziFromArchive(true)
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1066,9 +1127,19 @@ function archPickPerson(id){
     var rs = document.getElementById('report-section');
     onReport = !!(p0 && p0.classList.contains('active') && rs && rs.style.display === 'block');
   } catch (e) {}
+  // 如果此刻正在命理页，切人后立即按新档案出八字
+  var onBz = false;
+  try {
+    var bzpg = document.getElementById('p-bazi');
+    onBz = !!(bzpg && bzpg.classList.contains('active'));
+  } catch (e) {}
   closeHistModal();
   renderHistoryPage();
   archRefreshBodyReport();
+  if (onBz) {
+    if (typeof syncBaziFromArchive === 'function') syncBaziFromArchive(true);
+    return;
+  }
   // 其他场景：自动弹出此人的档案总览（最近体质/DISC/命理 + 各模块记录数）
   if (!onReport) openPersonArchiveSummary(id);
 }
@@ -1081,9 +1152,12 @@ function archCreatePerson(){
   ARCH.setCurrent(p.id);
   renderArchiveBar();
   if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
+  var onBz = false;
+  try { var bzpg2 = document.getElementById('p-bazi'); onBz = !!(bzpg2 && bzpg2.classList.contains('active')); } catch (e) {}
   closeHistModal();
   renderHistoryPage();
   archRefreshBodyReport();
+  if (onBz && typeof syncBaziFromArchive === 'function') syncBaziFromArchive(true);
 }
 
 // ═══ 档案管理：改名 / 改性别 ═══
