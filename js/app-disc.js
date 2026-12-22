@@ -959,13 +959,118 @@ function archRefreshBodyReport(){
   } catch (e) { console.warn('[ARCH] archRefreshBodyReport', e); }
 }
 
+// ═══ 点击人名：自动带出此人已经测过的记录总览 ═══
+function openPersonArchiveSummary(id){
+  if (!window.ARCH) return;
+  var p = ARCH.get(id);
+  if (!p) return;
+  var modal = document.getElementById('hist-modal');
+  var body = document.getElementById('hist-modal-body');
+  if (!modal || !body) return;
+
+  var t = _latest(p, 'tcm');
+  var d = _latest(p, 'disc');
+  var b = p.bazi;
+  var hasAny = !!(t || d || b);
+  var pid = _escHtml(p.id);
+
+  var birth = '';
+  if (p.birth && p.birth.y) {
+    birth = (p.gender ? p.gender + ' · ' : '') + p.birth.y + '-' + p.birth.m + '-' + p.birth.d;
+    if (p.birth.h != null && p.birth.h !== '') {
+      birth += ' ' + String(p.birth.h).padStart(2, '0') + ':' + String(p.birth.mi || 0).padStart(2, '0');
+    }
+  } else if (p.bazi && p.bazi.y) {
+    birth = (p.bazi.g ? p.bazi.g + ' · ' : '') + p.bazi.y + '-' + p.bazi.m + '-' + p.bazi.d;
+  }
+
+  var h = '<div style="text-align:center;margin-bottom:14px">'
+        +   '<div style="font-size:20px;font-weight:700;color:#5D2E0A;letter-spacing:1px">' + _escHtml(p.name) + '</div>'
+        +   '<div style="font-size:12px;color:var(--tl);margin-top:4px">' + _escHtml(birth || '未填生辰') + '</div>'
+        + '</div>';
+
+  h += '<div style="display:flex;flex-direction:column;gap:8px">';
+
+  // 体质
+  if (t) {
+    h += '<div class="arc-row" style="margin:0" onclick="showTCMRecordDetail(' + JSON.stringify(t.id) + ')">'
+       +   '<div class="arc-ico" style="background:#e8f5e9">🌿</div>'
+       +   '<div class="arc-main">'
+       +     '<div class="arc-t1">体质 <span class="arc-tag" style="background:#e8f5e9;color:#4a7c59">'
+       +       _escHtml(t.result || '') + (t.resultType ? ' · ' + _escHtml(t.resultType) : '') + '</span></div>'
+       +     '<div class="arc-t2">最近 ' + _escHtml((t.date || '').split(' ')[0]) + ' · 共 ' + (p.tcm || []).length + ' 条记录</div>'
+       +   '</div>'
+       +   '<div class="arc-go">›</div>'
+       + '</div>';
+  } else {
+    h += '<div class="arc-empty" style="margin:0">🌿 还没有体质测评</div>';
+  }
+
+  // DISC
+  if (d) {
+    h += '<div class="arc-row" style="margin:0" onclick="showDiscRecordDetail(' + JSON.stringify(d.id) + ')">'
+       +   '<div class="arc-ico" style="background:#fff8e1">' + _escHtml(d.discEmoji || '🐯') + '</div>'
+       +   '<div class="arc-main">'
+       +     '<div class="arc-t1">性格 <span class="arc-tag" style="background:#8B451315;color:#8B4513">'
+       +       _escHtml(d.discSubLabel || d.discType || '') + '</span></div>'
+       +     '<div class="arc-t2">最近 ' + _escHtml((d.date || '').split(' ')[0]) + ' · 共 ' + (p.disc || []).length + ' 条记录</div>'
+       +   '</div>'
+       +   '<div class="arc-go">›</div>'
+       + '</div>';
+  } else {
+    h += '<div class="arc-empty" style="margin:0">🐯 还没有 DISC 测评</div>';
+  }
+
+  // 命理
+  if (b) {
+    var dl = _destinyLabel(p);
+    h += '<div class="arc-row" style="margin:0" onclick="closeHistModal();openBaziPerson(\'' + pid + '\')">'
+       +   '<div class="arc-ico" style="background:#f3e5f5">🔮</div>'
+       +   '<div class="arc-main">'
+       +     '<div class="arc-t1">命理' + (dl ? ' <span class="arc-tag">' + _escHtml(dl) + '</span>' : '') + '</div>'
+       +     '<div class="arc-t2">' + _escHtml(b.eightchar || '已排盘') + ' · 点击看盘</div>'
+       +   '</div>'
+       +   '<div class="arc-go">›</div>'
+       + '</div>';
+  } else {
+    h += '<div class="arc-empty" style="margin:0">🔮 还没有命理排盘</div>';
+  }
+  h += '</div>';
+
+  if (!hasAny) {
+    h += '<div style="font-size:11px;color:var(--tl);text-align:center;margin-top:10px">还没有测评记录，可以从这里开始：</div>'
+       + '<div style="display:flex;gap:6px;margin-top:8px">'
+       +   '<button onclick="closeHistModal();showModule(\'th\')" style="flex:1;padding:9px 4px;border:1px solid var(--brd);border-radius:10px;background:#fff;color:#4a7c59;font-size:12px;cursor:pointer;font-family:inherit">🌿 测体质</button>'
+       +   '<button onclick="closeHistModal();showModule(\'di\')" style="flex:1;padding:9px 4px;border:1px solid var(--brd);border-radius:10px;background:#fff;color:#8B6914;font-size:12px;cursor:pointer;font-family:inherit">🐯 测性格</button>'
+       +   '<button onclick="closeHistModal();showModule(\'bz\')" style="flex:1;padding:9px 4px;border:1px solid var(--brd);border-radius:10px;background:#fff;color:#6A1B9A;font-size:12px;cursor:pointer;font-family:inherit">🔮 排命盘</button>'
+       + '</div>';
+  }
+
+  h += '<div style="display:flex;gap:8px;margin-top:14px">'
+     +   '<button onclick="closeHistModal();showModule(\'ar\')" style="flex:1;padding:9px;border:1px solid var(--brd);border-radius:10px;background:#fff;color:#8B4513;font-size:12px;cursor:pointer;font-family:inherit">📋 档案页</button>'
+     +   (hasAny ? '<button onclick="showPersonReport(\'' + pid + '\')" style="flex:1;padding:9px;border:none;border-radius:10px;background:var(--p);color:#fff;font-size:12px;cursor:pointer;font-family:inherit">📄 综合报告</button>' : '')
+     + '</div>';
+
+  body.innerHTML = h;
+  modal.style.display = 'flex';
+}
+
 function archPickPerson(id){
   ARCH.setCurrent(id);
   renderArchiveBar();
   if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
+  // 如果此刻正在看「体质评估报告」，切人后继续留在报告页（archRefreshBodyReport 会刷新报告）
+  var onReport = false;
+  try {
+    var p0 = document.getElementById('p0');
+    var rs = document.getElementById('report-section');
+    onReport = !!(p0 && p0.classList.contains('active') && rs && rs.style.display === 'block');
+  } catch (e) {}
   closeHistModal();
   renderHistoryPage();
   archRefreshBodyReport();
+  // 其他场景：自动弹出此人的档案总览（最近体质/DISC/命理 + 各模块记录数）
+  if (!onReport) openPersonArchiveSummary(id);
 }
 
 function archCreatePerson(){
