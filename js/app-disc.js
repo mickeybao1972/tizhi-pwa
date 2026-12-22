@@ -989,6 +989,9 @@ function archEditPerson(id){
   var body = document.getElementById('hist-modal-body');
   if (!modal || !body) return;
   var g = p.gender || '';
+  var bt = p.birth || {};
+  if (!bt.y && p.bazi) bt = p.bazi;
+  function _bv(v){ return (v === undefined || v === null) ? '' : v; }
   body.innerHTML =
       '<div style="font-size:15px;font-weight:700;margin-bottom:4px;color:#8B4513">修改档案</div>'
     + '<div style="font-size:11px;color:var(--tl);margin-bottom:12px">改名会同步到该人的体质 / DISC / 命理记录</div>'
@@ -998,6 +1001,17 @@ function archEditPerson(id){
     + '<select id="arch-edit-gender" class="arch-form-input">'
     +   '<option value="">未填</option><option value="男">男</option><option value="女">女</option>'
     + '</select>'
+    + '<div class="arch-form-label">出生（公历）</div>'
+    + '<div class="arch-form-grid">'
+    +   '<input id="arch-edit-y" class="arch-form-input" type="number" placeholder="年" value="' + _escHtml(_bv(bt.y)) + '">'
+    +   '<input id="arch-edit-m" class="arch-form-input" type="number" placeholder="月" value="' + _escHtml(_bv(bt.m)) + '">'
+    +   '<input id="arch-edit-d" class="arch-form-input" type="number" placeholder="日" value="' + _escHtml(_bv(bt.d)) + '">'
+    +   '<input id="arch-edit-h" class="arch-form-input" type="number" placeholder="时" value="' + _escHtml(_bv(bt.h)) + '">'
+    +   '<input id="arch-edit-mi" class="arch-form-input" type="number" placeholder="分" value="' + _escHtml(_bv(bt.mi)) + '">'
+    + '</div>'
+    + '<div class="arch-form-label">地点（可选，用于真太阳时）</div>'
+    + '<input id="arch-edit-loc" class="arch-form-input" maxlength="30" placeholder="省市区" value="' + _escHtml(bt.loc || '') + '">'
+    + '<div class="arch-form-hint">时辰按 23:00–00:59 为子时；年柱以立春为界。修改生辰后，原有命理排盘需重新排盘。</div>'
     + '<div style="display:flex;gap:8px;margin-top:16px">'
     +   '<button onclick="archSavePerson(\'' + _escHtml(p.id) + '\')" style="flex:1;padding:10px;border:none;border-radius:8px;background:var(--p);color:#fff;font-size:13px;cursor:pointer;font-family:inherit">保存</button>'
     +   '<button onclick="openPersonPicker()" style="flex:1;padding:10px;border:1px solid var(--brd);border-radius:8px;background:#fff;color:var(--tl);font-size:13px;cursor:pointer;font-family:inherit">取消</button>'
@@ -1017,15 +1031,57 @@ function archSavePerson(id){
   if (!name) { alert('请输入姓名'); return; }
   var gEl = document.getElementById('arch-edit-gender');
   var gender = gEl ? gEl.value : '';
+
+  // 生辰
+  function _sv(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  var by = _sv('arch-edit-y'), bm = _sv('arch-edit-m'), bd = _sv('arch-edit-d');
+  var bh = _sv('arch-edit-h'), bmi = _sv('arch-edit-mi'), bloc = _sv('arch-edit-loc');
+  var anyDate = by || bm || bd || bh || bmi;
+  var birth = null;
+  if (anyDate || bloc) {
+    if (!by) { alert('请填写出生年份（或把年/月/日/时/分清空）'); return; }
+    var y = +by, m = bm === '' ? 1 : +bm, d = bd === '' ? 1 : +bd;
+    var h = bh === '' ? 0 : +bh, mi = bmi === '' ? 0 : +bmi;
+    if (!(y >= 1800 && y <= 2200)) { alert('出生年份应在 1800–2200 之间'); return; }
+    if (!(m >= 1 && m <= 12)) { alert('出生月份应在 1–12 之间'); return; }
+    if (!(d >= 1 && d <= 31)) { alert('出生日期应在 1–31 之间'); return; }
+    if (!(h >= 0 && h <= 23)) { alert('出生小时应在 0–23 之间'); return; }
+    if (!(mi >= 0 && mi <= 59)) { alert('出生分钟应在 0–59 之间'); return; }
+    var dt = new Date(y, m - 1, d, h, mi, 0);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+      alert('出生日期不存在，请检查'); return;
+    }
+    birth = { y: y, m: m, d: d, h: h, mi: mi, loc: bloc };
+  }
+  function _sameBirth(a, b) {
+    var A = a || {}, B = b || {};
+    return String(A.y || '') === String(B.y || '') && String(A.m || '') === String(B.m || '') &&
+           String(A.d || '') === String(B.d || '') && String(A.h || '') === String(B.h || '') &&
+           String(A.mi || '') === String(B.mi || '') && String(A.loc || '') === String(B.loc || '');
+  }
+
   var res = ARCH.rename(id, name);
   if (!res || res.error) { alert((res && res.error) || '保存失败'); return; }
   var p = ARCH.get(id);
-  if (p && gender && p.gender !== gender) {
+  if (!p) { alert('档案不存在'); return; }
+
+  var oldBirth = p.birth || (p.bazi ? { y: p.bazi.y, m: p.bazi.m, d: p.bazi.d, h: p.bazi.h, mi: p.bazi.mi, loc: p.bazi.loc } : {});
+  var birthChanged = !_sameBirth(oldBirth, birth);
+  var clearedBazi = false;
+  if (birthChanged && p.bazi) {
+    if (!confirm('该档案已有命理排盘。修改生辰后原命盘将失效并被清除，是否继续？')) return;
+    archDeleteBaziStorage(p);
+    p.bazi = null;
+    clearedBazi = true;
+  }
+  if (birthChanged) p.birth = birth;
+
+  if (gender && p.gender !== gender) {
     p.gender = gender;
     (p.tcm || []).forEach(function (r) { if (r.user) r.user.gender = gender; });
     if (p.bazi) p.bazi.g = gender;
-    ARCH.save(p);
   }
+  ARCH.save(p);
   // 本地 API 模式下同步磁盘命理档案的名字/性别（先取完整记录再写回，避免覆盖丢数据）
   try {
     if (p && p.bazi && p.bazi.id && typeof BZ_USE_API !== 'undefined' && BZ_USE_API &&
@@ -1047,6 +1103,7 @@ function archSavePerson(id){
   renderHistoryPage();
   archRefreshBodyReport();
   openPersonPicker();
+  if (clearedBazi) alert('生辰已更新，旧命理档案已清除，请到「命理」页重新排盘保存。');
 }
 
 // ═══ 档案管理：删除整个档案（连带记录） ═══
