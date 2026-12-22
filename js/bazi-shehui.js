@@ -156,8 +156,8 @@ for(var i=0;i<rels.length;i++){
     if(isNaN(rr)||isNaN(gg)||isNaN(bb)) return hex;
     return 'rgb('+Math.round(rr+(255-rr)*ratio)+','+Math.round(gg+(255-gg)*ratio)+','+Math.round(bb+(255-bb)*ratio)+')';
   }
-  var innerBandColor=_ringTint(DM_COLOR,0.82);   // 日主颜色浅色
-  var outerBandColor=_ringTint(strongestColor,0.68); // 最强五行颜色（稍浅衬底）
+  var innerBandColor=_ringTint(DM_COLOR,0.70);   // 日主颜色浅色（略加深，白底上更清楚）
+  var outerBandColor=_ringTint(strongestColor,0.55); // 最强五行颜色（稍浅衬底，白底上更清楚）
 
   var svg='<svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:880px;height:auto;background:#fff;border-radius:8px;display:block;margin:0 auto">';
 
