@@ -261,34 +261,42 @@
     if (!gr || !gr.width || !gr.height) return;
     var sel = grid.querySelector('.zw-palace[data-idx="' + idx + '"]');
     if (!sel) return;
-    function center(el) {
-      var r = el.getBoundingClientRect();
-      return { x: r.left + r.width / 2 - gr.left, y: r.top + r.height / 2 - gr.top };
+    var gcx = gr.left + gr.width / 2, gcy = gr.top + gr.height / 2;
+    function centerOf(r) { return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+    // 四角宫位：锚点放在朝向盘心的那个内角（并略微向宫位内收，贴合圆角边框）。
+    // 其余宫位：取从本宫中心指向对方中心这条射线与宫位内边缘的交点。
+    function anchorPoint(r, tx, ty) {
+      var c = centerOf(r);
+      var nearLeft = Math.abs(r.left - gr.left) < 2.5 || Math.abs(r.right - gr.right) < 2.5;
+      var nearTop = Math.abs(r.top - gr.top) < 2.5 || Math.abs(r.bottom - gr.bottom) < 2.5;
+      if (nearLeft && nearTop) {
+        return {
+          x: (c.x < gcx) ? r.right - 2.5 : r.left + 2.5,
+          y: (c.y < gcy) ? r.bottom - 2.5 : r.top + 2.5
+        };
+      }
+      var dx = tx - c.x, dy = ty - c.y;
+      if (dx === 0 && dy === 0) return c;
+      var hw = r.width / 2 - 1.5, hh = r.height / 2 - 1.5;
+      var t = Math.min(hw / Math.abs(dx), hh / Math.abs(dy));
+      return { x: c.x + dx * t, y: c.y + dy * t };
     }
-    var a = center(sel);
     var out = '';
-    function lineTo(el, color, width, dash, opacity) {
-      if (!el) return;
-      var b = center(el);
-      out += '<line x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1)
-        + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" stroke="' + color
+    function connect(elA, elB, color, width, dash, opacity) {
+      if (!elA || !elB) return;
+      var ra = elA.getBoundingClientRect(), rb = elB.getBoundingClientRect();
+      var ca = centerOf(ra), cb = centerOf(rb);
+      var pa = anchorPoint(ra, cb.x, cb.y);
+      var pb = anchorPoint(rb, ca.x, ca.y);
+      out += '<line x1="' + pa.x.toFixed(1) + '" y1="' + pa.y.toFixed(1)
+        + '" x2="' + pb.x.toFixed(1) + '" y2="' + pb.y.toFixed(1) + '" stroke="' + color
         + '" stroke-width="' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '')
         + ' stroke-linecap="round" opacity="' + opacity + '"/>';
-      return b;
     }
-    lineTo(grid.querySelector('.zw-palace.zw-opposite'), '#D06B59', 2.4, '7 5', 0.78);
+    connect(sel, grid.querySelector('.zw-palace.zw-opposite'), '#D06B59', 2.4, '7 5', 0.78);
     var trEls = grid.querySelectorAll('.zw-palace.zw-trine');
-    var trPts = [];
-    for (var i = 0; i < trEls.length; i++) {
-      var pt = lineTo(trEls[i], '#4C8B66', 2.2, '', 0.68);
-      if (pt) trPts.push(pt);
-    }
-    // 三合两宫之间也连一条更淡的线，形成三合三角
-    if (trPts.length === 2) {
-      out += '<line x1="' + trPts[0].x.toFixed(1) + '" y1="' + trPts[0].y.toFixed(1)
-        + '" x2="' + trPts[1].x.toFixed(1) + '" y2="' + trPts[1].y.toFixed(1)
-        + '" stroke="#4C8B66" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.35" stroke-linecap="round"/>';
-    }
+    for (var i = 0; i < trEls.length; i++) connect(sel, trEls[i], '#4C8B66', 2.2, '', 0.68);
+    if (trEls.length === 2) connect(trEls[0], trEls[1], '#4C8B66', 1.4, '4 4', 0.35);
     svg.setAttribute('viewBox', '0 0 ' + gr.width + ' ' + gr.height);
     svg.setAttribute('width', gr.width);
     svg.setAttribute('height', gr.height);
