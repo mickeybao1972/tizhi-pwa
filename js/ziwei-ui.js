@@ -340,6 +340,238 @@
     return out.join(' · ');
   }
 
+  // ---------- 生活解盘：财 / 色 / 食 / 名 / 睡 ----------
+  function _zwClip(s, n) {
+    s = String(s || '');
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+
+  function _zwLifeLevel(z) {
+    if (z >= 0.65) return { label: '偏旺', tone: 'strong' };
+    if (z >= 0.15) return { label: '稳中有进', tone: 'up' };
+    if (z <= -0.65) return { label: '需留意', tone: 'down' };
+    if (z <= -0.15) return { label: '偏弱', tone: 'weak' };
+    return { label: '平稳', tone: 'flat' };
+  }
+
+  function _zwLifePeriodIndex(a, hh, periodKey, name) {
+    if (periodKey === 'natal') return _zwFindPalaceIndexByName(a, name);
+    var arr = periodKey === 'dec' ? (hh.decadal && hh.decadal.palaceNames) : (hh.yearly && hh.yearly.palaceNames);
+    if (!arr) return -1;
+    for (var i = 0; i < arr.length; i++) if (arr[i] === name) return i;
+    return -1;
+  }
+
+  function _zwLifeMutObjects(arr) {
+    var names = ['禄', '权', '科', '忌'];
+    var out = [];
+    if (!arr) return out;
+    for (var i = 0; i < arr.length && i < 4; i++) out.push({ star: arr[i], hua: names[i], huaIndex: i });
+    return out;
+  }
+
+  function _zwNatalMutObjects(a) {
+    var order = { '禄': 0, '权': 1, '科': 2, '忌': 3 };
+    var out = [];
+    for (var i = 0; i < a.palaces.length; i++) {
+      var p = a.palaces[i];
+      var buckets = [p.majorStars || [], p.minorStars || []];
+      for (var b = 0; b < buckets.length; b++) {
+        for (var j = 0; j < buckets[b].length; j++) {
+          var s = buckets[b][j];
+          if (s.mutagen && order[s.mutagen] != null) out.push({ star: s.name, hua: s.mutagen, huaIndex: order[s.mutagen] });
+        }
+      }
+    }
+    return out;
+  }
+
+  // 生活领域评分：本命 40% + 大限 35% + 流年 25%；每宫看本宫与三方四正。
+  function _zwLifeCalc(a, hh, def, di, starMap, natalMuts) {
+    var huaVals = [1.2, 0.8, 0.6, -1.5];
+    var periods = [
+      { key: 'natal', w: 0.40, label: '本命', muts: natalMuts },
+      { key: 'dec', w: 0.35, label: '大限', muts: _zwLifeMutObjects(hh.decadal.mutagen || []) },
+      { key: 'year', w: 0.25, label: '流年', muts: _zwLifeMutObjects(hh.yearly.mutagen || []) }
+    ];
+    var score = 0, hits = [];
+    for (var p = 0; p < periods.length; p++) {
+      var per = periods[p];
+      var wm = {};
+      for (var sp = 0; sp < def.palaces.length; sp++) {
+        var spec = def.palaces[sp];
+        var idx = _zwLifePeriodIndex(a, hh, per.key, spec.name);
+        if (idx < 0) continue;
+        var surround = null;
+        try { surround = a.surroundedPalaces(idx); } catch (e) {}
+        if (!surround) continue;
+        var members = [surround.target, surround.opposite, surround.wealth, surround.career];
+        for (var m = 0; m < members.length; m++) {
+          if (!members[m]) continue;
+          var mi = _zwFindPalaceIndexByName(a, members[m].name);
+          if (mi < 0) continue;
+          var w = (mi === idx ? 1 : 0.35) * spec.w;
+          if (w > (wm[mi] || 0)) wm[mi] = w;
+        }
+      }
+      for (var key in wm) {
+        var pal = a.palaces[key];
+        var w2 = wm[key];
+        var buckets = [pal.majorStars || [], pal.minorStars || [], pal.adjectiveStars || []];
+        for (var b = 0; b < buckets.length; b++) {
+          for (var j = 0; j < buckets[b].length; j++) {
+            var st = buckets[b][j];
+            var rec = global.ZWLifeDB && global.ZWLifeDB.major ? global.ZWLifeDB.major[st.name] : null;
+            var sc = rec ? rec.s : (global.ZWLifeDB && global.ZWLifeDB.minor ? global.ZWLifeDB.minor[st.name] : null);
+            if (!sc) continue;
+            var val = sc[di] || 0;
+            if (!val) continue;
+            if (rec) {
+              var br = st.brightness || '';
+              var mult = 1;
+              if (br === '庙' || br === '旺') mult = 1.2;
+              else if (br === '得' || br === '利') mult = 1.08;
+              else if (br === '不' || br === '陷') mult = 0.82;
+              val = val * mult;
+            }
+            score += val * w2 * per.w;
+          }
+        }
+      }
+      for (var h = 0; h < per.muts.length; h++) {
+        var mut = per.muts[h];
+        var loc = starMap[mut.star];
+        if (!loc) continue;
+        var wh = wm[loc.idx] || 0;
+        if (!wh) continue;
+        score += huaVals[mut.huaIndex] * wh * per.w;
+        var txt = '';
+        if (mut.huaIndex === 3) txt = per.label + '化忌 → ' + loc.name + '宫，会照「' + def.short + '」位，留意相关消耗。';
+        else if (mut.huaIndex === 0) txt = per.label + '化禄 → ' + loc.name + '宫，照入「' + def.short + '」位，有加分。';
+        if (txt && hits.indexOf(txt) < 0) hits.push(txt);
+      }
+    }
+    return { score: score, hits: hits };
+  }
+
+  function _zwLifePeriodInfo(a, hh, periodKey, def, di) {
+    var idx = _zwLifePeriodIndex(a, hh, periodKey, def.palaces[0].name);
+    if (idx < 0) return null;
+    var pal = a.palaces[idx];
+    var majors = pal.majorStars || [];
+    var stars = majors, borrowed = false, oppName = '';
+    if (!majors.length) {
+      try {
+        var opp = a.surroundedPalaces(idx).opposite;
+        if (opp) { borrowed = true; oppName = opp.name; stars = opp.majorStars || []; }
+      } catch (e) {}
+    }
+    var names = [], phrases = [], shortPhrase = '';
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      names.push(s.name + (s.brightness ? '（' + s.brightness + '）' : ''));
+      var rec = global.ZWLifeDB && global.ZWLifeDB.major ? global.ZWLifeDB.major[s.name] : null;
+      if (rec && rec.p && rec.p[di]) {
+        phrases.push(s.name + '：' + rec.p[di]);
+        if (!shortPhrase) shortPhrase = _zwClip(rec.p[di], 19);
+      }
+    }
+    var minorNames = [];
+    if (pal.minorStars) for (var j = 0; j < pal.minorStars.length; j++) minorNames.push(pal.minorStars[j].name);
+    return {
+      idx: idx, palaceName: pal.name, gz: pal.heavenlyStem + pal.earthlyBranch,
+      borrowed: borrowed, oppName: oppName,
+      namesHtml: _zwEsc(names.join('、')),
+      phraseHtml: _zwEsc(phrases.join('；')),
+      shortPhrase: shortPhrase,
+      minorHtml: _zwEsc(minorNames.join('、'))
+    };
+  }
+
+  function renderZiweiLife(a, hh, year) {
+    var box = document.getElementById('ziwei-dashboard');
+    var detailBox = document.getElementById('ziwei-life-detail');
+    var DB = global.ZWLifeDB;
+    if (!box || !detailBox || !DB || !DB.domains) return;
+    var starMap = _zwStarPalaceMap(a);
+    var natalMuts = _zwNatalMutObjects(a);
+    var results = [];
+    for (var di = 0; di < DB.domains.length; di++) {
+      var def = DB.domains[di];
+      var calc = _zwLifeCalc(a, hh, def, di, starMap, natalMuts);
+      var info = _zwLifePeriodInfo(a, hh, 'natal', def, di);
+      results.push({
+        def: def, di: di, score: calc.score, level: null, hits: calc.hits,
+        short: (info && info.shortPhrase) || def.brief
+      });
+    }
+    // 等级是「同一张盘五个生活领域之间」的相对强弱（z 分数），不是绝对吉凶。
+    var mean = 0;
+    for (var mi = 0; mi < results.length; mi++) mean += results[mi].score;
+    mean /= results.length || 1;
+    var variance = 0;
+    for (var vi = 0; vi < results.length; vi++) variance += Math.pow(results[vi].score - mean, 2);
+    var std = Math.sqrt(variance / (results.length || 1)) || 1;
+    for (var zi = 0; zi < results.length; zi++) {
+      var z = (results[zi].score - mean) / std;
+      results[zi].z = z;
+      results[zi].level = _zwLifeLevel(z);
+      results[zi].pct = Math.max(6, Math.min(96, Math.round(50 + z * 22)));
+    }
+    global.__zwLifeData = results;
+
+    var tiles = '<div class="zw-life-head"><span>👀 一眼看懂 · 财色食名睡</span><small>本命底色 × ' + year + '年大限流年</small></div><div class="zw-life-grid">';
+    for (var i = 0; i < results.length; i++) {
+      var r = results[i], d = r.def;
+      tiles += '<div class="zw-life-tile zw-life-tile-' + r.level.tone + '" onclick="zwScrollLifeDetail()" title="点击看通俗解释">'
+        + '<div class="zw-life-tile-top"><span class="zw-life-ico">' + d.icon + '</span><span class="zw-life-name">' + _zwEsc(d.short) + '</span></div>'
+        + '<div class="zw-life-level">' + r.level.label + '</div>'
+        + '<div class="zw-life-key">' + _zwEsc(r.short) + '</div>'
+        + '<div class="zw-life-meter"><i style="width:' + r.pct + '%"></i></div>'
+        + '</div>';
+    }
+    tiles += '</div><div class="zw-life-tip">等级是这张盘里五个领域的相对强弱，不是绝对吉凶；点任一领域 → 下面看通俗解释和盘面依据。</div>';
+    box.innerHTML = tiles;
+
+    var out = '<div class="zw-life-detail-head">🍀 生活解盘 · 为什么这样说</div>'
+      + '<div class="zw-life-detail-sub">本命看底色，大限看十年主题，流年看当年引动。当前选择：' + year + '年。</div>';
+    for (var j = 0; j < results.length; j++) {
+      var rr = results[j], dd = rr.def;
+      out += '<div class="zw-life-section">'
+        + '<div class="zw-life-sec-head"><span class="zw-life-sec-title">' + dd.icon + ' ' + _zwEsc(dd.short) + ' · ' + _zwEsc(dd.title) + '</span>'
+        + '<span class="zw-life-lvl zw-life-lvl-' + rr.level.tone + '">' + rr.level.label + '</span></div>'
+        + '<div class="zw-life-brief">' + _zwEsc(dd.brief) + '</div>';
+      var pkeys = ['natal', 'dec', 'year'];
+      for (var pk = 0; pk < pkeys.length; pk++) {
+        var key = pkeys[pk];
+        var inf = _zwLifePeriodInfo(a, hh, key, dd, j);
+        if (!inf) continue;
+        var lab = key === 'natal' ? '本命' + dd.palaces[0].name : (key === 'dec' ? '大限' : '流年') + dd.palaces[0].name + '位';
+        out += '<p><b>' + lab + '：</b>落「' + _zwEsc(inf.palaceName) + '」' + _zwEsc(inf.gz) + '宫。';
+        if (inf.borrowed) out += '本宫无主星，借对宫「' + _zwEsc(inf.oppName) + '」的 ' + inf.namesHtml + '。';
+        else if (inf.namesHtml) out += '主星 ' + inf.namesHtml + '。';
+        else out += '无主星。';
+        if (inf.phraseHtml) out += inf.phraseHtml + '。';
+        if (inf.minorHtml) out += '辅煞：' + inf.minorHtml + '。';
+        out += '</p>';
+      }
+      out += '<p><b>四化提醒：</b>' + (rr.hits.length ? rr.hits.slice(0, 5).join('') : '这一项没有化忌直接冲照，按本步节奏走即可。') + '</p>';
+      out += '<p><b>日常提醒：</b>' + _zwEsc(dd.tip) + '</p></div>';
+    }
+    var src = [];
+    if (DB.sources) for (var s = 0; s < DB.sources.length; s++) {
+      src.push('<a href="' + DB.sources[s].url + '" target="_blank" rel="noopener">' + _zwEsc(DB.sources[s].label) + '</a>');
+    }
+    out += '<div class="zw-life-source"><b>口径与来源：</b>星曜庙旺用 iztro 2.5.0（《斗数全书》口径）；星情参考 ' + src.join('、') + '。'
+      + '「财色食名睡」是本站按宫位主题 + 星曜象义 + 四化落宫 + 大限/流年整理成的通俗规则（本命40%、大限35%、流年25%）；等级按本盘五域得分标准化相对比较，不是古籍原文，也不是确定预测；仅供传统文化研究。</div>';
+    detailBox.innerHTML = out;
+  }
+
+  function zwScrollLifeDetail() {
+    var el = document.getElementById('ziwei-life-detail');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function _zwKeyStars(p) {
     if (!p) return '';
     var majors = p.majorStars || [];
@@ -608,6 +840,7 @@
     h += '<p><b>结合看：</b>本命底色为命宫' + _zwEsc(soulMain) + '；这十年大限走到「' + _zwEsc(decP.name) + '」宫（' + _zwEsc(dTheme) + '），' + decMain + '；' + year + '年流年命宫落「' + _zwEsc(yrP.name) + '」宫（' + _zwEsc(yTheme) + '），' + yrMain + '。以本命为体、大限为经、流年为应，三者同参。</p>';
     interp.innerHTML = h;
     renderZiweiJudgement(a, hh, year);
+    renderZiweiLife(a, hh, year);
     _zwMarkPeriodOnChart(decIdx, yrIdx);
   }
 
@@ -747,6 +980,7 @@
   global.zwSelectPalace = _zwSelectPalace;
   global.zwSelectYear = zwSelectYear;
   global.zwSelectDecade = zwSelectDecade;
+  global.zwScrollLifeDetail = zwScrollLifeDetail;
   if (global.addEventListener) {
     var _zwResizeTimer = null;
     global.addEventListener('resize', function () {

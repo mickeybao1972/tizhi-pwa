@@ -643,7 +643,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261224i"></script>
+<script src="js/i18n.js?v=20261224j"></script>
 
 
 
@@ -831,7 +831,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261224i"></script>
+<script src="js/app-core.js?v=20261224j"></script>
 
 
 
@@ -1185,7 +1185,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261224i"></script>
+<script src="js/app-disc.js?v=20261224j"></script>
 
 
 
@@ -1519,6 +1519,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="zw-card">
         <div id="ziwei-meta" class="zw-meta"></div>
         <div id="ziwei-yun" class="zw-yun"></div>
+        <div id="ziwei-dashboard" class="zw-dashboard"></div>
         <div class="zw-chart-wrap">
           <div id="ziwei-grid" class="zw-chart-grid"></div>
           <svg id="ziwei-lines" class="zw-lines" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
@@ -1539,6 +1540,10 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <div class="zw-note">点击任意宫位：下方显示该宫星曜详情，并画出连线 — 当前宫金框 · 对宫朱砂虚线 · 三合宫青绿实线<br>星旁小字=庙旺利陷 · 彩色字=生年四化 · 左上「来因」=来因宫 · 右上「身」=身宫<br>紫微斗数传统安星法（iztro 2.5.0）参考，仅供传统文化研究。</div>
       </div>
     
+      <div class="zw-card zw-report-card">
+        <div id="ziwei-life-detail" class="zw-life-detail"></div>
+      </div>
+
       <div class="zw-card zw-report-card">
         <div class="zw-interp-title">🔎 基本命盘特征</div>
         <div id="ziwei-overview" class="zw-interp"></div>
@@ -1575,7 +1580,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261224i"></script>
+<script src="js/patch-lunar-umd.js?v=20261224j"></script>
 
 
 
@@ -1622,23 +1627,24 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261224i"></script>
-<script src="js/bazi-core.js?v=20261224i"></script>
-<script src="js/bazi-children-v3.js?v=20261224i"></script><script src="js/bazi-time-dimension.js?v=20261224i"></script>
+      <script src="js/archive-store.js?v=20261224j"></script>
+<script src="js/bazi-core.js?v=20261224j"></script>
+<script src="js/bazi-children-v3.js?v=20261224j"></script><script src="js/bazi-time-dimension.js?v=20261224j"></script>
 
-<script src="js/bazi-init.js?v=20261224i"></script>
+<script src="js/bazi-init.js?v=20261224j"></script>
 
-<script src="js/bazi-shehui.js?v=20261224i"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261224j"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261224i"></script>
-<script src="js/app-init.js?v=20261224i"></script>
-<script src="js/ziwei-engine.js?v=20261224i"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261224i"></script>
-<script src="js/ziwei-ui.js?v=20261224i"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261224j"></script>
+<script src="js/app-init.js?v=20261224j"></script>
+<script src="js/ziwei-engine.js?v=20261224j"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261224j"></script>
+<script src="js/ziwei-life-db.js?v=20261224j"></script>
+<script src="js/ziwei-ui.js?v=20261224j"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -2149,6 +2155,66 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .zw-period-selects select{font-size:10.5px;}
   .zw-judgement{font-size:11px;padding:10px;}
   .zw-verdict{font-size:12px;}
+}
+
+/* ---------- 紫微 · 生活解盘 财色食名睡 ---------- */
+.zw-dashboard{margin:2px 0 10px;}
+.zw-life-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:700;font-size:14px;color:#5D2E0A;letter-spacing:.3px;}
+.zw-life-head small{font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-size:10px;font-weight:400;color:#8A7A62;letter-spacing:0;text-align:right;}
+.zw-life-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
+.zw-life-tile{position:relative;border:1px solid rgba(140,112,76,.20);border-radius:13px;padding:8px 8px 7px;background:rgba(255,253,248,.72);cursor:pointer;overflow:hidden;min-width:0;transition:transform .15s,box-shadow .15s;}
+.zw-life-tile:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(120,90,50,.12);}
+.zw-life-tile-top{display:flex;align-items:center;gap:4px;}
+.zw-life-ico{font-size:16px;line-height:1;}
+.zw-life-name{font-size:18px;font-weight:700;color:#5D2E0A;font-family:"Songti SC","STSong","Noto Serif SC",serif;}
+.zw-life-level{display:inline-block;margin-top:3px;font-size:10px;font-weight:700;border-radius:10px;padding:0 7px;line-height:1.7;color:#fff;background:#8B7D6B;}
+.zw-life-key{font-size:9.5px;line-height:1.45;color:#6F675A;margin-top:4px;min-height:27px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.zw-life-meter{height:4px;border-radius:3px;background:rgba(140,112,76,.12);margin-top:5px;overflow:hidden;}
+.zw-life-meter i{display:block;height:100%;border-radius:3px;background:#B4884D;}
+.zw-life-tile-strong{background:linear-gradient(160deg,#fffaf0,#fbf1dd);border-color:rgba(180,136,77,.5);}
+.zw-life-tile-strong .zw-life-level{background:#356B4C;}
+.zw-life-tile-strong .zw-life-meter i{background:#356B4C;}
+.zw-life-tile-up .zw-life-level{background:#5B8E65;}
+.zw-life-tile-up .zw-life-meter i{background:#5B8E65;}
+.zw-life-tile-flat .zw-life-level{background:#8B7D6B;}
+.zw-life-tile-weak .zw-life-level{background:#B57948;}
+.zw-life-tile-weak .zw-life-meter i{background:#B57948;}
+.zw-life-tile-down{background:linear-gradient(160deg,#fff7f4,#fbeae4);border-color:rgba(192,80,77,.35);}
+.zw-life-tile-down .zw-life-level{background:#C0504D;}
+.zw-life-tile-down .zw-life-meter i{background:#C0504D;}
+.zw-life-tip{font-size:9.5px;color:#9A8A73;margin-top:5px;text-align:center;}
+.zw-life-detail{font-size:12.5px;line-height:1.85;color:#5F574A;}
+.zw-life-detail-head{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;font-weight:700;color:#5D2E0A;letter-spacing:1px;}
+.zw-life-detail-sub{font-size:10.5px;color:#8A7A62;margin:2px 0 4px;}
+.zw-life-section{padding:10px 0 8px;border-top:1px dashed rgba(140,112,76,.22);}
+.zw-life-section:first-of-type{border-top:none;}
+.zw-life-sec-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:2px;}
+.zw-life-sec-title{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:14px;font-weight:700;color:#5D2E0A;}
+.zw-life-lvl{display:inline-block;color:#fff;border-radius:12px;padding:0 8px;font-size:10px;font-weight:700;line-height:1.7;}
+.zw-life-lvl-strong{background:#356B4C;}
+.zw-life-lvl-up{background:#5B8E65;}
+.zw-life-lvl-flat{background:#8B7D6B;}
+.zw-life-lvl-weak{background:#B57948;}
+.zw-life-lvl-down{background:#C0504D;}
+.zw-life-brief{font-size:10.5px;color:#9A8A73;margin-bottom:2px;}
+.zw-life-section p{margin:3px 0;}
+.zw-life-section b{color:#8B4513;}
+.zw-life-source{font-size:10px;line-height:1.7;color:#9A8A73;margin-top:10px;padding-top:8px;border-top:1px solid rgba(140,112,76,.18);}
+.zw-life-source a{color:#3F7656;}
+@media(max-width:560px){
+  .zw-life-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;}
+  .zw-life-tile{padding:5px 4px;border-radius:9px;}
+  .zw-life-ico{font-size:12px;}
+  .zw-life-name{font-size:15px;}
+  .zw-life-key{font-size:8px;line-height:1.35;min-height:22px;margin-top:2px;}
+  .zw-life-level{font-size:8.5px;padding:0 4px;margin-top:2px;}
+  .zw-life-head{font-size:12px;gap:3px;}
+  .zw-life-head small{font-size:8px;}
+  .zw-life-tip{font-size:8.5px;}
+  .zw-life-detail{font-size:11.5px;}
+  .zw-life-detail-head{font-size:14px;}
+  .zw-life-section p{margin:2px 0;}
+  .zw-life-sec-title{font-size:13px;}
 }
 </style>
 
