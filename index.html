@@ -643,7 +643,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261224e"></script>
+<script src="js/i18n.js?v=20261224g"></script>
 
 
 
@@ -831,7 +831,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261224e"></script>
+<script src="js/app-core.js?v=20261224g"></script>
 
 
 
@@ -1185,7 +1185,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261224e"></script>
+<script src="js/app-disc.js?v=20261224g"></script>
 
 
 
@@ -1536,6 +1536,19 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         </div>
         <div class="zw-note">点击任意宫位：下方显示该宫星曜详情，并画出连线 — 当前宫金框 · 对宫朱砂虚线 · 三合宫青绿实线<br>星旁小字=庙旺利陷 · 彩色字=生年四化 · 左上「来因」=来因宫 · 右上「身」=身宫<br>紫微斗数传统安星法（iztro 2.5.0）参考，仅供传统文化研究。</div>
       </div>
+    
+      <div class="zw-card zw-report-card">
+        <div class="zw-interp-title">🔎 基本命盘特征</div>
+        <div id="ziwei-overview" class="zw-interp"></div>
+      </div>
+
+      <div class="zw-card zw-report-card">
+        <div class="zw-interp-title">📅 大限</div>
+        <div id="ziwei-daxian" class="zw-period-grid"></div>
+        <div class="zw-interp-title zw-interp-title-gap">📅 流年（点选年份看结合解读）</div>
+        <div id="ziwei-liunian" class="zw-period-years"></div>
+        <div id="ziwei-period-interp" class="zw-interp"></div>
+      </div>
     </div>
     <div id="ziwei-empty" class="zw-card zw-empty">正在读取当前档案…</div>
   </div>
@@ -1554,7 +1567,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261224e"></script>
+<script src="js/patch-lunar-umd.js?v=20261224g"></script>
 
 
 
@@ -1601,23 +1614,23 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261224e"></script>
-<script src="js/bazi-core.js?v=20261224e"></script>
-<script src="js/bazi-children-v3.js?v=20261224e"></script><script src="js/bazi-time-dimension.js?v=20261224e"></script>
+      <script src="js/archive-store.js?v=20261224g"></script>
+<script src="js/bazi-core.js?v=20261224g"></script>
+<script src="js/bazi-children-v3.js?v=20261224g"></script><script src="js/bazi-time-dimension.js?v=20261224g"></script>
 
-<script src="js/bazi-init.js?v=20261224e"></script>
+<script src="js/bazi-init.js?v=20261224g"></script>
 
-<script src="js/bazi-shehui.js?v=20261224e"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261224g"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261224e"></script>
-<script src="js/app-init.js?v=20261224e"></script>
-<script src="js/ziwei-engine.js?v=20261224e"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261224e"></script>
-<script src="js/ziwei-ui.js?v=20261224e"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261224g"></script>
+<script src="js/app-init.js?v=20261224g"></script>
+<script src="js/ziwei-engine.js?v=20261224g"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261224g"></script>
+<script src="js/ziwei-ui.js?v=20261224g"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -2067,6 +2080,38 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 }
 
 .zw-palace.zw-soul:not(.zw-selected):not(.zw-opposite):not(.zw-trine){border-color:rgba(180,136,77,.45);box-shadow:none;background:linear-gradient(135deg,rgba(255,251,242,.94),rgba(253,246,228,.8));}
+
+/* ---------- 紫微盘 · 命盘特征 / 大限流年 / 宫位解说 ---------- */
+.zw-report-card{margin-top:12px;}
+.zw-interp{font-size:12.5px;line-height:1.85;color:#5F574A;}
+.zw-interp p{margin:4px 0;}
+.zw-interp b{color:#8B4513;}
+.zw-interp-title{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;font-weight:700;color:#5D2E0A;margin:0 0 8px;letter-spacing:1px;}
+.zw-interp-title-gap{margin-top:14px;}
+.zw-interp-box{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(63,118,86,.06);border-left:3px solid rgba(180,136,77,.6);font-size:12px;line-height:1.8;color:#5F574A;}
+.zw-interp-box p{margin:3px 0;}
+.zw-interp-box b{color:#8B4513;}
+.zw-period-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;}
+.zw-decade-btn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 5px;border-radius:11px;border:1px solid rgba(140,112,76,.2);background:rgba(255,255,255,.6);cursor:pointer;font-family:inherit;color:#6F675A;font-size:10.5px;line-height:1.45;transition:all .15s;}
+.zw-decade-btn b{font-size:12px;color:#5D2E0A;font-weight:700;}
+.zw-decade-btn:hover{border-color:#B4884D;background:#fffaf0;}
+.zw-decade-btn.active{border-color:#B4884D;background:linear-gradient(135deg,#fffaf0,#fdf4dd);box-shadow:0 0 0 1px rgba(180,136,77,.3);color:#6B3E17;}
+.zw-decade-btn .zw-dec-gz{color:#8B4513;font-weight:600;}
+.zw-period-years{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;}
+.zw-year-btn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:10px;border:1px solid rgba(140,112,76,.16);background:rgba(255,255,255,.55);cursor:pointer;font-family:inherit;color:#7A6F60;font-size:10px;line-height:1.4;transition:all .15s;}
+.zw-year-btn b{font-size:12px;color:#5D2E0A;font-weight:700;}
+.zw-year-btn .zw-year-gz{font-size:9px;color:#8B6914;}
+.zw-year-btn:hover{border-color:#4C8B66;background:#f4fbf5;}
+.zw-year-btn.active{border-color:#4C8B66;background:linear-gradient(135deg,#f4fbf5,#e8f3ee);box-shadow:0 0 0 1px rgba(76,139,102,.35);}
+.zw-year-btn.active b{color:#28543C;}
+@media(max-width:560px){
+  .zw-interp{font-size:11.5px;line-height:1.8;}
+  .zw-interp-title{font-size:14px;}
+  .zw-interp-box{font-size:11px;padding:8px 9px;}
+  .zw-period-grid{grid-template-columns:repeat(3,1fr);}
+  .zw-period-years{grid-template-columns:repeat(2,1fr);}
+  .zw-decade-btn,.zw-year-btn{border-radius:8px;}
+}
 </style>
 
 </body>

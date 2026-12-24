@@ -19,6 +19,52 @@
   };
   var _ZW_HUA_ORDER = {'禄':0,'权':1,'科':2,'忌':3};
 
+  var _ZW_PALACE_MEANING = {
+    '命宫':'个性、天赋与人生主轴',
+    '兄弟':'兄弟姐妹、同辈合作与现金周转',
+    '夫妻':'伴侣关系、婚姻与亲密互动',
+    '子女':'子女晚辈、作品创造力与合伙',
+    '财帛':'求财方式、现金流与价值感',
+    '疾厄':'健康体质、压力反应与身心状态',
+    '迁移':'外出际遇、社会适应与环境变化',
+    '仆役':'朋友、同事、下属与人脉协作',
+    '官禄':'事业学业、职业成就与社会角色',
+    '田宅':'家庭环境、不动产与资源库藏',
+    '福德':'精神享受、内心感受与福分',
+    '父母':'父母长辈、上司、文书与教养'
+  };
+  var _ZW_STAR_MEANING = {
+    '紫微':'尊贵、领导与统筹，重自尊与格局',
+    '天机':'机敏、思辨与变化，善谋划与技术',
+    '太阳':'博爱、外向与付出，主名声与男性长辈',
+    '武曲':'刚毅、执行与理财，主决断与财帛',
+    '天同':'温和、随和与福气，重享受与人缘',
+    '廉贞':'原则、约束与情感张力，重操守与政治',
+    '天府':'稳重、包容与库藏，善资源管理',
+    '太阴':'细腻、内敛与柔韧，重情感与财务',
+    '贪狼':'欲望、社交与才艺，主交际与桃花',
+    '巨门':'口才、思辨与是非，主表达与探究',
+    '天相':'辅佐、公正与协调，重合作与形象',
+    '天梁':'庇荫、正直与年长，主贵人解厄',
+    '七杀':'独立、冲劲与挑战，主开创与变革',
+    '破军':'破旧立新、变动与开创，行动力强'
+  };
+  var _ZW_MINOR_MEANING = {
+    '文昌':'文采、学业与文书', '文曲':'才艺、口才与感性',
+    '左辅':'助力、团队与贵人', '右弼':'助力、协调与人缘',
+    '天魁':'阳贵人、提携与机会', '天钺':'阴贵人、扶持与助力',
+    '禄存':'财禄、稳定与资源', '天马':'奔波、变动与外地机缘',
+    '擎羊':'冲劲、竞争与刚烈', '陀罗':'拖延、纠缠与磨炼',
+    '火星':'急躁、爆发与冲劲', '铃星':'急躁、变化与警觉',
+    '地空':'空想、起伏与精神性', '地劫':'破耗、变动与意外',
+    '红鸾':'喜庆、人缘与婚恋机会', '天喜':'喜庆、桃花与好心情',
+    '天姚':'魅力、桃花与应酬', '咸池':'桃花、吸引力与情感风波'
+  };
+  var _ZW_HUA_MEANING = {
+    '禄':'资源、人缘与机会', '权':'掌控、责任与主动',
+    '科':'名声、学业与贵人', '忌':'执着、压力与阻力'
+  };
+
   function _zwStar(s) {
     var bright = s.brightness ? '<span class="zw-bright">' + _zwEsc(s.brightness) + '</span>' : '';
     var hua = '';
@@ -66,11 +112,85 @@
     return arr.join(' · ');
   }
 
+  function _zwDescStars(stars) {
+    var arr = [];
+    if (!stars) return '';
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var m = _ZW_STAR_MEANING[s.name] || _ZW_MINOR_MEANING[s.name] || '';
+      if (!m) continue;
+      arr.push(_zwEsc(s.name) + (s.brightness ? '（' + _zwEsc(s.brightness) + '）' : '') + '：' + _zwEsc(m));
+    }
+    return arr.join('；');
+  }
+
+  function _zwMajorBrief(palace) {
+    if (!palace || !palace.majorStars || !palace.majorStars.length) return '无主星（空宫）';
+    return '主星 ' + _zwDescStars(palace.majorStars);
+  }
+
+  function _zwHuaDesc(palace) {
+    var arr = [];
+    var buckets = [palace.majorStars || [], palace.minorStars || []];
+    for (var b = 0; b < buckets.length; b++) {
+      for (var i = 0; i < buckets[b].length; i++) {
+        var s = buckets[b][i];
+        if (s.mutagen) {
+          arr.push(_zwEsc(s.name) + '化' + _zwEsc(s.mutagen) + '（' + _zwEsc(_ZW_HUA_MEANING[s.mutagen] || '') + '）');
+        }
+      }
+    }
+    return arr.join('；');
+  }
+
+  // 每个宫位的命理解说（点击宫位时显示在详情下方）
+  function _zwPalaceNarration(a, p, idx, hh) {
+    var h = '<div class="zw-interp-box"><div class="zw-interp-title" style="font-size:13px;margin-bottom:5px">💬 宫位解说</div>';
+    h += '<p><b>本宫主题：</b>「' + _zwEsc(p.name) + '」主' + _zwEsc(_ZW_PALACE_MEANING[p.name] || '本宫所主的事项') + '。</p>';
+    var majors = p.majorStars || [];
+    if (majors.length) {
+      h += '<p><b>主星：</b>' + _zwDescStars(majors) + '。</p>';
+    } else {
+      var opp = null;
+      try { opp = a.surroundedPalaces(idx).opposite; } catch (e) {}
+      if (opp) {
+        h += '<p><b>空宫借星：</b>本宫无主星，借对宫「' + _zwEsc(opp.name) + '」宫的 ' + _zwMajorBrief(opp) + ' 来参看。</p>';
+      } else {
+        h += '<p><b>空宫：</b>本宫无主星，需借对宫与三方四正同参。</p>';
+      }
+    }
+    var minorDesc = _zwDescStars(p.minorStars || []);
+    if (minorDesc) h += '<p><b>辅星：</b>' + minorDesc + '。</p>';
+    var hua = _zwHuaDesc(p);
+    if (hua) h += '<p><b>生年四化：</b>' + hua + '。</p>';
+    if (majors.length) {
+      var brights = [];
+      for (var i = 0; i < majors.length; i++) if (majors[i].brightness) brights.push(majors[i].name + majors[i].brightness);
+      if (brights.length) h += '<p><b>庙旺：</b>' + _zwEsc(brights.join('、')) + '——庙旺主星力量较足；落陷则需后天历练与调适。</p>';
+    }
+    if (hh && hh.decadal && hh.yearly) {
+      var hits = [];
+      if (idx === hh.decadal.index) hits.push('当前大限命宫');
+      if (idx === hh.yearly.index) hits.push('当前流年命宫');
+      if (hits.length) {
+        h += '<p><b>运限提示：</b>此宫是' + hits.join('、') + '，大限/流年行至此宫，本宫主题会被放大，宜重点参照。</p>';
+      } else {
+        var dn = a.palaces[hh.decadal.index] ? a.palaces[hh.decadal.index].name : '';
+        var yn = a.palaces[hh.yearly.index] ? a.palaces[hh.yearly.index].name : '';
+        h += '<p><b>运限提示：</b>当前大限命宫在「' + _zwEsc(dn) + '」宫，流年命宫在「' + _zwEsc(yn) + '」宫。</p>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+
   function _zwSelectPalace(idx) {
     var a = global.__zwChart;
     var detail = document.getElementById('ziwei-detail');
     if (!a || !detail || !a.palaces || !a.palaces[idx]) return;
     var p = a.palaces[idx];
+    var hh = null;
+    try { if (typeof global.__zwYear === 'number') hh = a.horoscope(global.__zwYear + '-06-15'); } catch (eH) {}
     var related = [];
     var opposite = null, trines = [];
     try {
@@ -129,7 +249,7 @@
       for (var z = 0; z < related.length; z++) rn.push(_zwEsc(related[z].name + '（' + related[z].branch + '）'));
       h += '<div class="zw-detail-row"><b>三方四正</b>' + rn.join(' · ') + '</div>';
     }
-    detail.innerHTML = h;
+    detail.innerHTML = h + _zwPalaceNarration(a, p, idx, hh);
   }
 
   // 在宫格上方画 当前宫 → 对宫（朱砂虚线）与 当前宫 → 两个三合宫（青绿实线）
@@ -173,6 +293,136 @@
     svg.setAttribute('width', gr.width);
     svg.setAttribute('height', gr.height);
     svg.innerHTML = out;
+  }
+
+  function _zwFindPalaceIndexByName(a, name) {
+    if (!a || !a.palaces) return -1;
+    for (var i = 0; i < a.palaces.length; i++) if (a.palaces[i].name === name) return i;
+    return -1;
+  }
+
+  function _zwMutagenText(arr) {
+    var names = ['禄', '权', '科', '忌'];
+    var out = [];
+    if (!arr) return '';
+    for (var i = 0; i < arr.length && i < 4; i++) out.push(_zwEsc(arr[i]) + '化' + names[i]);
+    return out.join(' · ');
+  }
+
+  // 基本命盘特征（命宫 + 三方四正 + 身宫 + 四化）
+  function renderZiweiOverview(p, a) {
+    var box = document.getElementById('ziwei-overview');
+    if (!box) return;
+    var soulIdx = _zwFindPalaceIndexByName(a, '命宫');
+    var soul = soulIdx >= 0 ? a.palaces[soulIdx] : null;
+    var body = _zwFindByBranch(a, a.earthlyBranchOfBodyPalace);
+    var h = '';
+    if (soul) {
+      h += '<p><b>命宫：</b>「' + _zwEsc(soul.name) + '」' + _zwEsc(soul.heavenlyStem + soul.earthlyBranch) + '，' + _zwMajorBrief(soul) + '。命宫主' + _zwEsc(_ZW_PALACE_MEANING['命宫']) + '，为全盘核心。</p>';
+      try {
+        var sp = a.surroundedPalaces(soulIdx);
+        var arr = [sp.opposite, sp.wealth, sp.career];
+        var pieces = [];
+        for (var i = 0; i < arr.length; i++) if (arr[i]) pieces.push('「' + _zwEsc(arr[i].name) + '」' + _zwMajorBrief(arr[i]));
+        if (pieces.length) h += '<p><b>命宫三方四正：</b>' + pieces.join('；') + '。三方四正会照，构成命宫的外围助力与制约。</p>';
+      } catch (e) {}
+    }
+    if (body) h += '<p><b>身宫：</b>身在「' + _zwEsc(body.name) + '」宫，' + _zwMajorBrief(body) + '。身宫看后天着力点与人生下半场倾向。</p>';
+    var hs = _zwSihuaText(a);
+    if (hs) h += '<p><b>生年四化：</b>' + hs + '。</p>';
+    if (a.soul || a.body) h += '<p><b>命主 / 身主：</b>' + _zwEsc(a.soul) + ' / ' + _zwEsc(a.body) + '；' + _zwEsc(a.fiveElementsClass) + '。</p>';
+    box.innerHTML = h;
+  }
+
+  // 大限清单 + 当前大限对应的流年清单 + 两者结合解读
+  function renderZiweiPeriod(p, a, year) {
+    var decBox = document.getElementById('ziwei-daxian');
+    var yrBox = document.getElementById('ziwei-liunian');
+    var interp = document.getElementById('ziwei-period-interp');
+    if (!decBox || !yrBox || !interp) return;
+    year = +year;
+    global.__zwYear = year;
+    var hh = null;
+    try { hh = a.horoscope(year + '-06-15'); } catch (e) {}
+    if (!hh || !hh.decadal || !hh.yearly) return;
+    var decIdx = hh.decadal.index, yrIdx = hh.yearly.index;
+    var birthYear = parseInt(String(a.solarDate).split('-')[0], 10) || year;
+
+    // 大限 12 步
+    var decs = [];
+    for (var i = 0; i < a.palaces.length; i++) {
+      var d = a.palaces[i].decadal;
+      if (d && d.range && d.range.length === 2) decs.push({ i: i, range: d.range, gz: (d.heavenlyStem || '') + (d.earthlyBranch || ''), name: a.palaces[i].name });
+    }
+    decs.sort(function (x, y) { return x.range[0] - y.range[0]; });
+    var dh = '';
+    for (var j = 0; j < decs.length; j++) {
+      var x = decs[j];
+      dh += '<button type="button" class="zw-decade-btn' + (x.i === decIdx ? ' active' : '') + '" onclick="zwSelectDecade(' + x.i + ')">'
+        + '<b>' + x.range[0] + '–' + x.range[1] + '岁</b><span class="zw-dec-gz">' + _zwEsc(x.gz) + '</span><span>限命宫 ' + _zwEsc(x.name) + '</span></button>';
+    }
+    decBox.innerHTML = dh;
+
+    // 当前所选大限的 10 个流年
+    var decP = a.palaces[decIdx] || null;
+    var decRange = decP && decP.decadal && decP.decadal.range ? decP.decadal.range : [];
+    var yh = '';
+    if (decRange.length === 2) {
+      var sy = birthYear + decRange[0] - 1, ey = birthYear + decRange[1] - 1;
+      for (var y = sy; y <= ey; y++) {
+        var hy = null;
+        try { hy = a.horoscope(y + '-06-15'); } catch (e2) {}
+        var ygz = hy && hy.yearly ? hy.yearly.heavenlyStem + hy.yearly.earthlyBranch : '';
+        var yage = hy && hy.age ? hy.age.nominalAge : '';
+        var ypi = hy && hy.yearly ? hy.yearly.index : -1;
+        var ypn = (ypi >= 0 && a.palaces[ypi]) ? a.palaces[ypi].name : '';
+        yh += '<button type="button" class="zw-year-btn' + (y === year ? ' active' : '') + '" onclick="zwSelectYear(' + y + ')">'
+          + '<b>' + y + '</b><span class="zw-year-gz">' + _zwEsc(ygz) + ' · ' + _zwEsc(yage) + '岁</span><span>年命 ' + _zwEsc(ypn) + '</span></button>';
+      }
+    }
+    yrBox.innerHTML = yh;
+
+    // 顶部运限条跟随所选的年份
+    var yun = document.getElementById('ziwei-yun');
+    if (yun) {
+      yun.innerHTML = '<span>' + year + '年运限</span><span>大限 ' + _zwEsc((hh.decadal.heavenlyStem || '') + (hh.decadal.earthlyBranch || '')) + '</span>'
+        + '<span>流年 ' + _zwEsc((hh.yearly.heavenlyStem || '') + (hh.yearly.earthlyBranch || '')) + '</span>'
+        + '<span>虚岁 ' + _zwEsc(hh.age ? hh.age.nominalAge : '') + '</span>';
+    }
+
+    if (!decP || yrIdx < 0 || !a.palaces[yrIdx]) { interp.innerHTML = ''; return; }
+    var yrP = a.palaces[yrIdx];
+    var soulIdx = _zwFindPalaceIndexByName(a, '命宫');
+    var soulP = soulIdx >= 0 ? a.palaces[soulIdx] : null;
+    var decGZ = (hh.decadal.heavenlyStem || '') + (hh.decadal.earthlyBranch || '');
+    var ygGZ = (hh.yearly.heavenlyStem || '') + (hh.yearly.earthlyBranch || '');
+    var h = '<div class="zw-interp-title">🧭 大限 · 流年结合解读</div>';
+    if (soulP) h += '<p><b>本命底色：</b>命宫在「' + _zwEsc(soulP.name) + '」' + _zwEsc(soulP.heavenlyStem + soulP.earthlyBranch) + '，' + _zwMajorBrief(soulP) + '。命宫主' + _zwEsc(_ZW_PALACE_MEANING['命宫']) + '，是此盘的固定底色。</p>';
+    h += '<p><b>大限：</b>虚岁 ' + decRange[0] + '–' + decRange[1] + ' 行 ' + _zwEsc(decGZ) + ' 大限，大限命宫落「' + _zwEsc(decP.name) + '」宫，主题是' + _zwEsc(_ZW_PALACE_MEANING[decP.name] || '') + '。' + _zwMajorBrief(decP) + '。</p>';
+    h += '<p><b>流年：</b>' + year + ' 年 ' + _zwEsc(ygGZ) + '，虚岁 ' + (hh.age ? hh.age.nominalAge : '') + '，流年命宫落「' + _zwEsc(yrP.name) + '」宫，主题是' + _zwEsc(_ZW_PALACE_MEANING[yrP.name] || '') + '。' + _zwMajorBrief(yrP) + '。</p>';
+    var dm = _zwMutagenText(hh.decadal.mutagen || []), ym = _zwMutagenText(hh.yearly.mutagen || []);
+    if (dm || ym) h += '<p><b>四化引动：</b>' + (dm ? '大限 ' + dm : '') + (dm && ym ? '；' : '') + (ym ? '流年 ' + ym : '') + '。</p>';
+    var dTheme = _ZW_PALACE_MEANING[decP.name] || '', yTheme = _ZW_PALACE_MEANING[yrP.name] || '';
+    var soulMain = soulP && soulP.majorStars && soulP.majorStars.length ? soulP.majorStars[0].name : '空宫';
+    var decMain = decP.majorStars && decP.majorStars.length ? '由' + _zwEsc(decP.majorStars[0].name) + '主事' : '为空宫，需借对宫';
+    var yrMain = yrP.majorStars && yrP.majorStars.length ? '由' + _zwEsc(yrP.majorStars[0].name) + '引动' : '流年借对宫之力';
+    h += '<p><b>结合看：</b>本命底色为命宫' + _zwEsc(soulMain) + '；这十年大限走到「' + _zwEsc(decP.name) + '」宫（' + _zwEsc(dTheme) + '），' + decMain + '；' + year + '年流年命宫落「' + _zwEsc(yrP.name) + '」宫（' + _zwEsc(yTheme) + '），' + yrMain + '。以本命为体、大限为经、流年为应，三者同参。</p>';
+    interp.innerHTML = h;
+  }
+
+  function zwSelectYear(year) {
+    year = +year;
+    if (!global.__zwChart || !global.__zwPerson) return;
+    renderZiweiPeriod(global.__zwPerson, global.__zwChart, year);
+    if (typeof global.__zwSelectedIdx === 'number') _zwSelectPalace(global.__zwSelectedIdx);
+  }
+  function zwSelectDecade(decIdx) {
+    var a = global.__zwChart;
+    if (!a || !a.palaces[decIdx]) return;
+    var d = a.palaces[decIdx].decadal;
+    if (!d || !d.range || !d.range.length) return;
+    var by = parseInt(String(a.solarDate).split('-')[0], 10) || new Date().getFullYear();
+    zwSelectYear(by + d.range[0] - 1);
   }
 
   function syncZiweiFromArchive() {
@@ -281,14 +531,20 @@
 
     grid.innerHTML = html;
     global.__zwChart = a;
+    global.__zwPerson = p;
+    global.__zwYear = new Date().getFullYear();
     content.style.display = 'block';
     empty.style.display = 'none';
+    renderZiweiOverview(p, a);
+    renderZiweiPeriod(p, a, global.__zwYear);
     _zwSelectPalace(soulIdx);
   }
 
   global.syncZiweiFromArchive = syncZiweiFromArchive;
   global.renderZiweiChart = renderZiweiChart;
   global.zwSelectPalace = _zwSelectPalace;
+  global.zwSelectYear = zwSelectYear;
+  global.zwSelectDecade = zwSelectDecade;
   if (global.addEventListener) {
     var _zwResizeTimer = null;
     global.addEventListener('resize', function () {
