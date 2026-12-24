@@ -643,7 +643,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261224g"></script>
+<script src="js/i18n.js?v=20261224h"></script>
 
 
 
@@ -831,7 +831,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261224g"></script>
+<script src="js/app-core.js?v=20261224h"></script>
 
 
 
@@ -1185,7 +1185,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261224g"></script>
+<script src="js/app-disc.js?v=20261224h"></script>
 
 
 
@@ -1527,6 +1527,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
           <span><i class="zw-dot zw-dot-sel"></i>当前宫</span>
           <span><i class="zw-dot zw-dot-opp"></i>对宫 · 朱砂虚线</span>
           <span><i class="zw-dot zw-dot-tri"></i>三合宫 · 青绿实线</span>
+          <span><i class="zw-flag zw-flag-dx">限</i>大限命宫</span>
+          <span><i class="zw-flag zw-flag-ln">年</i>流年命宫</span>
           <span style="color:#9A8A73">点击任意宫位切换</span>
         </div>
         <div id="ziwei-detail" class="zw-detail"></div>
@@ -1543,11 +1545,17 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       </div>
 
       <div class="zw-card zw-report-card">
+        <div class="zw-period-selects">
+          <label>大限 <select id="ziwei-decade-select" onchange="zwSelectDecade(+this.value)"></select></label>
+          <label>流年 <select id="ziwei-year-select" onchange="zwSelectYear(+this.value)"></select></label>
+        </div>
+        <div class="zw-period-hint">默认当前年份与对应大限；大限、流年可分别选择，下方断语会同步重算。</div>
         <div class="zw-interp-title">📅 大限</div>
         <div id="ziwei-daxian" class="zw-period-grid"></div>
         <div class="zw-interp-title zw-interp-title-gap">📅 流年（点选年份看结合解读）</div>
         <div id="ziwei-liunian" class="zw-period-years"></div>
         <div id="ziwei-period-interp" class="zw-interp"></div>
+        <div id="ziwei-judgement" class="zw-judgement"></div>
       </div>
     </div>
     <div id="ziwei-empty" class="zw-card zw-empty">正在读取当前档案…</div>
@@ -1567,7 +1575,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261224g"></script>
+<script src="js/patch-lunar-umd.js?v=20261224h"></script>
 
 
 
@@ -1614,23 +1622,23 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261224g"></script>
-<script src="js/bazi-core.js?v=20261224g"></script>
-<script src="js/bazi-children-v3.js?v=20261224g"></script><script src="js/bazi-time-dimension.js?v=20261224g"></script>
+      <script src="js/archive-store.js?v=20261224h"></script>
+<script src="js/bazi-core.js?v=20261224h"></script>
+<script src="js/bazi-children-v3.js?v=20261224h"></script><script src="js/bazi-time-dimension.js?v=20261224h"></script>
 
-<script src="js/bazi-init.js?v=20261224g"></script>
+<script src="js/bazi-init.js?v=20261224h"></script>
 
-<script src="js/bazi-shehui.js?v=20261224g"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261224h"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261224g"></script>
-<script src="js/app-init.js?v=20261224g"></script>
-<script src="js/ziwei-engine.js?v=20261224g"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261224g"></script>
-<script src="js/ziwei-ui.js?v=20261224g"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261224h"></script>
+<script src="js/app-init.js?v=20261224h"></script>
+<script src="js/ziwei-engine.js?v=20261224h"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261224h"></script>
+<script src="js/ziwei-ui.js?v=20261224h"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -2111,6 +2119,36 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .zw-period-grid{grid-template-columns:repeat(3,1fr);}
   .zw-period-years{grid-template-columns:repeat(2,1fr);}
   .zw-decade-btn,.zw-year-btn{border-radius:8px;}
+}
+
+/* ---------- 紫微盘：大限/流年选择、图中限年标记、断语 ---------- */
+.zw-flags{display:flex;flex-wrap:wrap;gap:2px;min-height:0;line-height:1.2;}
+.zw-flag{display:inline-block;font-style:normal;font-size:8.5px;font-weight:700;color:#fff;border-radius:4px;padding:0 4px;line-height:1.45;}
+.zw-flag-dx{background:#3D6E9E;}
+.zw-flag-ln{background:#8E44AD;}
+.zw-period-selects{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:8px;}
+.zw-period-selects label{display:flex;align-items:center;gap:5px;font-size:11px;color:#6F675A;font-weight:600;}
+.zw-period-selects select{max-width:230px;width:100%;padding:6px 8px;border:1px solid rgba(140,112,76,.25);border-radius:9px;background:rgba(255,255,255,.8);font-size:11px;color:#5D2E0A;font-family:inherit;}
+.zw-period-hint{font-size:10px;color:#9A8A73;margin-bottom:8px;line-height:1.5;}
+.zw-judgement{margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(180,136,77,.11),rgba(63,118,86,.06));border:1px solid rgba(180,136,77,.25);font-size:12px;line-height:1.8;color:#5F574A;}
+.zw-judg-title{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;font-weight:700;color:#5D2E0A;margin-bottom:6px;letter-spacing:1px;}
+.zw-judge-block{padding:8px 0 6px;border-top:1px dashed rgba(140,112,76,.25);}
+.zw-verdict{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:13px;font-weight:700;color:#5D2E0A;margin-bottom:3px;}
+.zw-verdict-tag{display:inline-block;color:#fff;border-radius:20px;padding:1px 10px;font-size:11px;font-weight:700;margin-left:4px;}
+.zw-tone-strong{background:#356B4C;}
+.zw-tone-up{background:#5B8E65;}
+.zw-tone-flat{background:#8B7D6B;}
+.zw-tone-weak{background:#B57948;}
+.zw-tone-down{background:#C0504D;}
+.zw-judg-label{font-weight:700;color:#8B4513;}
+.zw-judge-block p{margin:3px 0;}
+.zw-judge-total{margin-top:6px;padding-top:8px;border-top:1px solid rgba(140,112,76,.25);}
+.zw-judg-note{font-size:10px;color:#9A8A73;margin-top:6px;line-height:1.5;}
+@media(max-width:560px){
+  .zw-period-selects label{font-size:10.5px;flex:1 1 160px;}
+  .zw-period-selects select{font-size:10.5px;}
+  .zw-judgement{font-size:11px;padding:10px;}
+  .zw-verdict{font-size:12px;}
 }
 </style>
 

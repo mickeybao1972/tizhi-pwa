@@ -295,6 +295,29 @@
     svg.innerHTML = out;
   }
 
+  // 把当前所选大限命宫、流年命宫在十二宫格上打「限」「年」标记
+  function _zwMarkPeriodOnChart(decIdx, yrIdx) {
+    var grid = document.getElementById('ziwei-grid');
+    if (!grid || !grid.querySelectorAll) return;
+    var cells = grid.querySelectorAll('.zw-palace');
+    for (var i = 0; i < cells.length; i++) {
+      var cell = cells[i];
+      cell.classList.remove('zw-daxian-palace', 'zw-liunian-palace');
+      var flag = cell.querySelector ? cell.querySelector('.zw-flags') : null;
+      if (flag) flag.innerHTML = '';
+    }
+    function mark(idx, cls, label, flagCls) {
+      if (idx < 0) return;
+      var el = grid.querySelector('.zw-palace[data-idx="' + idx + '"]');
+      if (!el) return;
+      el.classList.add(cls);
+      var fl = el.querySelector ? el.querySelector('.zw-flags') : null;
+      if (fl) fl.innerHTML += '<span class="zw-flag ' + flagCls + '">' + label + '</span>';
+    }
+    mark(decIdx, 'zw-daxian-palace', '限', 'zw-flag-dx');
+    mark(yrIdx, 'zw-liunian-palace', '年', 'zw-flag-ln');
+  }
+
   function _zwFindPalaceIndexByName(a, name) {
     if (!a || !a.palaces) return -1;
     for (var i = 0; i < a.palaces.length; i++) if (a.palaces[i].name === name) return i;
@@ -307,6 +330,168 @@
     if (!arr) return '';
     for (var i = 0; i < arr.length && i < 4; i++) out.push(_zwEsc(arr[i]) + '化' + names[i]);
     return out.join(' · ');
+  }
+
+  function _zwKeyStars(p) {
+    if (!p) return '';
+    var majors = p.majorStars || [];
+    if (!majors.length) {
+      var ms = [];
+      if (p.minorStars) for (var j = 0; j < p.minorStars.length; j++) ms.push(p.minorStars[j].name);
+      return '空宫' + (ms.length ? '（辅星 ' + _zwEsc(ms.join('、')) + '）' : '');
+    }
+    var arr = [];
+    for (var i = 0; i < majors.length; i++) arr.push(_zwEsc(majors[i].name) + (majors[i].brightness ? '（' + _zwEsc(majors[i].brightness) + '）' : ''));
+    return arr.join('、');
+  }
+
+  function _zwStarPalaceMap(a) {
+    var map = {};
+    for (var i = 0; i < a.palaces.length; i++) {
+      var p = a.palaces[i];
+      var buckets = [p.majorStars || [], p.minorStars || [], p.adjectiveStars || []];
+      for (var b = 0; b < buckets.length; b++) {
+        for (var j = 0; j < buckets[b].length; j++) {
+          var s = buckets[b][j];
+          map[s.name] = { idx: i, name: p.name, branch: p.earthlyBranch };
+        }
+      }
+    }
+    return map;
+  }
+
+  function _zwTriadSet(a, idx) {
+    var obj = {};
+    try {
+      var sp = a.surroundedPalaces(idx);
+      var arr = [sp.target, sp.opposite, sp.wealth, sp.career];
+      for (var i = 0; i < arr.length; i++) if (arr[i]) obj[arr[i].name] = true;
+    } catch (e) {
+      if (a.palaces[idx]) obj[a.palaces[idx].name] = true;
+    }
+    return obj;
+  }
+
+  // 单个运限（大限或流年）的规则粗断：四化落宫 + 三方四正 + 六煞/吉星
+  function _zwScopeJudge(a, hh, kind) {
+    var isDec = kind === 'dec';
+    var sc = isDec ? hh.decadal : hh.yearly;
+    if (!sc || !a.palaces[sc.index]) return null;
+    var idx = sc.index;
+    var pal = a.palaces[idx];
+    var triad = _zwTriadSet(a, idx);
+    var starMap = _zwStarPalaceMap(a);
+    var huaNames = ['禄', '权', '科', '忌'];
+    var entries = [];
+    var score = 0;
+    var muts = sc.mutagen || [];
+    for (var i = 0; i < 4; i++) {
+      var sn = muts[i];
+      if (!sn) continue;
+      var loc = starMap[sn];
+      if (!loc) continue;
+      var inScope = loc.idx === idx;
+      var inTri = !!triad[loc.name];
+      var w = 0;
+      if (i === 0) w = inScope ? 3 : inTri ? 2 : 0;
+      else if (i === 1) w = inScope ? 2 : inTri ? 1.5 : 0;
+      else if (i === 2) w = inScope ? 1.5 : inTri ? 1 : 0;
+      else w = inScope ? -3 : inTri ? -2 : 0;
+      score += w;
+      entries.push({ star: sn, hua: huaNames[i], name: loc.name, branch: loc.branch, inScope: inScope, inTri: inTri });
+    }
+    var shaMap = {'擎羊':1,'陀罗':1,'火星':1,'铃星':1,'地空':1,'地劫':1};
+    var luckMap = {'禄存':1,'天魁':1,'天钺':1,'左辅':1,'右弼':1,'文昌':1,'文曲':1};
+    var shaIn = [], luckIn = [], shaTri = [], luckTri = [];
+    function scanStars(p, sArr, lArr) {
+      var buckets = [p.majorStars || [], p.minorStars || []];
+      for (var b = 0; b < buckets.length; b++) {
+        for (var j = 0; j < buckets[b].length; j++) {
+          var nm = buckets[b][j].name;
+          if (shaMap[nm]) sArr.push(nm);
+          else if (luckMap[nm]) lArr.push(nm);
+        }
+      }
+    }
+    scanStars(pal, shaIn, luckIn);
+    for (var k = 0; k < a.palaces.length; k++) {
+      if (k !== idx && triad[a.palaces[k].name]) scanStars(a.palaces[k], shaTri, luckTri);
+    }
+    score -= shaIn.length * 0.9 + shaTri.length * 0.3;
+    score += luckIn.length * 0.5 + luckTri.length * 0.25;
+
+    var verdict = '平稳', tone = 'flat';
+    if (score >= 4) { verdict = '偏旺'; tone = 'strong'; }
+    else if (score >= 1.3) { verdict = '稳中有进'; tone = 'up'; }
+    else if (score <= -4) { verdict = '波动较大'; tone = 'down'; }
+    else if (score <= -1.3) { verdict = '偏弱'; tone = 'weak'; }
+
+    var label = isDec ? '大限' : '流年';
+    var gz = (sc.heavenlyStem || '') + (sc.earthlyBranch || '');
+    var h = '<div class="zw-judge-block">';
+    h += '<div class="zw-verdict"><span>' + label + '断语：</span>' + _zwEsc(pal.name) + '宫 · ' + _zwEsc(gz) + '<span class="zw-verdict-tag zw-tone-' + tone + '">' + verdict + '</span></div>';
+    var keyParts = ['本宫「' + _zwEsc(pal.name) + '」' + _zwKeyStars(pal)];
+    try {
+      var sp = a.surroundedPalaces(idx);
+      if (sp.opposite) keyParts.push('对宫「' + _zwEsc(sp.opposite.name) + '」' + _zwKeyStars(sp.opposite));
+      if (sp.wealth) keyParts.push('三合「' + _zwEsc(sp.wealth.name) + '」' + _zwKeyStars(sp.wealth));
+      if (sp.career) keyParts.push('三合「' + _zwEsc(sp.career.name) + '」' + _zwKeyStars(sp.career));
+    } catch (e) {}
+    h += '<p><span class="zw-judg-label">重点星象：</span>' + keyParts.join('；') + '。</p>';
+
+    var ent = [];
+    for (var e = 0; e < entries.length; e++) {
+      var en = entries[e];
+      ent.push(_zwEsc(en.star) + '化' + en.hua + ' → ' + _zwEsc(en.name) + '宫' + (en.inScope ? '（入本宫）' : en.inTri ? '（入三方四正）' : ''));
+    }
+    h += '<p><span class="zw-judg-label">四化引动：</span>' + (ent.length ? ent.join('；') : '—') + '。</p>';
+
+    var notes = [];
+    for (var e2 = 0; e2 < entries.length; e2++) {
+      var ej = entries[e2];
+      if (ej.hua !== '忌') continue;
+      if (ej.inScope) notes.push('化忌入本宫「' + _zwEsc(ej.name) + '」，本宫主题易反复、牵挂或压力，行事宜预留余地。');
+      else if (ej.inTri) notes.push('化忌入三方四正「' + _zwEsc(ej.name) + '」，相关事项易有阻力或额外消耗，重要决定宜多核实。');
+      else notes.push('化忌落「' + _zwEsc(ej.name) + '」，不在本限三方四正之内，影响较间接，仍宜留意该宫主题。');
+    }
+    if (shaIn.length) notes.push('本宫见' + _zwEsc(shaIn.join('、')) + '，冲劲与起伏并存，避免急躁与冲动决策。');
+    if (shaTri.length) notes.push('三方四正见' + _zwEsc(shaTri.join('、')) + '，外缘助力中带阻力，行事宜留余地。');
+    if (!pal.majorStars || !pal.majorStars.length) notes.push('本宫为空宫，需借对宫与三方四正同参，主题更依赖环境引动。');
+    var weak = [];
+    if (pal.majorStars) for (var w2 = 0; w2 < pal.majorStars.length; w2++) {
+      var bs = pal.majorStars[w2].brightness;
+      if (bs === '陷' || bs === '不') weak.push(pal.majorStars[w2].name + bs);
+    }
+    if (weak.length) notes.push('主星' + _zwEsc(weak.join('、')) + '，力量偏弱，需后天历练与调适。');
+    if (!notes.length) notes.push('四化与煞星未见明显冲击，按部就班、守住节奏即可。');
+    h += '<p><span class="zw-judg-label">特别注意：</span>' + notes.join(' ') + '</p>';
+    h += '</div>';
+    return { score: score, verdict: verdict, tone: tone, html: h };
+  }
+
+  function renderZiweiJudgement(a, hh, year) {
+    var box = document.getElementById('ziwei-judgement');
+    if (!box) return;
+    var dj = _zwScopeJudge(a, hh, 'dec');
+    var yj = _zwScopeJudge(a, hh, 'year');
+    if (!dj && !yj) { box.innerHTML = ''; return; }
+    var h = '<div class="zw-judg-title">⚖ 大限 · 流年断语</div>';
+    if (dj) h += dj.html;
+    if (yj) h += yj.html;
+    if (dj && yj) {
+      var total = dj.score + yj.score;
+      var verdict = '大致平稳', tone = 'flat';
+      if (total >= 7) { verdict = '偏旺'; tone = 'strong'; }
+      else if (total >= 2.5) { verdict = '稳中有进'; tone = 'up'; }
+      else if (total <= -7) { verdict = '波动较大'; tone = 'down'; }
+      else if (total <= -2.5) { verdict = '偏弱'; tone = 'weak'; }
+      h += '<div class="zw-judge-total"><div class="zw-verdict"><span>综合断语：</span>'
+        + '<span class="zw-verdict-tag zw-tone-' + tone + '">' + verdict + '</span></div>'
+        + '<p>大限断语为「' + dj.verdict + '」，流年断语为「' + yj.verdict + '」；两者合参，整体倾向「' + verdict + '」。</p>'
+        + '<p><span class="zw-judg-label">断语口径：</span>以四化是否落入本宫/三方四正为主，辅以本宫与三方的吉星、六煞及主星庙旺；逢禄权科会照为助力，化忌会照为压力，本宫见六煞则起伏加大。</p></div>';
+    }
+    h += '<div class="zw-judg-note">※ 断语由命盘星曜、三方四正、四化与煞星按规则自动生成，只作传统命理推演参考，非确定结论。</div>';
+    box.innerHTML = h;
   }
 
   // 基本命盘特征（命宫 + 三方四正 + 身宫 + 四化）
@@ -339,6 +524,8 @@
     var decBox = document.getElementById('ziwei-daxian');
     var yrBox = document.getElementById('ziwei-liunian');
     var interp = document.getElementById('ziwei-period-interp');
+    var decSel = document.getElementById('ziwei-decade-select');
+    var yrSel = document.getElementById('ziwei-year-select');
     if (!decBox || !yrBox || !interp) return;
     year = +year;
     global.__zwYear = year;
@@ -355,18 +542,20 @@
       if (d && d.range && d.range.length === 2) decs.push({ i: i, range: d.range, gz: (d.heavenlyStem || '') + (d.earthlyBranch || ''), name: a.palaces[i].name });
     }
     decs.sort(function (x, y) { return x.range[0] - y.range[0]; });
-    var dh = '';
+    var dh = '', dopts = '';
     for (var j = 0; j < decs.length; j++) {
       var x = decs[j];
       dh += '<button type="button" class="zw-decade-btn' + (x.i === decIdx ? ' active' : '') + '" onclick="zwSelectDecade(' + x.i + ')">'
         + '<b>' + x.range[0] + '–' + x.range[1] + '岁</b><span class="zw-dec-gz">' + _zwEsc(x.gz) + '</span><span>限命宫 ' + _zwEsc(x.name) + '</span></button>';
+      dopts += '<option value="' + x.i + '"' + (x.i === decIdx ? ' selected' : '') + '>' + x.range[0] + '–' + x.range[1] + '岁 · ' + _zwEsc(x.gz) + ' · 限命宫 ' + _zwEsc(x.name) + '</option>';
     }
     decBox.innerHTML = dh;
+    if (decSel) decSel.innerHTML = dopts;
 
     // 当前所选大限的 10 个流年
     var decP = a.palaces[decIdx] || null;
     var decRange = decP && decP.decadal && decP.decadal.range ? decP.decadal.range : [];
-    var yh = '';
+    var yh = '', yopts = '';
     if (decRange.length === 2) {
       var sy = birthYear + decRange[0] - 1, ey = birthYear + decRange[1] - 1;
       for (var y = sy; y <= ey; y++) {
@@ -378,9 +567,11 @@
         var ypn = (ypi >= 0 && a.palaces[ypi]) ? a.palaces[ypi].name : '';
         yh += '<button type="button" class="zw-year-btn' + (y === year ? ' active' : '') + '" onclick="zwSelectYear(' + y + ')">'
           + '<b>' + y + '</b><span class="zw-year-gz">' + _zwEsc(ygz) + ' · ' + _zwEsc(yage) + '岁</span><span>年命 ' + _zwEsc(ypn) + '</span></button>';
+        yopts += '<option value="' + y + '"' + (y === year ? ' selected' : '') + '>' + y + '年 · ' + _zwEsc(ygz) + ' · 虚岁' + _zwEsc(yage) + ' · 年命 ' + _zwEsc(ypn) + '</option>';
       }
     }
     yrBox.innerHTML = yh;
+    if (yrSel) yrSel.innerHTML = yopts;
 
     // 顶部运限条跟随所选的年份
     var yun = document.getElementById('ziwei-yun');
@@ -408,6 +599,8 @@
     var yrMain = yrP.majorStars && yrP.majorStars.length ? '由' + _zwEsc(yrP.majorStars[0].name) + '引动' : '流年借对宫之力';
     h += '<p><b>结合看：</b>本命底色为命宫' + _zwEsc(soulMain) + '；这十年大限走到「' + _zwEsc(decP.name) + '」宫（' + _zwEsc(dTheme) + '），' + decMain + '；' + year + '年流年命宫落「' + _zwEsc(yrP.name) + '」宫（' + _zwEsc(yTheme) + '），' + yrMain + '。以本命为体、大限为经、流年为应，三者同参。</p>';
     interp.innerHTML = h;
+    renderZiweiJudgement(a, hh, year);
+    _zwMarkPeriodOnChart(decIdx, yrIdx);
   }
 
   function zwSelectYear(year) {
@@ -499,6 +692,7 @@
       var cls = 'zw-palace' + (pl.name === '命宫' ? ' zw-soul' : '') + (pl.isBodyPalace ? ' zw-body' : '');
       html += '<div class="' + cls + '" data-idx="' + i + '" data-branch="' + _zwEsc(pl.earthlyBranch) + '" style="grid-row:' + pos[0] + ';grid-column:' + pos[1] + '" onclick="zwSelectPalace(' + i + ')">';
       html += '<div class="zw-pal-head"><span class="zw-pal-name">' + _zwEsc(pl.name) + (pl.isOriginalPalace ? ' <span class="zw-origin-tag">来因</span>' : '') + '</span><span class="zw-pal-gz">' + _zwEsc(pl.heavenlyStem + pl.earthlyBranch) + '</span></div>';
+      html += '<div class="zw-flags"></div>';
       html += '<div class="zw-cs">长生 ' + _zwEsc(pl.changsheng12 || '') + '</div>';
       html += '<div class="zw-major">' + ((pl.majorStars && pl.majorStars.length) ? pl.majorStars.map(_zwStar).join('') : '<span class="zw-major-empty">空宫</span>') + '</div>';
       if (pl.minorStars && pl.minorStars.length) html += '<div class="zw-minor">' + pl.minorStars.map(_zwStar).join('') + '</div>';
