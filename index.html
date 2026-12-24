@@ -643,7 +643,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261224c"></script>
+<script src="js/i18n.js?v=20261224e"></script>
 
 
 
@@ -831,7 +831,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261224c"></script>
+<script src="js/app-core.js?v=20261224e"></script>
 
 
 
@@ -1185,7 +1185,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261224c"></script>
+<script src="js/app-disc.js?v=20261224e"></script>
 
 
 
@@ -1519,13 +1519,22 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="zw-card">
         <div id="ziwei-meta" class="zw-meta"></div>
         <div id="ziwei-yun" class="zw-yun"></div>
-        <div id="ziwei-grid" class="zw-chart-grid"></div>
+        <div class="zw-chart-wrap">
+          <div id="ziwei-grid" class="zw-chart-grid"></div>
+          <svg id="ziwei-lines" class="zw-lines" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+        </div>
+        <div class="zw-rel-legend">
+          <span><i class="zw-dot zw-dot-sel"></i>当前宫</span>
+          <span><i class="zw-dot zw-dot-opp"></i>对宫 · 朱砂虚线</span>
+          <span><i class="zw-dot zw-dot-tri"></i>三合宫 · 青绿实线</span>
+          <span style="color:#9A8A73">点击任意宫位切换</span>
+        </div>
         <div id="ziwei-detail" class="zw-detail"></div>
         <div class="zw-actions">
           <button type="button" class="zw-act" onclick="syncZiweiFromArchive()">🔄 按当前档案重新排盘</button>
           <button type="button" class="zw-act" onclick="openPersonPicker()">👤 切换当前档案</button>
         </div>
-        <div class="zw-note">点击任意宫位：下方显示该宫星曜详情，并标出三方四正（绿框）与所选宫（金框）<br>星旁小字=庙旺利陷 · 彩色字=生年四化 · 左上「来因」=来因宫 · 右上「身」=身宫<br>紫微斗数传统安星法（iztro 2.5.0）参考，仅供传统文化研究。</div>
+        <div class="zw-note">点击任意宫位：下方显示该宫星曜详情，并画出连线 — 当前宫金框 · 对宫朱砂虚线 · 三合宫青绿实线<br>星旁小字=庙旺利陷 · 彩色字=生年四化 · 左上「来因」=来因宫 · 右上「身」=身宫<br>紫微斗数传统安星法（iztro 2.5.0）参考，仅供传统文化研究。</div>
       </div>
     </div>
     <div id="ziwei-empty" class="zw-card zw-empty">正在读取当前档案…</div>
@@ -1545,7 +1554,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261224c"></script>
+<script src="js/patch-lunar-umd.js?v=20261224e"></script>
 
 
 
@@ -1592,23 +1601,23 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261224c"></script>
-<script src="js/bazi-core.js?v=20261224c"></script>
-<script src="js/bazi-children-v3.js?v=20261224c"></script><script src="js/bazi-time-dimension.js?v=20261224c"></script>
+      <script src="js/archive-store.js?v=20261224e"></script>
+<script src="js/bazi-core.js?v=20261224e"></script>
+<script src="js/bazi-children-v3.js?v=20261224e"></script><script src="js/bazi-time-dimension.js?v=20261224e"></script>
 
-<script src="js/bazi-init.js?v=20261224c"></script>
+<script src="js/bazi-init.js?v=20261224e"></script>
 
-<script src="js/bazi-shehui.js?v=20261224c"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261224e"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261224c"></script>
-<script src="js/app-init.js?v=20261224c"></script>
-<script src="js/ziwei-engine.js?v=20261224c"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261224c"></script>
-<script src="js/ziwei-ui.js?v=20261224c"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261224e"></script>
+<script src="js/app-init.js?v=20261224e"></script>
+<script src="js/ziwei-engine.js?v=20261224e"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261224e"></script>
+<script src="js/ziwei-ui.js?v=20261224e"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -2041,6 +2050,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .zw-detail-title{font-size:13px;}
   .zw-detail .zw-star{margin-right:5px;}
 }
+
+/* ---------- 紫微盘：当前宫 / 对宫 / 三合宫 高亮与连线 ---------- */
+.zw-chart-wrap{position:relative;width:100%;}
+.zw-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;overflow:visible;}
+.zw-rel-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:10.5px;color:#6F675A;margin:8px 2px 0;line-height:1.5;}
+.zw-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;box-sizing:border-box;}
+.zw-dot-sel{background:#B4884D;}
+.zw-dot-opp{background:#F3D3CC;border:1.5px dashed #D06B59;}
+.zw-dot-tri{background:#D6EADD;border:1.5px solid #4C8B66;}
+.zw-palace.zw-selected{border-color:#B4884D;box-shadow:0 0 0 2px rgba(180,136,77,.45),0 4px 10px rgba(180,136,77,.25);background:linear-gradient(135deg,#fffaf0,#fdf4dd);}
+.zw-palace.zw-opposite{border-color:#D06B59;box-shadow:inset 0 0 0 1.5px rgba(208,107,89,.62),0 4px 12px rgba(208,107,89,.18);background:linear-gradient(135deg,#fff7f4,#fbeae4);}
+.zw-palace.zw-trine{border-color:#4C8B66;box-shadow:inset 0 0 0 1.5px rgba(76,139,102,.58),0 4px 12px rgba(76,139,102,.16);background:linear-gradient(135deg,#f4fbf5,#f3f4e8);}
+@media(max-width:560px){
+  .zw-rel-legend{font-size:9.5px;gap:3px 9px;}
+}
+
+.zw-palace.zw-soul:not(.zw-selected):not(.zw-opposite):not(.zw-trine){border-color:rgba(180,136,77,.45);box-shadow:none;background:linear-gradient(135deg,rgba(255,251,242,.94),rgba(253,246,228,.8));}
 </style>
 
 </body>

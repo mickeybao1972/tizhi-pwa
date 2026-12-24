@@ -72,27 +72,43 @@
     if (!a || !detail || !a.palaces || !a.palaces[idx]) return;
     var p = a.palaces[idx];
     var related = [];
+    var opposite = null, trines = [];
     try {
       var sp = a.surroundedPalaces(idx);
-      var rel = [sp.opposite, sp.wealth, sp.career];
+      if (sp.opposite) {
+        opposite = { name: sp.opposite.name, branch: sp.opposite.earthlyBranch };
+        related.push(opposite);
+      }
+      var rel = [sp.wealth, sp.career];
       for (var r = 0; r < rel.length; r++) {
-        if (rel[r]) related.push({ name: rel[r].name, branch: rel[r].earthlyBranch });
+        if (rel[r]) {
+          var tr = { name: rel[r].name, branch: rel[r].earthlyBranch };
+          trines.push(tr);
+          related.push(tr);
+        }
       }
     } catch (e) {}
 
     var grid = document.getElementById('ziwei-grid');
     if (grid && grid.querySelectorAll) {
       try {
-        var old = grid.querySelectorAll('.zw-palace.zw-selected,.zw-palace.zw-related');
-        for (var i = 0; i < old.length; i++) { old[i].classList.remove('zw-selected', 'zw-related'); }
+        var old = grid.querySelectorAll('.zw-palace.zw-selected,.zw-palace.zw-opposite,.zw-palace.zw-trine');
+        for (var i = 0; i < old.length; i++) { old[i].classList.remove('zw-selected', 'zw-opposite', 'zw-trine'); }
         var sel = grid.querySelector('.zw-palace[data-idx="' + idx + '"]');
         if (sel) sel.classList.add('zw-selected');
-        for (var j = 0; j < related.length; j++) {
-          var relEl = grid.querySelector('.zw-palace[data-branch="' + related[j].branch + '"]');
-          if (relEl) relEl.classList.add('zw-related');
+        if (opposite) {
+          var oppEl = grid.querySelector('.zw-palace[data-branch="' + opposite.branch + '"]');
+          if (oppEl) oppEl.classList.add('zw-opposite');
+        }
+        for (var j = 0; j < trines.length; j++) {
+          var relEl = grid.querySelector('.zw-palace[data-branch="' + trines[j].branch + '"]');
+          if (relEl) relEl.classList.add('zw-trine');
         }
       } catch (e2) {}
     }
+
+    global.__zwSelectedIdx = idx;
+    try { _zwDrawLines(idx); } catch (e3) {}
 
     var h = '<div class="zw-detail-title">' + _zwEsc(p.name)
       + '<span class="zw-detail-gz">' + _zwEsc(p.heavenlyStem + p.earthlyBranch) + '</span>'
@@ -114,6 +130,49 @@
       h += '<div class="zw-detail-row"><b>三方四正</b>' + rn.join(' · ') + '</div>';
     }
     detail.innerHTML = h;
+  }
+
+  // 在宫格上方画 当前宫 → 对宫（朱砂虚线）与 当前宫 → 两个三合宫（青绿实线）
+  function _zwDrawLines(idx) {
+    var grid = document.getElementById('ziwei-grid');
+    var svg = document.getElementById('ziwei-lines');
+    if (!grid || !svg || !svg.setAttribute || !grid.getBoundingClientRect || !grid.querySelector) return;
+    var gr = grid.getBoundingClientRect();
+    if (!gr || !gr.width || !gr.height) return;
+    var sel = grid.querySelector('.zw-palace[data-idx="' + idx + '"]');
+    if (!sel) return;
+    function center(el) {
+      var r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2 - gr.left, y: r.top + r.height / 2 - gr.top };
+    }
+    var a = center(sel);
+    var out = '';
+    function lineTo(el, color, width, dash, opacity) {
+      if (!el) return;
+      var b = center(el);
+      out += '<line x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1)
+        + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" stroke="' + color
+        + '" stroke-width="' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '')
+        + ' stroke-linecap="round" opacity="' + opacity + '"/>';
+      return b;
+    }
+    lineTo(grid.querySelector('.zw-palace.zw-opposite'), '#D06B59', 2.4, '7 5', 0.78);
+    var trEls = grid.querySelectorAll('.zw-palace.zw-trine');
+    var trPts = [];
+    for (var i = 0; i < trEls.length; i++) {
+      var pt = lineTo(trEls[i], '#4C8B66', 2.2, '', 0.68);
+      if (pt) trPts.push(pt);
+    }
+    // 三合两宫之间也连一条更淡的线，形成三合三角
+    if (trPts.length === 2) {
+      out += '<line x1="' + trPts[0].x.toFixed(1) + '" y1="' + trPts[0].y.toFixed(1)
+        + '" x2="' + trPts[1].x.toFixed(1) + '" y2="' + trPts[1].y.toFixed(1)
+        + '" stroke="#4C8B66" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.35" stroke-linecap="round"/>';
+    }
+    svg.setAttribute('viewBox', '0 0 ' + gr.width + ' ' + gr.height);
+    svg.setAttribute('width', gr.width);
+    svg.setAttribute('height', gr.height);
+    svg.innerHTML = out;
   }
 
   function syncZiweiFromArchive() {
@@ -230,4 +289,12 @@
   global.syncZiweiFromArchive = syncZiweiFromArchive;
   global.renderZiweiChart = renderZiweiChart;
   global.zwSelectPalace = _zwSelectPalace;
+  if (global.addEventListener) {
+    var _zwResizeTimer = null;
+    global.addEventListener('resize', function () {
+      if (typeof global.__zwSelectedIdx !== 'number') return;
+      if (_zwResizeTimer) clearTimeout(_zwResizeTimer);
+      _zwResizeTimer = setTimeout(function () { try { _zwDrawLines(global.__zwSelectedIdx); } catch (e) {} }, 80);
+    });
+  }
 })(window);
