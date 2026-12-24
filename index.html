@@ -621,7 +621,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="hm-body">
         <div class="hm-tag hm-tag-zw">紫微斗数</div>
         <div class="hm-title">你的紫微命盘</div>
-        <div class="hm-sub">十四主星 · 十二宫 · 生年四化<br>命宫身宫 · 大限</div>
+        <div class="hm-sub">十四主星 · 庙旺利陷 · 四化<br>大限流年 · 十二神煞</div>
       </div>
       <div class="hm-arrow">›</div>
     </div>
@@ -643,7 +643,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261224b"></script>
+<script src="js/i18n.js?v=20261224c"></script>
 
 
 
@@ -831,7 +831,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261224b"></script>
+<script src="js/app-core.js?v=20261224c"></script>
 
 
 
@@ -1185,7 +1185,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261224b"></script>
+<script src="js/app-disc.js?v=20261224c"></script>
 
 
 
@@ -1512,18 +1512,20 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
     <div class="zw-hero">
       <h1>紫微斗数</h1>
-      <p>十四主星 · 十二宫 · 生年四化 · 大限</p>
+      <p>十四主星 · 庙旺利陷 · 十二神 · 生年四化 · 大限流年</p>
     </div>
 
     <div id="ziwei-content" style="display:none">
       <div class="zw-card">
         <div id="ziwei-meta" class="zw-meta"></div>
+        <div id="ziwei-yun" class="zw-yun"></div>
         <div id="ziwei-grid" class="zw-chart-grid"></div>
+        <div id="ziwei-detail" class="zw-detail"></div>
         <div class="zw-actions">
           <button type="button" class="zw-act" onclick="syncZiweiFromArchive()">🔄 按当前档案重新排盘</button>
           <button type="button" class="zw-act" onclick="openPersonPicker()">👤 切换当前档案</button>
         </div>
-        <div class="zw-note">金框=命宫 · 右上「身」=身宫 · 星后「化禄/权/科/忌」=生年四化 · 每格底部为大限干支与年龄区间<br>紫微斗数传统安星法参考，仅供传统文化研究。</div>
+        <div class="zw-note">点击任意宫位：下方显示该宫星曜详情，并标出三方四正（绿框）与所选宫（金框）<br>星旁小字=庙旺利陷 · 彩色字=生年四化 · 左上「来因」=来因宫 · 右上「身」=身宫<br>紫微斗数传统安星法（iztro 2.5.0）参考，仅供传统文化研究。</div>
       </div>
     </div>
     <div id="ziwei-empty" class="zw-card zw-empty">正在读取当前档案…</div>
@@ -1543,7 +1545,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261224b"></script>
+<script src="js/patch-lunar-umd.js?v=20261224c"></script>
 
 
 
@@ -1590,22 +1592,23 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261224b"></script>
-<script src="js/bazi-core.js?v=20261224b"></script>
-<script src="js/bazi-children-v3.js?v=20261224b"></script><script src="js/bazi-time-dimension.js?v=20261224b"></script>
+      <script src="js/archive-store.js?v=20261224c"></script>
+<script src="js/bazi-core.js?v=20261224c"></script>
+<script src="js/bazi-children-v3.js?v=20261224c"></script><script src="js/bazi-time-dimension.js?v=20261224c"></script>
 
-<script src="js/bazi-init.js?v=20261224b"></script>
+<script src="js/bazi-init.js?v=20261224c"></script>
 
-<script src="js/bazi-shehui.js?v=20261224b"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261224c"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261224b"></script>
-<script src="js/app-init.js?v=20261224b"></script>
-<script src="js/ziwei-engine.js?v=20261224b"></script>
-<script src="js/ziwei-ui.js?v=20261224b"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261224c"></script>
+<script src="js/app-init.js?v=20261224c"></script>
+<script src="js/ziwei-engine.js?v=20261224c"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261224c"></script>
+<script src="js/ziwei-ui.js?v=20261224c"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -2004,6 +2007,39 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .zw-badge{font-size:8px;padding:1px 5px;}
   .zw-center-sihua{font-size:8.5px;}
   .zw-hua{font-size:7px;}
+}
+
+/* ---------- 紫微斗数 · 文墨天机风格增强 ---------- */
+.zw-chart-grid{grid-template-rows:repeat(4,minmax(130px,auto));}
+.zw-palace{min-height:130px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;}
+.zw-palace:hover{border-color:rgba(180,136,77,.55);}
+.zw-cs{font-size:8.5px;color:#8B6914;margin:-1px 0 1px;line-height:1.2;}
+.zw-bright{font-size:8px;color:#A18C6B;font-weight:400;vertical-align:top;margin-left:1px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;}
+.zw-ages{font-size:7.5px;color:#9A8A73;line-height:1.25;word-break:break-word;}
+.zw-gods{font-size:7.5px;color:#7C8A78;line-height:1.25;word-break:break-word;border-top:1px dotted rgba(140,112,76,.25);padding-top:2px;margin-top:2px;}
+.zw-origin-tag{font-size:7px;font-weight:500;background:#e3f2fd;color:#1565c0;border-radius:4px;padding:0 3px;vertical-align:top;}
+.zw-palace.zw-related{box-shadow:inset 0 0 0 1.5px rgba(63,118,86,.55);background:linear-gradient(135deg,rgba(240,250,243,.94),rgba(250,246,232,.8));}
+.zw-palace.zw-selected{border-color:#B4884D;box-shadow:0 0 0 2px rgba(180,136,77,.45),0 4px 10px rgba(180,136,77,.25);}
+.zw-yun{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11px;color:#6F675A;background:rgba(63,118,86,.07);border-radius:10px;padding:6px 10px;margin-bottom:8px;line-height:1.6;}
+.zw-yun span:first-child{color:#28543C;font-weight:700;}
+.zw-detail{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,253,248,.72);border:1px solid rgba(140,112,76,.20);font-size:11.5px;line-height:1.75;color:#5F574A;}
+.zw-detail-title{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:14px;font-weight:700;color:#5D2E0A;margin-bottom:4px;letter-spacing:1px;}
+.zw-detail-gz{font-family:inherit;font-size:11px;color:#8A7A62;font-weight:500;margin-left:4px;}
+.zw-detail-tag{font-size:9px;font-weight:500;background:#fff0d6;color:#8B6914;border-radius:5px;padding:0 5px;vertical-align:middle;}
+.zw-detail-origin{background:#e3f2fd;color:#1565c0;}
+.zw-detail-row b{color:#8B4513;font-weight:700;margin-right:4px;}
+.zw-detail .zw-star{display:inline-block;margin-right:7px;}
+.zw-detail-empty{color:#AAA;}
+@media(max-width:560px){
+  .zw-chart-grid{grid-template-rows:repeat(4,minmax(112px,auto));}
+  .zw-palace{min-height:112px;}
+  .zw-cs{font-size:7.5px;}
+  .zw-bright{font-size:7px;}
+  .zw-ages,.zw-gods{font-size:6.5px;}
+  .zw-yun{font-size:10px;padding:5px 8px;}
+  .zw-detail{padding:10px 10px;font-size:10.5px;}
+  .zw-detail-title{font-size:13px;}
+  .zw-detail .zw-star{margin-right:5px;}
 }
 </style>
 
