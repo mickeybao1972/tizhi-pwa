@@ -299,7 +299,8 @@
     connect(sel, grid.querySelector('.zw-palace.zw-opposite'), '#D06B59', 2.4, '7 5', 0.78);
     var trEls = grid.querySelectorAll('.zw-palace.zw-trine');
     for (var i = 0; i < trEls.length; i++) connect(sel, trEls[i], '#4C8B66', 2.2, '', 0.68);
-    if (trEls.length === 2) connect(trEls[0], trEls[1], '#4C8B66', 1.4, '4 4', 0.35);
+    // 三合两宫之间：改为更轻的细点线，只作三角关系的暗示，不抢主连接线
+    if (trEls.length === 2) connect(trEls[0], trEls[1], '#6E9C84', 1.25, '1.5 6', 0.32);
     svg.setAttribute('viewBox', '0 0 ' + gr.width + ' ' + gr.height);
     svg.setAttribute('width', gr.width);
     svg.setAttribute('height', gr.height);
