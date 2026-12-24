@@ -575,7 +575,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <div class="backbar home-bar">
     <div class="home-brand"><span class="brand-seal">三</span><span class="brand-name">三生系统</span></div>
-    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
     <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div>
 
@@ -616,6 +616,16 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="hm-arrow">›</div>
     </div>
 
+    <div class="hm-card" data-mod="zw" onclick="showModule('zw')">
+      <div class="hm-icon" style="background:#ede7f6">🔯</div>
+      <div class="hm-body">
+        <div class="hm-tag hm-tag-zw">紫微斗数</div>
+        <div class="hm-title">你的紫微命盘</div>
+        <div class="hm-sub">十四主星 · 十二宫 · 生年四化<br>命宫身宫 · 大限</div>
+      </div>
+      <div class="hm-arrow">›</div>
+    </div>
+
     <div class="hm-card" data-mod="ar" onclick="showModule('ar')">
       <div class="hm-icon" style="background:#e3f2fd">📋</div>
       <div class="hm-body">
@@ -633,7 +643,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261224a"></script>
+<script src="js/i18n.js?v=20261224b"></script>
 
 
 
@@ -646,7 +656,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
  <div id="cover-section" style="display:flex;flex-direction:column;align-items:center;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
@@ -701,7 +711,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div id="report-section" style="display:none;width:100%;max-width:760px">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div><div class="rhd"><h1 data-i18n="report_title">🧘 体质评估报告</h1><p data-i18n="report_sub">依据《中医体质分类与判定》国标运算</p><div id="sync-status" style="font-size:12px;color:var(--tl);margin-top:8px;opacity:0;transition:opacity 0.3s"></div><div id="report-archive" style="font-size:12px;color:#8B4513;margin-top:6px"></div></div>
 
@@ -779,7 +789,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   
   <div class="backbar">
     <button class="back-btn" onclick="showCover()">← 返回测评</button>
-    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
     <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div><div class="thdr">
 
@@ -821,7 +831,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261224a"></script>
+<script src="js/app-core.js?v=20261224b"></script>
 
 
 
@@ -973,7 +983,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <div class="backbar">
     <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
     <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div>
 
@@ -1175,7 +1185,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261224a"></script>
+<script src="js/app-disc.js?v=20261224b"></script>
 
 
 
@@ -1186,7 +1196,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
     <div class="hist-page-hd">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
     <h2 data-i18n="hist_title">📋 测试档案</h2>
 
@@ -1221,7 +1231,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
     <div class="bz-hero" style="text-align:center;margin-bottom:16px">
@@ -1407,7 +1417,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div style="max-width:720px;margin:0 auto;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="showModule('bz')">← 命理</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)"><h3 style="font-size:13px;color:#8B4513;margin:0 0 10px;border-left:3px solid #8B4513;padding-left:8px">🌿 面诊 — 望而知之谓之神</h3><div id="bz-mianzhen" style="background:#FFFDE7;border:1px solid #FFD54F;border-radius:8px;padding:12px"><div id="bz-mianzhen-content"></div></div></div>
@@ -1419,7 +1429,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div style="max-width:720px;margin:0 auto;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="showModule('bz')">← 命理</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 <div id="bz-jingluo" style="margin-top:0;padding:14px;background:linear-gradient(135deg,#f8f9fa 0%,#fff5e6 100%);border-radius:10px;border-left:4px solid #8B4513;box-shadow:0 2px 6px rgba(139,69,19,.15)">
@@ -1443,7 +1453,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div style="max-width:720px;margin:0 auto;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="showModule('bz')">← 命理</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
@@ -1464,7 +1474,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div style="max-width:720px;margin:0 auto;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="showModule('bz')">← 命理</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
@@ -1491,6 +1501,36 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   </div>
 </div>
 
+<!-- ═══ 紫微斗数 ═══ -->
+<div id="p-ziwei" class="page" style="padding:16px 12px 100px">
+  <div class="zw-wrap">
+    <div class="backbar">
+      <button class="back-btn" onclick="backToHome()">← 返回首页</button>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn active" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+    </div>
+
+    <div class="zw-hero">
+      <h1>紫微斗数</h1>
+      <p>十四主星 · 十二宫 · 生年四化 · 大限</p>
+    </div>
+
+    <div id="ziwei-content" style="display:none">
+      <div class="zw-card">
+        <div id="ziwei-meta" class="zw-meta"></div>
+        <div id="ziwei-grid" class="zw-chart-grid"></div>
+        <div class="zw-actions">
+          <button type="button" class="zw-act" onclick="syncZiweiFromArchive()">🔄 按当前档案重新排盘</button>
+          <button type="button" class="zw-act" onclick="openPersonPicker()">👤 切换当前档案</button>
+        </div>
+        <div class="zw-note">金框=命宫 · 右上「身」=身宫 · 星后「化禄/权/科/忌」=生年四化 · 每格底部为大限干支与年龄区间<br>紫微斗数传统安星法参考，仅供传统文化研究。</div>
+      </div>
+    </div>
+    <div id="ziwei-empty" class="zw-card zw-empty">正在读取当前档案…</div>
+  </div>
+</div>
+
+
 
 
 
@@ -1503,7 +1543,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261224a"></script>
+<script src="js/patch-lunar-umd.js?v=20261224b"></script>
 
 
 
@@ -1550,20 +1590,22 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261224a"></script>
-<script src="js/bazi-core.js?v=20261224a"></script>
-<script src="js/bazi-children-v3.js?v=20261224a"></script><script src="js/bazi-time-dimension.js?v=20261224a"></script>
+      <script src="js/archive-store.js?v=20261224b"></script>
+<script src="js/bazi-core.js?v=20261224b"></script>
+<script src="js/bazi-children-v3.js?v=20261224b"></script><script src="js/bazi-time-dimension.js?v=20261224b"></script>
 
-<script src="js/bazi-init.js?v=20261224a"></script>
+<script src="js/bazi-init.js?v=20261224b"></script>
 
-<script src="js/bazi-shehui.js?v=20261224a"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261224b"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261224a"></script>
-<script src="js/app-init.js?v=20261224a"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261224b"></script>
+<script src="js/app-init.js?v=20261224b"></script>
+<script src="js/ziwei-engine.js?v=20261224b"></script>
+<script src="js/ziwei-ui.js?v=20261224b"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -1901,6 +1943,68 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .bz-ext-link:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(88,66,38,.15);}
 #p-mianzhen .backbar,#p-jingluo .backbar,#p-children .backbar,#p-wuxing .backbar{max-width:720px;}
 @media (max-width:360px){.bz-ext-links{grid-template-columns:1fr;}}
+
+/* ---------- 紫微斗数独立页 ---------- */
+#p-ziwei .backbar{max-width:860px;}
+.zw-wrap{max-width:860px;margin:0 auto;width:100%;}
+.zw-hero{text-align:center;margin:4px 0 14px;}
+.zw-hero h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:24px;color:var(--pd);letter-spacing:3px;font-weight:700;margin:0;}
+.zw-hero p{font-size:12px;color:#8A7A62;margin:5px 0 0;letter-spacing:.5px;}
+.zw-card{background:rgba(255,253,248,.82);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.62);box-shadow:var(--shd);border-radius:20px;padding:14px;}
+.zw-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:10px;font-size:12px;color:#6F675A;}
+.zw-meta strong{color:#5D2E0A;}
+.zw-chart-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(112px,auto));gap:6px;width:100%;}
+.zw-palace{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:112px;box-sizing:border-box;
+  background:linear-gradient(135deg,rgba(255,253,248,.92),rgba(250,244,233,.76));
+  border:1px solid rgba(140,112,76,.22);border-radius:10px;padding:6px 7px 5px;overflow:hidden;}
+.zw-palace.zw-soul{border-color:rgba(180,136,77,.8);box-shadow:inset 0 0 0 1px rgba(180,136,77,.30),0 5px 14px rgba(180,136,77,.15);background:linear-gradient(135deg,#fffaf0,#fdf4dd);}
+.zw-palace.zw-body::after{content:"身";position:absolute;right:5px;top:5px;font-size:9px;line-height:1.4;color:#8B6914;background:rgba(255,224,178,.85);border-radius:5px;padding:0 4px;}
+.zw-pal-head{display:flex;align-items:baseline;justify-content:space-between;gap:2px;}
+.zw-pal-name{font-size:12px;font-weight:700;color:#5D2E0A;white-space:nowrap;}
+.zw-pal-gz{font-size:9px;color:#8A7A62;white-space:nowrap;}
+.zw-major{display:flex;flex-wrap:wrap;gap:2px 5px;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:13px;font-weight:700;color:#6B3E17;line-height:1.25;}
+.zw-major .zw-star{white-space:nowrap;}
+.zw-major-empty{font-size:10px;font-weight:400;color:#aaa;}
+.zw-minor{display:flex;flex-wrap:wrap;gap:1px 4px;font-size:9px;color:#5C7A65;line-height:1.3;}
+.zw-adj{display:flex;flex-wrap:wrap;gap:1px 4px;font-size:8.5px;color:#9A8A73;line-height:1.3;}
+.zw-hua{display:inline-block;font-size:8px;font-weight:700;vertical-align:top;padding:0 2px;border-radius:3px;margin-left:1px;background:#f3d9c2;color:#8B4513;font-family:'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.35;}
+.zw-hua-lu{background:#dff0d8;color:#2e7d32;}
+.zw-hua-quan{background:#fff1c9;color:#8B6914;}
+.zw-hua-ke{background:#dceaf7;color:#1565c0;}
+.zw-hua-ji{background:#f8d7da;color:#b02a37;}
+.zw-pal-foot{margin-top:auto;padding-top:2px;font-size:8.5px;color:#9A8A73;display:flex;justify-content:space-between;gap:4px;white-space:nowrap;}
+.zw-center{grid-column:2 / span 2;grid-row:2 / span 2;border-radius:12px;background:linear-gradient(135deg,rgba(63,118,86,.10),rgba(255,249,238,.86));border:1px solid rgba(180,136,77,.28);padding:10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;min-width:0;}
+.zw-center-title{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px;font-weight:700;color:var(--pd);letter-spacing:4px;}
+.zw-center-name{font-size:13px;font-weight:700;color:#5D2E0A;}
+.zw-center-meta{font-size:10px;line-height:1.6;color:#6F675A;}
+.zw-center-badges{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
+.zw-badge{font-size:10px;padding:2px 8px;border-radius:12px;background:rgba(63,118,86,.12);color:var(--pd);font-weight:600;white-space:nowrap;}
+.zw-center-sihua{font-size:10px;line-height:1.6;color:#8B4513;}
+.zw-note{margin-top:10px;font-size:10px;color:#8A7A62;text-align:center;line-height:1.6;}
+.zw-empty{padding:20px 14px;text-align:center;font-size:13px;color:#6F675A;line-height:1.8;}
+.zw-actions{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.zw-act{padding:7px 14px;border:1px solid var(--brd);border-radius:12px;background:rgba(255,255,255,.7);font-size:12px;color:#76521F;cursor:pointer;font-family:inherit;}
+.zw-act:hover{background:var(--p);color:#fff;border-color:var(--p);}
+.hm-tag-zw{background:#ede7f6;color:#5B3F8C;}
+@media(max-width:560px){
+  #p-ziwei{padding:12px 8px 90px;}
+  .zw-card{padding:8px;border-radius:16px;}
+  .zw-chart-grid{gap:3px;grid-template-rows:repeat(4,minmax(99px,auto));}
+  .zw-palace{min-height:99px;padding:4px 4px 3px;gap:2px;border-radius:7px;}
+  .zw-pal-name{font-size:10px;}
+  .zw-pal-gz{font-size:8px;}
+  .zw-major{font-size:11px;gap:1px 3px;}
+  .zw-minor{font-size:8px;gap:1px 3px;}
+  .zw-adj{font-size:7px;gap:1px 2px;}
+  .zw-pal-foot{font-size:7px;}
+  .zw-center{padding:6px 5px;gap:3px;}
+  .zw-center-title{font-size:14px;letter-spacing:2px;}
+  .zw-center-name{font-size:11px;}
+  .zw-center-meta{font-size:8.5px;}
+  .zw-badge{font-size:8px;padding:1px 5px;}
+  .zw-center-sihua{font-size:8.5px;}
+  .zw-hua{font-size:7px;}
+}
 </style>
 
 </body>

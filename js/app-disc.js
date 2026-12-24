@@ -663,6 +663,11 @@ function _bzSetDefaultForm(){
 }
 
 // 命理上下文：命理主页 + 面诊 + 十二正经 两个独立页
+function _inZiweiContext(){
+  var el = document.getElementById('p-ziwei');
+  return !!(el && el.classList.contains('active'));
+}
+
 function _inBaziContext(){
   var ids = ['p-bazi', 'p-mianzhen', 'p-jingluo', 'p-children', 'p-wuxing'];
   for (var i = 0; i < ids.length; i++) {
@@ -1160,11 +1165,16 @@ function archPickPerson(id){
   } catch (e) {}
   // 如果此刻在命理主页或命理的独立参考页（面诊/十二正经），切人后立即按新档案出八字
   var onBz = _inBaziContext();
+  var onZw = _inZiweiContext();
   closeHistModal();
   renderHistoryPage();
   archRefreshBodyReport();
   if (onBz) {
     if (typeof syncBaziFromArchive === 'function') syncBaziFromArchive(true);
+    return;
+  }
+  if (onZw) {
+    if (typeof syncZiweiFromArchive === 'function') syncZiweiFromArchive();
     return;
   }
   // 其他场景：自动弹出此人的档案总览（最近体质/DISC/命理 + 各模块记录数）
@@ -1180,10 +1190,12 @@ function archCreatePerson(){
   renderArchiveBar();
   if (typeof syncConstitutionFormFromArchive === 'function') syncConstitutionFormFromArchive();
   var onBz = _inBaziContext();
+  var onZw = _inZiweiContext();
   closeHistModal();
   renderHistoryPage();
   archRefreshBodyReport();
   if (onBz && typeof syncBaziFromArchive === 'function') syncBaziFromArchive(true);
+  else if (onZw && typeof syncZiweiFromArchive === 'function') syncZiweiFromArchive();
 }
 
 // ═══ 档案管理：改名 / 改性别 ═══
