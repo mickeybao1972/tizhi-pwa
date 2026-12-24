@@ -288,8 +288,11 @@
       var ca = centerOf(ra), cb = centerOf(rb);
       var pa = anchorPoint(ra, cb.x, cb.y);
       var pb = anchorPoint(rb, ca.x, ca.y);
-      out += '<line x1="' + pa.x.toFixed(1) + '" y1="' + pa.y.toFixed(1)
-        + '" x2="' + pb.x.toFixed(1) + '" y2="' + pb.y.toFixed(1) + '" stroke="' + color
+      // 锚点用视口坐标计算，但 SVG 的坐标系原点在宫格左上角 → 必须减去宫格偏移
+      var x1 = pa.x - gr.left, y1 = pa.y - gr.top;
+      var x2 = pb.x - gr.left, y2 = pb.y - gr.top;
+      out += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1)
+        + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + color
         + '" stroke-width="' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '')
         + ' stroke-linecap="round" opacity="' + opacity + '"/>';
     }
