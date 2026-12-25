@@ -763,6 +763,14 @@
     box.innerHTML = h;
   }
 
+  // 虚岁换算公历流年要用农历出生年（年初立春前出生的人，公历年可能比农历年大 1）
+  function _zwBirthLunarYear(a) {
+    try {
+      if (a && a.rawDates && a.rawDates.lunarDate && a.rawDates.lunarDate.lunarYear) return +a.rawDates.lunarDate.lunarYear;
+    } catch (e) {}
+    return parseInt(String(a && a.solarDate || '').split('-')[0], 10) || new Date().getFullYear();
+  }
+
   // 大限清单 + 当前大限对应的流年清单 + 两者结合解读
   function renderZiweiPeriod(p, a, year) {
     var decBox = document.getElementById('ziwei-daxian');
@@ -777,21 +785,24 @@
     try { hh = a.horoscope(year + '-06-15'); } catch (e) {}
     if (!hh || !hh.decadal || !hh.yearly) return;
     var decIdx = hh.decadal.index, yrIdx = hh.yearly.index;
-    var birthYear = parseInt(String(a.solarDate).split('-')[0], 10) || year;
+    var birthYear = _zwBirthLunarYear(a) || year;
 
     // 大限 12 步
     var decs = [];
     for (var i = 0; i < a.palaces.length; i++) {
       var d = a.palaces[i].decadal;
-      if (d && d.range && d.range.length === 2) decs.push({ i: i, range: d.range, gz: (d.heavenlyStem || '') + (d.earthlyBranch || ''), name: a.palaces[i].name });
+      if (d && d.range && d.range.length === 2) decs.push({
+        i: i, range: d.range, gz: (d.heavenlyStem || '') + (d.earthlyBranch || ''), name: a.palaces[i].name,
+        from: birthYear + d.range[0] - 1, to: birthYear + d.range[1] - 1
+      });
     }
     decs.sort(function (x, y) { return x.range[0] - y.range[0]; });
     var dh = '', dopts = '';
     for (var j = 0; j < decs.length; j++) {
       var x = decs[j];
       dh += '<button type="button" class="zw-decade-btn' + (x.i === decIdx ? ' active' : '') + '" onclick="zwSelectDecade(' + x.i + ')">'
-        + '<b>' + x.range[0] + '–' + x.range[1] + '岁</b><span class="zw-dec-gz">' + _zwEsc(x.gz) + '</span><span>限命宫 ' + _zwEsc(x.name) + '</span></button>';
-      dopts += '<option value="' + x.i + '"' + (x.i === decIdx ? ' selected' : '') + '>' + x.range[0] + '–' + x.range[1] + '岁 · ' + _zwEsc(x.gz) + ' · 限命宫 ' + _zwEsc(x.name) + '</option>';
+        + '<b>' + x.range[0] + '–' + x.range[1] + '岁</b><span class="zw-dec-year">' + x.from + '–' + x.to + '年</span><span class="zw-dec-gz">' + _zwEsc(x.gz) + '</span><span>限命宫 ' + _zwEsc(x.name) + '</span></button>';
+      dopts += '<option value="' + x.i + '"' + (x.i === decIdx ? ' selected' : '') + '>' + x.range[0] + '–' + x.range[1] + '岁 · ' + x.from + '–' + x.to + '年 · ' + _zwEsc(x.gz) + ' · 限命宫 ' + _zwEsc(x.name) + '</option>';
     }
     decBox.innerHTML = dh;
     if (decSel) decSel.innerHTML = dopts;
@@ -831,9 +842,10 @@
     var soulP = soulIdx >= 0 ? a.palaces[soulIdx] : null;
     var decGZ = (hh.decadal.heavenlyStem || '') + (hh.decadal.earthlyBranch || '');
     var ygGZ = (hh.yearly.heavenlyStem || '') + (hh.yearly.earthlyBranch || '');
+    var decYearText = (birthYear + decRange[0] - 1) + '–' + (birthYear + decRange[1] - 1) + '年';
     var h = '<div class="zw-interp-title">🧭 大限 · 流年结合解读</div>';
     if (soulP) h += '<p><b>本命底色：</b>命宫在「' + _zwEsc(soulP.name) + '」' + _zwEsc(soulP.heavenlyStem + soulP.earthlyBranch) + '，' + _zwMajorBrief(soulP) + '。命宫主' + _zwEsc(_ZW_PALACE_MEANING['命宫']) + '，是此盘的固定底色。</p>';
-    h += '<p><b>大限：</b>虚岁 ' + decRange[0] + '–' + decRange[1] + ' 行 ' + _zwEsc(decGZ) + ' 大限，大限命宫落「' + _zwEsc(decP.name) + '」宫，主题是' + _zwEsc(_ZW_PALACE_MEANING[decP.name] || '') + '。' + _zwMajorBrief(decP) + '。</p>';
+    h += '<p><b>大限：</b>虚岁 ' + decRange[0] + '–' + decRange[1] + ' 行 ' + _zwEsc(decGZ) + ' 大限（' + decYearText + '），大限命宫落「' + _zwEsc(decP.name) + '」宫，主题是' + _zwEsc(_ZW_PALACE_MEANING[decP.name] || '') + '。' + _zwMajorBrief(decP) + '。</p>';
     h += '<p><b>流年：</b>' + year + ' 年 ' + _zwEsc(ygGZ) + '，虚岁 ' + (hh.age ? hh.age.nominalAge : '') + '，流年命宫落「' + _zwEsc(yrP.name) + '」宫，主题是' + _zwEsc(_ZW_PALACE_MEANING[yrP.name] || '') + '。' + _zwMajorBrief(yrP) + '。</p>';
     var dm = _zwMutagenText(hh.decadal.mutagen || []), ym = _zwMutagenText(hh.yearly.mutagen || []);
     if (dm || ym) h += '<p><b>四化引动：</b>' + (dm ? '大限 ' + dm : '') + (dm && ym ? '；' : '') + (ym ? '流年 ' + ym : '') + '。</p>';
@@ -859,7 +871,7 @@
     if (!a || !a.palaces[decIdx]) return;
     var d = a.palaces[decIdx].decadal;
     if (!d || !d.range || !d.range.length) return;
-    var by = parseInt(String(a.solarDate).split('-')[0], 10) || new Date().getFullYear();
+    var by = _zwBirthLunarYear(a);
     zwSelectYear(by + d.range[0] - 1);
   }
 
@@ -931,6 +943,7 @@
     for (var si = 0; si < a.palaces.length; si++) if (a.palaces[si].name === '命宫') { soulIdx = si; break; }
 
     var html = '';
+    var birthYear = _zwBirthLunarYear(a);
     for (var i = 0; i < a.palaces.length; i++) {
       var pl = a.palaces[i];
       var pos = _ZW_POS[pl.earthlyBranch] || [1, 1];
@@ -950,6 +963,7 @@
       html += '<div class="zw-gods">' + _zwEsc(pl.boshi12 || '') + ' · ' + _zwEsc(pl.jiangqian12 || '') + ' · ' + _zwEsc(pl.suiqian12 || '') + '</div>';
       var dr = (pl.decadal && pl.decadal.range) || [];
       html += '<div class="zw-pal-foot"><span>' + _zwEsc((pl.decadal && (pl.decadal.heavenlyStem + pl.decadal.earthlyBranch)) || '') + '</span><span>' + (dr.length ? _zwEsc(dr[0] + '–' + dr[1]) + '岁' : '') + '</span></div>';
+      if (dr.length === 2) html += '<div class="zw-pal-years">' + (birthYear + dr[0] - 1) + '–' + (birthYear + dr[1] - 1) + '年</div>';
       html += '</div>';
     }
 
