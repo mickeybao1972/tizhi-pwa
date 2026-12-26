@@ -43,7 +43,30 @@
     'mao-weirenmin': { file: 'mao-weirenmin.json', badge: '全文' },
     'mao-baishien': { file: 'mao-baishien.json', badge: '全文' },
     'mao-yugong': { file: 'mao-yugong.json', badge: '全文' },
-    'mao-qinyuanchun': { file: 'mao-qinyuanchun.json', badge: '全文' }
+    'mao-qinyuanchun': { file: 'mao-qinyuanchun.json', badge: '全文' },
+    'wu-yinfu': { file: 'wu-yinfu.json', badge: '原文对照' },
+    'wu-huangting': { file: 'wu-huangting.json', badge: '选读导读' },
+    'wu-cantongqi': { file: 'wu-cantongqi.json', badge: '选读导读' },
+    'wu-wuzhen': { file: 'wu-wuzhen.json', badge: '选读导读' },
+    'wu-huangdi-neijing': { file: 'wu-huangdi-neijing.json', badge: '选读导读' },
+    'wu-nanjing': { file: 'wu-nanjing.json', badge: '选读导读' },
+    'wu-shanghan': { file: 'wu-shanghan.json', badge: '选读导读' },
+    'wu-jingui': { file: 'wu-jingui.json', badge: '选读导读' },
+    'wu-shennong': { file: 'wu-shennong.json', badge: '选读导读' },
+    'wu-yuanhai': { file: 'wu-yuanhai.json', badge: '选读导读' },
+    'wu-sanming': { file: 'wu-sanming.json', badge: '选读导读' },
+    'wu-ditian': { file: 'wu-ditian.json', badge: '选读导读' },
+    'wu-qiongtong': { file: 'wu-qiongtong.json', badge: '选读导读' },
+    'wu-ziwei': { file: 'wu-ziwei.json', badge: '选读导读' },
+    'wu-mayix': { file: 'wu-mayix.json', badge: '读书笔记' },
+    'wu-liuzhuang': { file: 'wu-liuzhuang.json', badge: '选读导读' },
+    'wu-bingjian': { file: 'wu-bingjian.json', badge: '原文对照' },
+    'wu-zangshu': { file: 'wu-zangshu.json', badge: '选读导读' },
+    'wu-qingnang': { file: 'wu-qingnang.json', badge: '选读导读' },
+    'wu-meihua': { file: 'wu-meihua.json', badge: '选读导读' },
+    'wu-zengshan': { file: 'wu-zengshan.json', badge: '选读导读' },
+    'wu-qimen': { file: 'wu-qimen.json', badge: '选读导读' },
+    'wu-liuren': { file: 'wu-liuren.json', badge: '选读导读' }
   };
 
   // 按页面卡片中出现的关键词匹配 → 内部 id
@@ -57,6 +80,13 @@
   ];
   var PERSON_KEYS = [
     ['曹操', 'caocao'], ['毛泽东', 'mao'], ['曾国藩', 'zengjiashu'], ['苏轼', 'sushi']
+  ];
+  var WUSHU_KEYS = [
+    ['黄帝阴符经', 'wu-yinfu'], ['黄庭经', 'wu-huangting'], ['周易参同契', 'wu-cantongqi'], ['悟真篇', 'wu-wuzhen'],
+    ['黄帝内经', 'wu-huangdi-neijing'], ['难经', 'wu-nanjing'], ['伤寒论', 'wu-shanghan'], ['金匮要略', 'wu-jingui'], ['神农本草经', 'wu-shennong'],
+    ['渊海子平', 'wu-yuanhai'], ['三命通会', 'wu-sanming'], ['滴天髓', 'wu-ditian'], ['穷通宝鉴', 'wu-qiongtong'], ['紫微斗数全书', 'wu-ziwei'],
+    ['麻衣神相', 'wu-mayix'], ['柳庄相法', 'wu-liuzhuang'], ['冰鉴', 'wu-bingjian'], ['葬书', 'wu-zangshu'], ['青囊经', 'wu-qingnang'],
+    ['周易', 'zhouyi'], ['梅花易数', 'wu-meihua'], ['增删卜易', 'wu-zengshan'], ['奇门遁甲', 'wu-qimen'], ['大六壬', 'wu-liuren']
   ];
 
   var guidedCache = null;
@@ -113,9 +143,10 @@
     $('jy-reader-sub').textContent = (doc.sub || '') + (doc.author ? ' · ' + doc.author : '');
     $('jy-reader-intro').innerHTML = '<b>导读：</b>' + esc(doc.intro || '');
     var kind = doc.kind || 'parallel';
-    $('jy-reader-kind').textContent = kind === 'text' ? '全文' : (kind === 'guide' ? '原文 + 章节导读' : '原文 ⇄ 白话对照');
+    var single = kind === 'text' || kind === 'notes';
+    $('jy-reader-kind').textContent = kind === 'text' ? '全文' : (kind === 'notes' ? '导读笔记' : (kind === 'guide' ? '原文 + 章节导读' : '原文 ⇄ 白话对照'));
     var colheads = document.querySelector('.jy-reader-colheads');
-    if (colheads) colheads.style.display = kind === 'text' ? 'none' : '';
+    if (colheads) colheads.style.display = single ? 'none' : '';
     var sel = $('jy-reader-chapter');
     var chs = doc.chapters || [];
     sel.innerHTML = '';
@@ -139,7 +170,7 @@
     var paras = ch.paragraphs || [];
     $('jy-reader-chapter').value = String(index);
     $('jy-reader-progress').textContent = '共 ' + chs.length + ' 章 · 第 ' + (index + 1) + ' 章';
-    if (doc.kind === 'text') {
+    if (doc.kind === 'text' || doc.kind === 'notes') {
       var full = '';
       for (var fi = 0; fi < paras.length; fi++) {
         var ft = typeof paras[fi] === 'string' ? paras[fi] : (paras[fi].original || '');
@@ -246,6 +277,20 @@
       for (var q = 0; q < PERSON_KEYS.length; q++) {
         if (pt.indexOf(PERSON_KEYS[q][0]) >= 0) { makeTitleClickable(nm, PERSON_KEYS[q][1]); break; }
       }
+    }
+    // 山医命相卜：把 .jy-five-item 里的《书名》变成阅读入口
+    var wu = root.querySelectorAll('.jy-five-item');
+    for (var wi = 0; wi < wu.length; wi++) {
+      if (wu[wi].getAttribute('data-jy-wushu') === '1') continue;
+      var wh = wu[wi].innerHTML;
+      for (var wk = 0; wk < WUSHU_KEYS.length; wk++) {
+        var wname = WUSHU_KEYS[wk][0], wid = WUSHU_KEYS[wk][1], wtok = '《' + wname + '》';
+        if (wh.indexOf(wtok) >= 0) {
+          wh = wh.replace(wtok, '<span class="jy-title-link jy-wushu-link" data-jy-open="' + wid + '" role="button" tabindex="0" title="点击阅读">' + wtok + '</span>');
+        }
+      }
+      wu[wi].innerHTML = wh;
+      wu[wi].setAttribute('data-jy-wushu', '1');
     }
   }
 
