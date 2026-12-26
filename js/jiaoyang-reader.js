@@ -1,0 +1,255 @@
+/* 教养篇 · 典籍阅读器（左原文 / 右现代文）
+ * 数据文件放在 jiaoyang/books/：
+ *   - daxue/zhongyong/lunyu/mengzi/daodejing/zhuangzi-inner.json：全文对照
+ *   - xinjing/jingang/tanjing/dizang/lengyan.json：原文 + 白话意译/章节导读
+ *   - guided.json：五经选段、圣经选段、政治人物与延伸书单
+ */
+(function (global) {
+  'use strict';
+
+  var BOOKS = {
+    daxue: { file: 'daxue.json', badge: '全文对照' },
+    zhongyong: { file: 'zhongyong.json', badge: '全文对照' },
+    lunyu: { file: 'lunyu.json', badge: '全文对照' },
+    mengzi: { file: 'mengzi.json', badge: '全文对照' },
+    daodejing: { file: 'daodejing.json', badge: '全文对照' },
+    'zhuangzi-inner': { file: 'zhuangzi-inner.json', badge: '全文对照' },
+    xinjing: { file: 'xinjing.json', badge: '全文对照' },
+    jingang: { file: 'jingang.json', badge: '原文+导读' },
+    tanjing: { file: 'tanjing.json', badge: '原文+导读' },
+    dizang: { file: 'dizang.json', badge: '原文+导读' },
+    lengyan: { file: 'lengyan.json', badge: '原文+导读' },
+    shijing: { file: 'guided.json', guided: 'shijing', badge: '精选对照' },
+    shangshu: { file: 'guided.json', guided: 'shangshu', badge: '精选对照' },
+    liji: { file: 'guided.json', guided: 'liji', badge: '精选对照' },
+    zhouyi: { file: 'guided.json', guided: 'zhouyi', badge: '精选对照' },
+    chunqiu: { file: 'guided.json', guided: 'chunqiu', badge: '精选对照' },
+    'bible-law': { file: 'guided.json', guided: 'bible-law', badge: '精选对照' },
+    'bible-wisdom': { file: 'guided.json', guided: 'bible-wisdom', badge: '精选对照' },
+    'bible-gospel': { file: 'guided.json', guided: 'bible-gospel', badge: '精选对照' },
+    'bible-church': { file: 'guided.json', guided: 'bible-church', badge: '精选对照' },
+    zhenguan: { file: 'guided.json', guided: 'zhenguan', badge: '精选对照' },
+    'difan-zizhi': { file: 'guided.json', guided: 'difan-zizhi', badge: '精选对照' },
+    'guanzi-hanfeizi': { file: 'guided.json', guided: 'guanzi-hanfeizi', badge: '精选对照' },
+    'zuozhi-xuezhi': { file: 'guided.json', guided: 'zuozhi-xuezhi', badge: '精选对照' },
+    zengjiashu: { file: 'guided.json', guided: 'zengjiashu', badge: '精选对照' },
+    'haiguo-shengshi': { file: 'guided.json', guided: 'haiguo-shengshi', badge: '精选对照' },
+    caocao: { file: 'guided.json', guided: 'caocao', badge: '诗文选读' },
+    mao: { file: 'guided.json', guided: 'mao', badge: '诗文选读' },
+    sushi: { file: 'guided.json', guided: 'sushi', badge: '诗文选读' }
+  };
+
+  // 按页面卡片中出现的关键词匹配 → 内部 id
+  var CARD_KEYS = [
+    ['大学', 'daxue'], ['论语', 'lunyu'], ['孟子', 'mengzi'], ['中庸', 'zhongyong'],
+    ['诗经', 'shijing'], ['尚书', 'shangshu'], ['礼记', 'liji'], ['周易', 'zhouyi'], ['春秋', 'chunqiu'],
+    ['心经', 'xinjing'], ['金刚经', 'jingang'], ['地藏经', 'dizang'], ['楞严经', 'lengyan'], ['六祖坛经', 'tanjing'],
+    ['创世记', 'bible-law'], ['诗篇', 'bible-wisdom'], ['四福音', 'bible-gospel'], ['使徒行传', 'bible-church'],
+    ['贞观政要', 'zhenguan'], ['帝范', 'difan-zizhi'], ['管子', 'guanzi-hanfeizi'], ['佐治药言', 'zuozhi-xuezhi'],
+    ['曾国藩家书', 'zengjiashu'], ['海国图志', 'haiguo-shengshi']
+  ];
+  var PERSON_KEYS = [
+    ['曹操', 'caocao'], ['毛泽东', 'mao'], ['曾国藩', 'zengjiashu'], ['苏轼', 'sushi']
+  ];
+
+  var guidedCache = null;
+  var bookCache = {};
+  var currentId = null;
+  var currentDoc = null;
+  var lastFocused = null;
+  var overflowBefore = '';
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function isOpen() { var el = $('jy-reader'); return !!(el && el.classList.contains('open')); }
+
+  function fetchJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + url);
+      return r.json();
+    });
+  }
+
+  function loadBook(id) {
+    var meta = BOOKS[id];
+    if (!meta) return Promise.reject(new Error('未知书目：' + id));
+    if (bookCache[id]) return Promise.resolve(bookCache[id]);
+    if (meta.guided) {
+      var p = guidedCache ? Promise.resolve(guidedCache) : fetchJson('jiaoyang/books/guided.json').then(function (g) { guidedCache = g; return g; });
+      return p.then(function (g) {
+        if (!g[meta.guided]) throw new Error('缺少导读：' + meta.guided);
+        bookCache[id] = g[meta.guided];
+        return bookCache[id];
+      });
+    }
+    return fetchJson('jiaoyang/books/' + meta.file).then(function (d) { bookCache[id] = d; return d; });
+  }
+
+  function setLoading(id) {
+    var meta = BOOKS[id] || {};
+    $('jy-reader-title').textContent = meta.title || '正在载入…';
+    $('jy-reader-sub').textContent = '';
+    $('jy-reader-chapter').innerHTML = '';
+    $('jy-reader-kind').textContent = '';
+    $('jy-reader-intro').innerHTML = '正在载入经典全文…';
+    $('jy-reader-content').innerHTML = '<div class="jy-reader-loading">正在打开书卷…</div>';
+    $('jy-reader-source').innerHTML = '';
+    $('jy-reader-progress').textContent = '';
+  }
+
+  function renderBook(doc) {
+    $('jy-reader-title').textContent = doc.title || '';
+    $('jy-reader-sub').textContent = (doc.sub || '') + (doc.author ? ' · ' + doc.author : '');
+    $('jy-reader-intro').innerHTML = '<b>导读：</b>' + esc(doc.intro || '');
+    var kind = doc.kind || 'parallel';
+    $('jy-reader-kind').textContent = kind === 'guide' ? '原文 + 章节导读' : '原文 ⇄ 白话对照';
+    var sel = $('jy-reader-chapter');
+    var chs = doc.chapters || [];
+    sel.innerHTML = '';
+    for (var i = 0; i < chs.length; i++) {
+      var o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = (i + 1) + '. ' + (chs[i].title || ('第 ' + (i + 1) + ' 章'));
+      sel.appendChild(o);
+    }
+    var sourceText = doc.source || '';
+    $('jy-reader-source').innerHTML = sourceText ? '<b>来源与说明：</b>' + esc(sourceText) : '';
+    renderChapter(0);
+  }
+
+  function renderChapter(index) {
+    var doc = currentDoc;
+    if (!doc) return;
+    var chs = doc.chapters || [];
+    if (index < 0 || index >= chs.length) return;
+    var ch = chs[index];
+    $('jy-reader-chapter').value = String(index);
+    $('jy-reader-progress').textContent = '共 ' + chs.length + ' 章 · 第 ' + (index + 1) + ' 章';
+    var isGuide = doc.kind === 'guide' || (ch.summary && !!(ch.paragraphs && ch.paragraphs.length));
+    var modHead = $('jy-reader-modhead');
+    if (modHead) modHead.textContent = isGuide ? '现代文 · 章节导读' : '现代文 · 白话解释';
+    var html = '';
+    var paras = ch.paragraphs || [];
+    if (isGuide) {
+      var left = '';
+      for (var i = 0; i < paras.length; i++) {
+        var txt = typeof paras[i] === 'string' ? paras[i] : (paras[i].original || '');
+        if (txt) left += '<p>' + esc(txt) + '</p>';
+      }
+      html += '<div class="jy-reader-guide-row">'
+        + '<div class="jy-pj-orig jy-reader-orig-full">' + left + '</div>'
+        + '<aside class="jy-pj-mod jy-reader-guide-side"><div class="jy-guide-tag">本章导读</div><p>'
+        + esc(ch.summary || '（本章暂无导读）') + '</p><div class="jy-guide-note">导读是本站的白话大意，不是逐句译文；请以原文为准。</div></aside>'
+        + '</div>';
+    } else {
+      for (var j = 0; j < paras.length; j++) {
+        var p = paras[j];
+        var orig = typeof p === 'string' ? p : (p.original || '');
+        var trans = typeof p === 'string' ? '' : (p.translation || '');
+        html += '<div class="jy-reader-pair">'
+          + '<div class="jy-pj-orig">' + esc(orig) + '</div>'
+          + '<div class="jy-pj-mod">' + (trans ? esc(trans) : '<span class="jy-note-empty">（原文对照；此段暂无白话）</span>') + '</div>'
+          + '</div>';
+      }
+    }
+    $('jy-reader-content').innerHTML = html;
+    var scroll = $('jy-reader-scroll');
+    if (scroll) scroll.scrollTop = 0;
+  }
+
+  function openJyReader(id) {
+    if (!BOOKS[id]) return;
+    currentId = id;
+    currentDoc = null;
+    lastFocused = document.activeElement;
+    var el = $('jy-reader');
+    if (!el) return;
+    overflowBefore = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    setLoading(id);
+    loadBook(id).then(function (doc) {
+      if (currentId !== id) return;
+      currentDoc = doc;
+      renderBook(doc);
+      var closeBtn = el.querySelector('.jy-reader-close');
+      if (closeBtn) closeBtn.focus();
+    }).catch(function (err) {
+      $('jy-reader-title').textContent = '打开失败';
+      $('jy-reader-content').innerHTML = '<div class="jy-reader-loading">典籍载入失败：' + esc(err && err.message ? err.message : err) + '<br>请确认本地服务在运行，或按 Ctrl+Shift+R 再试。</div>';
+    });
+  }
+
+  function closeJyReader() {
+    var el = $('jy-reader');
+    if (!el) return;
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = overflowBefore || '';
+    currentId = null;
+    currentDoc = null;
+    if (lastFocused && lastFocused.focus) { try { lastFocused.focus(); } catch (e) {} }
+  }
+
+  function addReadButton(card, id, isPerson) {
+    if (!card || card.getAttribute('data-jy-button') === '1') return;
+    card.setAttribute('data-jy-button', '1');
+    card.classList.add('jy-has-read');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'jy-readbtn';
+    btn.setAttribute('data-jy-open', id);
+    btn.innerHTML = '📖 ' + (BOOKS[id].badge || '打开阅读') + ' →';
+    card.appendChild(btn);
+  }
+
+  function bindCards() {
+    var root = $('p-jiaoyang');
+    if (!root) return;
+    var books = root.querySelectorAll('.jy-book');
+    for (var i = 0; i < books.length; i++) {
+      var nameEl = books[i].querySelector('.jy-book-name');
+      if (!nameEl) continue;
+      var txt = nameEl.textContent || '';
+      for (var k = 0; k < CARD_KEYS.length; k++) {
+        if (txt.indexOf(CARD_KEYS[k][0]) >= 0) { addReadButton(books[i], CARD_KEYS[k][1], false); break; }
+      }
+    }
+    var people = root.querySelectorAll('.jy-person');
+    for (var j = 0; j < people.length; j++) {
+      var nm = people[j].querySelector('.jy-person-name');
+      if (!nm) continue;
+      var pt = nm.textContent || '';
+      for (var q = 0; q < PERSON_KEYS.length; q++) {
+        if (pt.indexOf(PERSON_KEYS[q][0]) >= 0) { addReadButton(people[j], PERSON_KEYS[q][1], true); break; }
+      }
+    }
+  }
+
+  // event delegation for all injected/generated read buttons
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-jy-open]') : null;
+    if (t) { e.preventDefault(); openJyReader(t.getAttribute('data-jy-open')); }
+    if (e.target && e.target.id === 'jy-reader') closeJyReader();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.keyCode === 27) && isOpen()) closeJyReader();
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'jy-reader-chapter') renderChapter(parseInt(e.target.value, 10) || 0);
+  });
+
+  global.openJyReader = openJyReader;
+  global.closeJyReader = closeJyReader;
+  global.JY_READER_BOOKS = BOOKS;
+  global.jyReaderSelect = function (i) { renderChapter(parseInt(i, 10) || 0); };
+
+  // run after DOM is ready (script tag is at the end of body anyway)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindCards);
+  else bindCards();
+})(window);
