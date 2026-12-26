@@ -626,6 +626,16 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="hm-arrow">›</div>
     </div>
 
+    <div class="hm-card" data-mod="jy" onclick="showModule('jy')">
+      <div class="hm-icon" style="background:#fff4db">📖</div>
+      <div class="hm-body">
+        <div class="hm-tag hm-tag-jy">教养篇</div>
+        <div class="hm-title">五方五典 · 教养</div>
+        <div class="hm-sub">东儒 · 南释 · 西圣 · 北道 · 中治<br>四书五经 · 圣经 · 道德经 · 人物志</div>
+      </div>
+      <div class="hm-arrow">›</div>
+    </div>
+
     <div class="hm-card" data-mod="ar" onclick="showModule('ar')">
       <div class="hm-icon" style="background:#e3f2fd">📋</div>
       <div class="hm-body">
@@ -643,7 +653,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261224p"></script>
+<script src="js/i18n.js?v=20261224q"></script>
 
 
 
@@ -831,7 +841,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261224p"></script>
+<script src="js/app-core.js?v=20261224q"></script>
 
 
 
@@ -1185,7 +1195,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261224p"></script>
+<script src="js/app-disc.js?v=20261224q"></script>
 
 
 
@@ -1576,11 +1586,390 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
+<!-- ═══ 教养篇 · 五方五典 ═══ -->
+<div id="p-jiaoyang" class="page" style="padding:16px 12px 100px">
+  <div class="jy-wrap">
+    <div class="backbar jy-backbar">
+      <button class="back-btn" onclick="backToHome()">← 返回首页</button>
+      <span class="bb-title">📖 教养篇 · 五方五典</span>
+      <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+    </div>
+
+    <div class="jy-hero">
+      <div class="jy-kicker">修 身 · 明 理 · 担 当</div>
+      <h1>教养篇</h1>
+      <p class="jy-hero-sub">五方 · 五色 · 五行 · 五条看世界的路</p>
+      <p class="jy-lead">不是五选一，而是五种眼光一起用：<br>东方的仁礼、南方的慈悲、中央的担当、西方的信望爱、北方的自然。</p>
+    </div>
+
+    <div class="jy-map" aria-label="五方五典总览">
+      <button type="button" class="jy-tile jy-south" onclick="var e=document.getElementById('jy-south');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="jy-dir">南 · 赤 · 火</span><span class="jy-nm">大乘佛教</span><small>心经 · 金刚经 · 地藏经<br>楞严经 · 六祖坛经</small>
+      </button>
+      <button type="button" class="jy-tile jy-east" onclick="var e=document.getElementById('jy-east');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="jy-dir">东 · 青 · 木</span><span class="jy-nm">儒教</span><small>四书五经<br>修身入世</small>
+      </button>
+      <button type="button" class="jy-tile jy-center" onclick="var e=document.getElementById('jy-center');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="jy-dir">中 · 黄 · 土</span><span class="jy-nm">经世 · 政治</span><small>曹操 · 毛泽东<br>曾国藩 · 苏轼</small>
+      </button>
+      <button type="button" class="jy-tile jy-west" onclick="var e=document.getElementById('jy-west');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="jy-dir">西 · 白 · 金</span><span class="jy-nm">基督教</span><small>圣经<br>信 · 望 · 爱</small>
+      </button>
+      <button type="button" class="jy-tile jy-north" onclick="var e=document.getElementById('jy-north');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="jy-dir">北 · 黑 · 水</span><span class="jy-nm">道教</span><small>道德经<br>山医命相卜</small>
+      </button>
+    </div>
+    <div class="jy-map-note">点一方 → 看这一路的经典、人物与做法</div>
+
+    <div class="jy-thesis">
+      <b>一句话总纲：</b>儒家教你拿起责任，道家教你看清分寸，佛家教你看破执著，基督信仰教你以爱待人；经世之学，把这些落在今天具体的人与事上。
+    </div>
+
+    <!-- 东 · 儒 -->
+    <section class="jy-sec jy-east" id="jy-east">
+      <div class="jy-sec-head">
+        <div class="jy-seal">儒</div>
+        <div>
+          <div class="jy-sec-meta">东 · 青 · 木 · 入世</div>
+          <h2>儒教 · 四书五经</h2>
+          <div class="jy-sub">从“修身”开始，把仁、义、礼、智、信落到家庭、工作与社会责任里。</div>
+        </div>
+      </div>
+      <div class="jy-quote">“自天子以至于庶人，壹是皆以修身为本。”<cite>《礼记·大学》</cite></div>
+      <p>儒家不把人从世界里抽离。它问的是：你在家里、在单位、在社会上，能不能成为一个靠得住的人。学儒不是背名句，而是把“恕”和“责任”做成习惯——自己不想要的，不要强加给别人；答应了的事，尽力做到。</p>
+
+      <h3>四书 · 先立骨架</h3>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">《大学》<span>四书</span></div>
+          <p>三纲领：明明德、亲民、止于至善。八条目：格物、致知、诚意、正心、修身、齐家、治国、平天下。</p>
+          <p class="jy-read">读法：先抓“修身 → 齐家 → 治国”这条主线，写下你今天的“格物致知”是什么。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《论语》<span>四书</span></div>
+          <p>孔子与弟子的问答。核心是“仁”与“礼”：仁者爱人，克己复礼；君子求诸己，和而不同，知之为知之。</p>
+          <p class="jy-read">读法：每次只取一句，例如“吾日三省吾身”“己所不欲，勿施于人”，当天在工作和家里做出来。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《孟子》<span>四书</span></div>
+          <p>性善、仁政、民贵君轻。“富贵不能淫，贫贱不能移，威武不能屈”是大丈夫；浩然之气来自集义与担当。</p>
+          <p class="jy-read">读法：重点看“仁政”“民本”和“养气”，想想你在团队里为谁负责、守什么底线。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《中庸》<span>四书</span></div>
+          <p>讲中和、诚与时中：不偏不倚，无过无不及；博学之、审问之、慎思之、明辨之、笃行之。</p>
+          <p class="jy-read">读法：练“分寸感”——情绪、说话、做事都求恰到好处；诚是做人做事的主心骨。</p>
+        </div>
+      </div>
+
+      <h3>五经 · 再开眼界</h3>
+      <div class="jy-books jy-books-compact">
+        <div class="jy-book">
+          <div class="jy-book-name">《诗经》<span>五经</span></div>
+          <p>三百零五篇诗歌，兴、观、群、怨；读人情、风俗与“温柔敦厚”的表达。名句：“他山之石，可以攻玉。”</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《尚书》<span>五经</span></div>
+          <p>上古政事与诰命文献。看“敬德保民”“民惟邦本”的政治伦理，也看古人怎样发布政令。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《礼记》<span>五经</span></div>
+          <p>礼的制度、礼仪与义理。《大学》《中庸》原属其中；学礼是学敬人、守序、节度与场合感。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《周易》<span>五经</span></div>
+          <p>讲变易与时位：穷则变，变则通，通则久；“天行健，君子以自强不息”“地势坤，君子以厚德载物”。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《春秋》<span>五经</span></div>
+          <p>鲁国编年史，以“微言大义”褒贬人物与事件。读的是历史判断、责任与名分，不只看故事。</p>
+        </div>
+      </div>
+
+      <h3>人物与注本</h3>
+      <p>孔子、孟子、荀子、朱熹、王阳明。入门可配朱熹《四书章句集注》，帮助理解字义与章法；想读知行合一，读王阳明《传习录》。</p>
+
+      <h3>怎么学 · 用起来</h3>
+      <ul class="jy-list">
+        <li><b>先读原文：</b>《大学》《论语》《孟子》《中庸》为序；每天 5–10 分钟，一小段就够。</li>
+        <li><b>一句一省：</b>挑一句当天能用的话，在与人相处中验证；晚上记一行“我今天做到了哪里、差在哪里”。</li>
+        <li><b>事上练：</b>把“修身”落到守时、守信、倾听、尊重规则、把功劳分给团队、把责任担起来。</li>
+      </ul>
+    </section>
+
+    <!-- 南 · 释 -->
+    <section class="jy-sec jy-south" id="jy-south">
+      <div class="jy-sec-head">
+        <div class="jy-seal">释</div>
+        <div>
+          <div class="jy-sec-meta">南 · 赤 · 火 · 慈悲</div>
+          <h2>大乘佛教 · 五部必读</h2>
+          <div class="jy-sub">以慈悲对众生，以智慧破执著；先安心，再利益他人。</div>
+        </div>
+      </div>
+      <div class="jy-quote">“应无所住，而生其心。”<cite>《金刚经》</cite></div>
+      <p>大乘佛教的底色是慈悲与智慧：看见苦，处理执著，把心安下来，再把好处给更多人。读经不只是求保佑，更是训练正见、定力与愿力。</p>
+
+      <h3>五部经典 · 由浅入深</h3>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">《般若波罗蜜多心经》<span>心经</span></div>
+          <p>全文约二百六十字，玄奘法师译。核心是“照见五蕴皆空，度一切苦厄”：看破对身心与现象的执著，以般若智慧得自在。</p>
+          <p class="jy-read">读法：先熟读，再选一本可靠注解；遇到情绪起时，提醒自己“五蕴皆空，不跟着念头跑”。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《金刚般若波罗蜜经》<span>金刚经</span></div>
+          <p>“凡所有相，皆是虚妄”“应无所住而生其心”：不是否定世界，而是不把功德、身份、成败抓死；行善而不居功。</p>
+          <p class="jy-read">读法：重点体会“无住”与“离相”，把“我执、我慢”放到日常关系里检验。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《地藏菩萨本愿经》<span>地藏经</span></div>
+          <p>讲孝亲、因果与地藏菩萨“地狱不空，誓不成佛”的大愿；报恩、护生、止恶行善，是日常可做的功课。</p>
+          <p class="jy-read">读法：不只看“地狱”的描写，要抓住“愿力”和“孝亲报恩”；把善念落到照顾家人与弱势者。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《大佛顶首楞严经》<span>楞严经</span></div>
+          <p>从七处征心、说阴入处界，到二十五圆通与五十阴魔，教人辨妄显真、修首楞严大定；古称“开悟的楞严”。</p>
+          <p class="jy-read">读法：名相多、篇幅长，最后读；先听善知识讲解或选权威注本节读，别只挑“神通”段落。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《六祖大师法宝坛经》<span>六祖坛经</span></div>
+          <p>慧能大师的禅法：自性本具，菩提只向心觅；“佛法在世间，不离世间觉”。讲无念、无相、无住，重心地实践而非执于文字。</p>
+          <p class="jy-read">读法：读“行由品”“般若品”“定慧品”“坐禅品”等；重点是改掉“向外求”的习惯。</p>
+        </div>
+      </div>
+
+      <h3>建议阅读顺序</h3>
+      <p><b>心经 → 金刚经 → 六祖坛经 → 地藏经 → 楞严经。</b>前两部短而有力量，《坛经》建立“自性”和别被文字绑住的眼光；《地藏经》修愿力与孝亲；《楞严经》最后再深入。</p>
+
+      <h3>历史人物线索</h3>
+      <p>释迦牟尼佛、龙树菩萨、玄奘法师、六祖慧能等。玄奘西行取经、译经；慧能开禅宗南宗；此后禅宗成为中国文化中极具影响力的一支。读《坛经》能看到“佛法在世间，不离世间觉”的入世精神。</p>
+
+      <h3>怎么学 · 用起来</h3>
+      <ul class="jy-list">
+        <li><b>三学：</b>戒（少做伤害的事）、定（每天静坐/观呼吸 5–10 分钟）、慧（读经并如理思考）。</li>
+        <li><b>六度：</b>布施、持戒、忍辱、精进、禅定、般若——选一条，今天做一件小事。</li>
+        <li><b>如实：</b>佛教不是“求什么都灵”；不要用佛经替代医疗、法律与专业判断。遇到病痛请先看正规医生。</li>
+      </ul>
+    </section>
+
+    <!-- 西 · 基督 -->
+    <section class="jy-sec jy-west" id="jy-west">
+      <div class="jy-sec-head">
+        <div class="jy-seal">圣</div>
+        <div>
+          <div class="jy-sec-meta">西 · 白 · 金 · 信望爱</div>
+          <h2>基督教 · 圣经</h2>
+          <div class="jy-sub">以信、望、爱回应神与邻舍；在恩典中学习饶恕、服侍与盼望。</div>
+        </div>
+      </div>
+      <div class="jy-quote">“你要尽心、尽性、尽力、尽意爱主你的神；又要爱邻舍如同自己。”<cite>《路加福音》10:27</cite></div>
+      <p>基督教以《圣经》为信仰正典。新教通行本共 66 卷，包括旧约 39 卷、新约 27 卷；天主教、东正教的正典略多。不同宗派的译本与礼仪各有传统，但都高举“爱神、爱人如己”的诫命。</p>
+
+      <h3>圣经的六个板块</h3>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">《创世记》《出埃及记》<span>旧约·根基</span></div>
+          <p>创造、呼召、立约、出埃及、十诫。读“神与人的关系”和“被拯救之后怎样生活”。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《诗篇》《箴言》<span>旧约·祷告与智慧</span></div>
+          <p>诗篇是祷告与情绪的语言：喜乐、哀伤、愤怒、感恩都可对神说；箴言把敬畏、谨言、勤劳、朋友等智慧写成短句。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《四福音》<span>新约·耶稣生平</span></div>
+          <p>马太、马可、路加、约翰，从不同角度记耶稣的言行：天国的比喻、登山宝训、医治、舍己、复活与大使命。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《使徒行传》《书信》<span>新约·教会与伦理</span></div>
+          <p>福音如何在群体中传开；保罗书信讲恩典、信心、爱、圣洁与在世的见证。启示录以异象给人盼望。</p>
+        </div>
+      </div>
+
+      <h3>核心教导与读法</h3>
+      <ul class="jy-list">
+        <li><b>十诫：</b>敬畏神、守安息日、孝敬父母、不可杀人、不可奸淫、不可偷盗、不可作假见证、不可贪恋。</li>
+        <li><b>登山宝训：</b>八福、盐与光、主祷文、“你们愿意人怎样待你们，也要怎样待人”（金律）、“爱你们的仇敌”。</li>
+        <li><b>恩典与饶恕：</b>人不是靠功德换爱；被饶恕的人也被呼召去饶恕。服侍、谦卑、忠心，是领导力的底色。</li>
+        <li><b>读法：</b>先选一个可靠译本（如和合本、和合本修订版、新译本；天主教可读思高本），按“福音书 → 诗篇箴言 → 创世记出埃及记 → 书信”的顺序，整卷读、看上下文，不掐头去尾。</li>
+      </ul>
+
+      <h3>人物与注本</h3>
+      <p>奥古斯丁《忏悔录》《上帝之城》、托马斯·阿奎那《神学大全》、马丁·路德《九十五条论纲》、约翰·加尔文《基督教要义》、朋霍费尔《追随基督》等。初读不必从大部头开始，先读福音书与诗篇。</p>
+
+      <h3>怎么学 · 用起来</h3>
+      <ul class="jy-list">
+        <li><b>感恩：</b>睡前三件事，练习看见自己已领受的，而不是只盯着缺少的。</li>
+        <li><b>爱邻舍：</b>今天主动照顾一个具体的人：倾听、帮忙、守约、说诚实的话。</li>
+        <li><b>安息：</b>设一段不刷手机、不工作的休息时间；在主日/团契中学习一同敬拜与彼此扶持。</li>
+      </ul>
+    </section>
+
+    <!-- 北 · 道 -->
+    <section class="jy-sec jy-north" id="jy-north">
+      <div class="jy-sec-head">
+        <div class="jy-seal">道</div>
+        <div>
+          <div class="jy-sec-meta">北 · 黑 · 水 · 自然</div>
+          <h2>道教 · 道德经与山医命相卜</h2>
+          <div class="jy-sub">以道为体，以自然为师：少私寡欲，顺势而为，以柔克刚。</div>
+        </div>
+      </div>
+      <div class="jy-quote">“上善若水。水善利万物而不争，处众人之所恶，故几于道。”<cite>《道德经》第八章</cite></div>
+      <p>道家不是“躺平”。它教人看清自然与人事的规律：不过度控制，不妄为，不争一时之快；柔弱胜刚强，知足者富，功成而弗居。</p>
+
+      <h3>《道德经》· 主经</h3>
+      <p>相传老子著，今本八十一章。核心概念：道、德、无为、自然、柔弱、不争、反、无欲、知足。建议先读：1、8、11、16、22、25、33、37、40、44、48、63、64、66、76、81 章，每一章只取一句自己能用的话。</p>
+      <ul class="jy-list">
+        <li><b>道法自然：</b>不强扭、不违背规律；先看清趋势，再出手。</li>
+        <li><b>无为而无不为：</b>不是不作为，而是不妄为、不折腾、不越位；管得太细反而坏事。“治大国若烹小鲜”。</li>
+        <li><b>上善若水：</b>利万物而不争，往低处走，能随方就圆，却有穿石之力。</li>
+        <li><b>反者道之动：</b>盛极必衰、物极必反；顺境留余，逆境找转机；知足不辱，知止不殆。</li>
+      </ul>
+
+      <h3>山 · 医 · 命 · 相 · 卜 · 常见经典</h3>
+      <div class="jy-five">
+        <div class="jy-five-item"><b>山</b><span>养性、导引、内丹、观修；身心炼养。</span><div>《黄帝阴符经》<br>《黄庭经》<br>《周易参同契》<br>《悟真篇》</div></div>
+        <div class="jy-five-item"><b>医</b><span>生命与疾病的基础理论；不要把经典当处方。</span><div>《黄帝内经》<br>《难经》<br>《伤寒论》<br>《金匮要略》<br>《神农本草经》</div></div>
+        <div class="jy-five-item"><b>命</b><span>人生命运的推演系统；命理只作文化研究。</span><div>《渊海子平》<br>《三命通会》<br>《滴天髓》<br>《穷通宝鉴》<br>《紫微斗数全书》</div></div>
+        <div class="jy-five-item"><b>相</b><span>相人、相宅、相地；观察形与势。</span><div>《麻衣神相》<br>《柳庄相法》<br>《冰鉴》（旧题曾）<br>《葬书》<br>《青囊经》</div></div>
+        <div class="jy-five-item"><b>卜</b><span>决策与变化之学；学的是象数与逻辑。</span><div>《周易》<br>《梅花易数》<br>《增删卜易》<br>《奇门遁甲》<br>《大六壬》</div></div>
+      </div>
+
+      <h3>人物谱系</h3>
+      <p>老子、庄子（《庄子》）、葛洪（《抱朴子》）、张伯端（《悟真篇》）、王重阳与丘处机（全真道）等。读道家，先读《道德经》《庄子》选篇，再延伸到注本与内丹书；术数类的书，等心性基础打稳再看。</p>
+
+      <h3>怎么学 · 用起来</h3>
+      <ul class="jy-list">
+        <li><b>做减法：</b>每天少做一件多余的事，少说一句争胜的话；先松一松“必须马上赢”的劲。</li>
+        <li><b>不争：</b>不是不争取，而是不逞强、不羞辱别人、不把功劳都揽到自己身上。</li>
+        <li><b>知止：</b>给工作、赚钱、目标设一个“够了”的界线；休息、散步、接触山水，恢复感知力。</li>
+        <li><b>辨别：</b>“山医命相卜”是中国传统知识谱系，不是现代医学或科学；生病先看医生，投资决策别拿卦象代替尽调。</li>
+      </ul>
+    </section>
+
+    <!-- 中 · 经世 -->
+    <section class="jy-sec jy-center" id="jy-center">
+      <div class="jy-sec-head">
+        <div class="jy-seal">治</div>
+        <div>
+          <div class="jy-sec-meta">中 · 黄 · 土 · 经世致用</div>
+          <h2>政治人物典籍 · 担当与理想</h2>
+          <div class="jy-sub">读其文，观其行，知其世；把经典从书桌移到责任里。</div>
+        </div>
+      </div>
+      <div class="jy-quote">“老骥伏枥，志在千里；烈士暮年，壮心不已。”<cite>曹操《龟虽寿》</cite></div>
+      <p>“中央”不是另一套宗教，而是把各家各派的智慧放到现实责任里检验：能不能治理？能不能让百姓过得更好？能不能在困难中把事做成？读政治人物，要读其著作与历史处境，也要看清：他们大多不是“用宗教治国”，而是从多种思想传统中取用修身、用人、应变与安民的资源。</p>
+
+      <h3>四个人 · 四种担当</h3>
+      <div class="jy-people">
+        <div class="jy-person">
+          <div class="jy-person-name">曹操 <span>155–220</span></div>
+          <div class="jy-person-role">东汉末政治家、军事家、文学家 · 曹魏奠基者</div>
+          <p><b>著作：</b>《短歌行》《观沧海》《龟虽寿》《蒿里行》《让县自明本志令》。</p>
+          <p><b>政治抱负：</b>结束汉末割据，统一北方；抑制豪强、推行屯田、唯才是举、整饬法度。“周公吐哺，天下归心”写求贤与天下归心。</p>
+          <p><b>思想取用：</b>务实政治家，儒法并用、重刑名制度；诗文中常体现重整秩序与求贤若渴。他不是宗教家，不宜把他简单套成哪家教派。</p>
+          <p><b>给今天：</b>复杂局面先定目标和规则，再用人之长、补己之短；受得了争议，也担得起结果。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">毛泽东 <span>1893–1976</span></div>
+          <div class="jy-person-role">革命家、政治家、军事家、诗人</div>
+          <p><b>著作：</b>《毛泽东选集》（《实践论》《矛盾论》《论持久战》《为人民服务》《纪念白求恩》《愚公移山》），词《沁园春·雪》等。</p>
+          <p><b>政治理想：</b>民族独立、人民解放，为人民服务；实事求是、群众路线、独立自主、艰苦奋斗。</p>
+          <p><b>思想取用：</b>核心是马克思列宁主义同中国实际相结合。他熟悉中国经史、诗词与民间故事，常用“愚公移山”等典故。这里必须说清：马克思主义不是宗教，不宜把他的思想简单说成“运用宗教思想治国”。</p>
+          <p><b>给今天：</b>先调查、再发言；把“为人民服务”翻译成一句话——我的工作让谁受益、怎样验证？</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">曾国藩 <span>1811–1872</span></div>
+          <div class="jy-person-role">晚清理学家、政治家、军事家、文学家 · 湘军创办人</div>
+          <p><b>著作：</b>《曾国藩家书》《曾文正公全集》；旧题《冰鉴》《挺经》流传广，作者归属有争议，引用宜审慎。</p>
+          <p><b>政治理想：</b>以儒家伦理维系秩序，办湘军、倡洋务；修身、齐家、治国、平天下。</p>
+          <p><b>思想取用：</b>以程朱理学修身，主敬、静坐、早起、读书有恒、写日记；做事讲“拙诚”“坚忍”“结硬寨，打呆仗”；兼采道、法、兵家。</p>
+          <p><b>给今天：</b>把大目标拆成每天可重复的小事；带团队先修己、再育人；遇挫不推责，复盘再战。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">苏轼 <span>1037–1101</span></div>
+          <div class="jy-person-role">北宋文学家、书画家、政治家 · 号东坡居士</div>
+          <p><b>著作：</b>《赤壁赋》《后赤壁赋》《念奴娇·赤壁怀古》《定风波》《题西林壁》《留侯论》《教战守策》等。</p>
+          <p><b>政治理想：</b>民本、宽仁、轻赋赈灾；杭州筑苏堤、疏浚西湖，惠州、儋州仍兴办公益与教育。</p>
+          <p><b>思想取用：</b>儒释道会通：以儒入世，以道旷达，以佛观无常。“东坡居士”是居家学佛的居士，不是出家人；逆境中把心放平，仍把事做好。</p>
+          <p><b>给今天：</b>处境不能选时，先安顿好情绪，再做一件对别人有用的事；“一蓑烟雨任平生”。</p>
+        </div>
+      </div>
+
+      <h3>帝王 · 官吏 · 近代 · 延伸书单</h3>
+      <div class="jy-books">
+        <div class="jy-book"><div class="jy-book-name">《贞观政要》<span>帝王·君臣</span></div><p>唐太宗与魏征、房玄龄等论政；纳谏、用人、重民、节俭、居安思危。“以铜为镜，可以正衣冠。”</p></div>
+        <div class="jy-book"><div class="jy-book-name">《帝范》《资治通鉴》<span>帝王·史学</span></div><p>《帝范》是唐太宗给太子的为政要则；《资治通鉴》是司马光主编的编年通史，看他如何以史为鉴。</p></div>
+        <div class="jy-book"><div class="jy-book-name">《管子》《韩非子》<span>制度·法家</span></div><p>《管子》论富国强兵、轻重之术；《韩非子》论法、术、势。读制度与执行，也警惕“只讲手段、忘了目的”。</p></div>
+        <div class="jy-book"><div class="jy-book-name">《佐治药言》《学治臆说》<span>州县官箴</span></div><p>清人汪辉祖的从政心得：做幕友、做县令如何守住心、用人、断案、理财、待民。</p></div>
+        <div class="jy-book"><div class="jy-book-name">《曾国藩家书》<span>修身·家庭教育</span></div><p>读书、立志、守拙、勤俭、交友、养生；看一个理学家如何在家庭与官场中自我要求。</p></div>
+        <div class="jy-book"><div class="jy-book-name">《海国图志》《盛世危言》<span>近代·开眼看世界</span></div><p>魏源“师夷长技以制夷”；郑观应论商战、议院、教育。近代中国面对大变局时的救国思路。</p></div>
+      </div>
+
+      <h3>他们的共同担当</h3>
+      <ul class="jy-list">
+        <li><b>把“小我”放进“大我”：</b>曹操求“天下归心”，毛泽东讲“为人民服务”，曾国藩以天下为己任，苏轼走到哪里都为百姓做实事。</li>
+        <li><b>不空谈：</b>屯田、办厂、修堤、办学、调查研究，把理想变成具体的民生工程。</li>
+        <li><b>会吸收不同思想，但不被任何一派绑死：</b>以儒立身、以道观变、以法立制、以佛安心、以史为镜。</li>
+        <li><b>经得起挫折：</b>曹操有败仗，曾国藩屡败屡战，苏轼一贬再贬，毛泽东经历长征。担当不是一帆风顺，是在低处仍不放弃该做的事。</li>
+      </ul>
+
+      <h3>读政治人物：三不一要</h3>
+      <ul class="jy-list">
+        <li>不神化、不骂倒、不照搬权术；要放回历史处境里实事求是地读。</li>
+        <li>读原文与一手材料；区分本人著作与后人伪托、演义。</li>
+        <li>读时问三句：<b>他为谁负责？他依靠什么制度与人才？他留下了什么可验证的成果？</b></li>
+      </ul>
+      <div class="jy-note">不是“用宗教治国”：更准确地说，政治人物从不同思想传统中取用修身、用人、安民、应变的智慧。我们可以学其伦理、方法、心性，而不是把经典当权谋。对历史人物，既要看见贡献，也要看见时代与局限。</div>
+    </section>
+
+    <!-- 日课 -->
+    <section class="jy-sec jy-method" id="jy-method">
+      <div class="jy-sec-head">
+        <div class="jy-seal">养</div>
+        <div>
+          <div class="jy-sec-meta">日课 · 周课 · 三问</div>
+          <h2>把教养变成每天能做的小事</h2>
+          <div class="jy-sub">教养不是“知道多少”，而是遇事时能不能站得住、担得起。</div>
+        </div>
+      </div>
+      <h3>一周共读法</h3>
+      <div class="jy-plan">
+        <div class="jy-day"><b>周一 · 儒</b><span>读《论语》或《大学》一段，选一句当天做到。</span></div>
+        <div class="jy-day"><b>周二 · 道</b><span>读《道德经》一章，静坐或散步 10 分钟，练“不争”。</span></div>
+        <div class="jy-day"><b>周三 · 佛</b><span>读《心经》或《金刚经》一段，日行一善，观照起心动念。</span></div>
+        <div class="jy-day"><b>周四 · 基督</b><span>读《诗篇》或福音一段，写三件感恩；对一个人多行一步爱。</span></div>
+        <div class="jy-day"><b>周五 · 经世</b><span>读人物文集或史书一篇，问：若这事落到我头上，我怎样负责？</span></div>
+        <div class="jy-day"><b>周六 · 复盘</b><span>回看这一周：哪句话我做到了？哪件事亏待了别人？下周改哪一点？</span></div>
+        <div class="jy-day"><b>周日 · 休养</b><span>休息、陪伴家人、服务他人；把心放空，给下周留余地。</span></div>
+      </div>
+
+      <h3>每天三问</h3>
+      <ul class="jy-list">
+        <li><b>为谁？</b>今天做的事，最终让谁受益、让谁更方便？</li>
+        <li><b>凭据？</b>今天做的决定，哪一个来自经典的智慧，哪一个只是自己的惯性？</li>
+        <li><b>担当？</b>哪件事本该我负责，我有没有推给别人？明天第一步做什么？</li>
+      </ul>
+      <div class="jy-note">经典不是护身符，也不是权术手册。它们提供的是看世界、做判断、约束自己的坐标。健康问题请就医，法律与财务问题请找专业人士；宗教修行请尊重各自传统与善知识指导。愿你在五方五典里，找到自己的定盘星。</div>
+    </section>
+
+    <div class="jy-sources">
+      <b>读本提示：</b>经典以原典为主，选可靠出版社的点校本与信得过的译本；圣经可选和合本、和合本修订版、新译本、思高本等，佛典可查 CBETA。延伸入口：
+      <a href="https://ctext.org/zh" target="_blank" rel="noopener">中国哲学书电子化计划</a> ·
+      <a href="https://cbetaonline.dila.edu.tw/" target="_blank" rel="noopener">CBETA 线上藏经</a> ·
+      <a href="https://www.biblegateway.com/" target="_blank" rel="noopener">Bible Gateway</a> ·
+      <a href="https://zh.wikisource.org/" target="_blank" rel="noopener">维基文库</a>。
+      本页是阅读地图与学习笔记，不是各宗教的权威教义裁定；不同宗派、不同注家会有差异，请以原典和所在传统的教导为准。
+    </div>
+  </div>
+</div>
+
 <script src="lunar.js" onerror="window.__lunarLoadErr='lunar.js 加载失败，请检查网络或硬刷 (Ctrl+Shift+R)'"></script>
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261224p"></script>
+<script src="js/patch-lunar-umd.js?v=20261224q"></script>
 
 
 
@@ -1627,24 +2016,24 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261224p"></script>
-<script src="js/bazi-core.js?v=20261224p"></script>
-<script src="js/bazi-children-v3.js?v=20261224p"></script><script src="js/bazi-time-dimension.js?v=20261224p"></script>
+      <script src="js/archive-store.js?v=20261224q"></script>
+<script src="js/bazi-core.js?v=20261224q"></script>
+<script src="js/bazi-children-v3.js?v=20261224q"></script><script src="js/bazi-time-dimension.js?v=20261224q"></script>
 
-<script src="js/bazi-init.js?v=20261224p"></script>
+<script src="js/bazi-init.js?v=20261224q"></script>
 
-<script src="js/bazi-shehui.js?v=20261224p"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261224q"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261224p"></script>
-<script src="js/app-init.js?v=20261224p"></script>
-<script src="js/ziwei-engine.js?v=20261224p"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261224p"></script>
-<script src="js/ziwei-life-db.js?v=20261224p"></script>
-<script src="js/ziwei-ui.js?v=20261224p"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261224q"></script>
+<script src="js/app-init.js?v=20261224q"></script>
+<script src="js/ziwei-engine.js?v=20261224q"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261224q"></script>
+<script src="js/ziwei-life-db.js?v=20261224q"></script>
+<script src="js/ziwei-ui.js?v=20261224q"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -2223,6 +2612,105 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 @media(max-width:560px){
   .zw-pal-years{font-size:6.8px;line-height:1.3;padding:0 1px;}
   .zw-dec-year{font-size:8.5px;}
+}
+
+/* ---------- 教养篇 · 五方五典 ---------- */
+#p-jiaoyang{padding:16px 12px 100px;background:linear-gradient(180deg,rgba(255,250,240,.36),transparent 320px);}
+.jy-wrap{max-width:980px;margin:0 auto;width:100%;}
+#p-jiaoyang .backbar{max-width:980px;}
+.jy-backbar .bb-title{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.jy-hero{text-align:center;margin:8px 0 4px;}
+.jy-kicker{font-size:10.5px;color:#A0835B;letter-spacing:4px;}
+.jy-hero h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:32px;letter-spacing:8px;font-weight:700;color:#3E2B1E;margin:6px 0 0;}
+.jy-hero-sub{font-size:12px;color:#8A7A62;letter-spacing:1.5px;margin:5px 0 0;}
+.jy-lead{font-size:13px;line-height:1.9;color:#5F574A;margin:10px auto 0;max-width:680px;}
+.jy-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:". south ." "east center west" ". north .";gap:8px;max-width:720px;margin:18px auto 0;}
+.jy-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:82px;padding:8px 6px;border-radius:16px;border:1px solid rgba(140,112,76,.18);background:rgba(255,253,248,.72);cursor:pointer;font-family:inherit;color:#5F574A;box-shadow:0 4px 12px rgba(80,60,30,.05);transition:transform .15s,box-shadow .15s;}
+.jy-tile:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(80,60,30,.11);}
+.jy-tile .jy-dir{font-size:10px;letter-spacing:1.5px;opacity:.88;color:inherit;}
+.jy-tile .jy-nm{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:17px;font-weight:700;letter-spacing:1px;margin:2px 0 1px;color:inherit;}
+.jy-tile small{display:block;font-size:9.5px;line-height:1.5;color:#7A6F60;}
+.jy-tile.jy-south{grid-area:south;background:linear-gradient(160deg,#fff5f0,#fbe5da);border-color:rgba(190,80,55,.32);color:#8D2F20;}
+.jy-tile.jy-east{grid-area:east;background:linear-gradient(160deg,#f3faf3,#e0efdf);border-color:rgba(63,118,86,.35);color:#2D5B3F;}
+.jy-tile.jy-center{grid-area:center;background:linear-gradient(160deg,#fffaf0,#f5e6c6);border-color:rgba(180,136,77,.45);color:#6B4A1B;}
+.jy-tile.jy-west{grid-area:west;background:linear-gradient(160deg,#fcfbf8,#e9e5da);border-color:rgba(130,125,110,.3);color:#575248;}
+.jy-tile.jy-north{grid-area:north;background:linear-gradient(160deg,#eef5f8,#d9e6ec);border-color:rgba(45,80,100,.33);color:#203B4A;}
+.jy-map-note{text-align:center;font-size:10.5px;color:#9A8A73;margin:7px 0 0;}
+.jy-thesis{margin:16px auto 2px;max-width:860px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(180,136,77,.10),rgba(63,118,86,.06));border:1px solid rgba(180,136,77,.22);font-size:12.5px;line-height:1.85;color:#5F574A;text-align:center;}
+.jy-thesis b{color:#8B4513;}
+.jy-sec{scroll-margin-top:74px;background:rgba(255,252,246,.86);border-radius:20px;border:1px solid rgba(140,112,76,.17);border-left:6px solid #B4884D;box-shadow:0 8px 22px rgba(80,60,30,.06);padding:18px 20px 14px;margin-top:16px;}
+.jy-sec.jy-east{border-left-color:#4F8A62;}
+.jy-sec.jy-south{border-left-color:#C7523B;}
+.jy-sec.jy-west{border-left-color:#918A7B;}
+.jy-sec.jy-north{border-left-color:#2F5366;}
+.jy-sec.jy-center{border-left-color:#B4884D;}
+.jy-sec.jy-method{border-left-color:#8B6F4E;}
+.jy-sec-head{display:flex;align-items:center;gap:12px;}
+.jy-seal{flex:0 0 auto;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:23px;font-weight:700;color:#fff;background:#B4884D;box-shadow:inset 0 0 0 2px rgba(255,255,255,.33);}
+.jy-sec.jy-east .jy-seal{background:#4F8A62;}
+.jy-sec.jy-south .jy-seal{background:#C7523B;}
+.jy-sec.jy-west .jy-seal{background:#8E8879;}
+.jy-sec.jy-north .jy-seal{background:#2F5366;}
+.jy-sec.jy-method .jy-seal{background:#8B6F4E;}
+.jy-sec-meta{font-size:10.5px;color:#9A8A73;letter-spacing:2px;}
+.jy-sec h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:23px;letter-spacing:2px;line-height:1.35;color:#3E3529;margin:1px 0 2px;}
+.jy-sec .jy-sub{font-size:12px;line-height:1.7;color:#7A6F60;}
+.jy-quote{margin:12px 0 8px;padding:9px 14px;border-left:3px solid #B4884D;border-radius:10px;background:rgba(180,136,77,.07);font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;line-height:1.85;color:#5D2E0A;}
+.jy-quote cite{display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-style:normal;text-align:right;font-size:10.5px;color:#8A7A62;margin-top:2px;}
+.jy-sec h3{font-size:15px;color:#5D2E0A;margin:16px 0 7px;padding-bottom:5px;border-bottom:1px solid rgba(140,112,76,.18);letter-spacing:.5px;}
+.jy-sec p{font-size:12.5px;line-height:1.85;color:#5F574A;margin:5px 0;}
+.jy-sec p b,.jy-list b{color:#8B4513;}
+.jy-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:7px;}
+.jy-book{background:rgba(255,255,255,.62);border:1px solid rgba(140,112,76,.16);border-radius:12px;padding:10px 12px;}
+.jy-book-name{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;font-weight:700;color:#5D2E0A;margin-bottom:3px;}
+.jy-book-name span{font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-size:9.5px;font-weight:500;color:#8A7A62;margin-left:5px;background:rgba(180,136,77,.10);border-radius:8px;padding:1px 6px;}
+.jy-book p{font-size:11.5px;line-height:1.75;margin:3px 0;}
+.jy-read{color:#8B6914!important;font-size:11px!important;}
+.jy-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px;}
+.jy-five-item{border-radius:10px;padding:8px 7px;background:rgba(46,72,88,.06);border:1px solid rgba(46,72,88,.12);font-size:10.5px;line-height:1.65;color:#4F5C59;}
+.jy-five-item b{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:19px;color:#28546B;line-height:1.3;}
+.jy-five-item span{display:block;margin-bottom:2px;}
+.jy-five-item div{font-size:10px;color:#4F5C59;}
+.jy-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;}
+.jy-person{background:rgba(255,255,255,.62);border:1px solid rgba(140,112,76,.16);border-radius:12px;padding:10px 12px;}
+.jy-person-name{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px;font-weight:700;color:#5D2E0A;}
+.jy-person-name span{font-family:sans-serif;font-size:10px;font-weight:400;color:#9A8A73;margin-left:5px;}
+.jy-person-role{font-size:10.5px;color:#9A8A73;line-height:1.5;margin:1px 0 3px;}
+.jy-person p{font-size:11.5px;line-height:1.75;margin:3px 0;}
+.jy-list{margin:5px 0 4px 19px;padding:0;font-size:12.5px;line-height:1.85;color:#5F574A;}
+.jy-list li{margin:3px 0;}
+.jy-note{font-size:10.5px;color:#8A7A62;line-height:1.75;margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(140,112,76,.05);}
+.jy-plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;}
+.jy-day{border:1px solid rgba(140,112,76,.16);border-radius:10px;padding:8px 9px;background:rgba(255,255,255,.62);font-size:11px;line-height:1.65;color:#5F574A;}
+.jy-day b{display:block;color:#5D2E0A;font-size:12px;margin-bottom:2px;}
+.jy-sources{font-size:10.5px;line-height:1.75;color:#8A7A62;margin-top:18px;padding:12px 14px;border-radius:14px;background:rgba(255,253,248,.65);border:1px solid rgba(140,112,76,.15);}
+.jy-sources b{color:#8B4513;}
+.jy-sources a{color:#3F7656;}
+.hm-tag-jy{background:#fff0cf;color:#8B5E1A;}
+@media(max-width:720px){
+  .jy-books,.jy-people{grid-template-columns:1fr;}
+  .jy-five{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .jy-five-item:last-child{grid-column:1 / -1;}
+  .jy-plan{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:560px){
+  #p-jiaoyang{padding:12px 8px 90px;}
+  .jy-hero h1{font-size:28px;letter-spacing:6px;}
+  .jy-lead{font-size:12px;}
+  .jy-map{gap:5px;}
+  .jy-tile{min-height:70px;padding:6px 3px;border-radius:11px;}
+  .jy-tile .jy-dir{font-size:8.5px;letter-spacing:.5px;}
+  .jy-tile .jy-nm{font-size:14px;}
+  .jy-tile small{font-size:8px;line-height:1.35;}
+  .jy-thesis{font-size:11.5px;padding:10px 12px;}
+  .jy-sec{padding:14px 12px 12px;border-left-width:4px;border-radius:16px;}
+  .jy-sec-head{gap:9px;}
+  .jy-seal{width:40px;height:40px;font-size:19px;}
+  .jy-sec h2{font-size:19px;}
+  .jy-sec .jy-sub{font-size:11px;}
+  .jy-quote{font-size:13.5px;padding:8px 10px;}
+  .jy-sec p,.jy-list{font-size:11.5px;}
+  .jy-book,.jy-person{padding:8px 9px;}
 }
 </style>
 

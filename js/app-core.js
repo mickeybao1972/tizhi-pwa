@@ -1802,7 +1802,7 @@ function showModule(mod){
   _currentModule=mod;
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');p.style.display='none'});
   document.querySelectorAll('.nav-btn[data-navmod]').forEach(function(b){b.classList.remove('active')})
-  var pageMap={th:'p0',di:'pDISC',bz:'p-bazi',zw:'p-ziwei',ar:'p-history'};
+  var pageMap={th:'p0',di:'pDISC',bz:'p-bazi',zw:'p-ziwei',jy:'p-jiaoyang',ar:'p-history'};
   var navMap={th:'nav-th',di:'nav-di',bz:'nav-bz',ar:'nav-ar',home:'nav-home'};
   if(mod==='home'){
     var hp=document.getElementById('home-page');
