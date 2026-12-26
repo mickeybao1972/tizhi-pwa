@@ -22,7 +22,7 @@
     shijing: { file: 'guided.json', guided: 'shijing', badge: '精选对照' },
     shangshu: { file: 'guided.json', guided: 'shangshu', badge: '精选对照' },
     liji: { file: 'guided.json', guided: 'liji', badge: '精选对照' },
-    zhouyi: { file: 'guided.json', guided: 'zhouyi', badge: '精选对照' },
+    zhouyi: { file: 'zhouyi-full.json', badge: '全本原典' },
     chunqiu: { file: 'guided.json', guided: 'chunqiu', badge: '精选对照' },
     'bible-law': { file: 'guided.json', guided: 'bible-law', badge: '精选对照' },
     'bible-wisdom': { file: 'guided.json', guided: 'bible-wisdom', badge: '精选对照' },
@@ -45,9 +45,9 @@
     'mao-yugong': { file: 'mao-yugong.json', badge: '全文' },
     'mao-qinyuanchun': { file: 'mao-qinyuanchun.json', badge: '全文' },
     'wu-yinfu': { file: 'wu-yinfu.json', badge: '原文对照' },
-    'wu-huangting': { file: 'wu-huangting.json', badge: '选读导读' },
-    'wu-cantongqi': { file: 'wu-cantongqi.json', badge: '选读导读' },
-    'wu-wuzhen': { file: 'wu-wuzhen.json', badge: '选读导读' },
+    'wu-huangting': { file: 'wu-huangting-full.json', badge: '全本原典' },
+    'wu-cantongqi': { file: 'wu-cantongqi-full.json', badge: '全本原典' },
+    'wu-wuzhen': { file: 'wu-wuzhen-full.json', badge: '全本原典' },
     'wu-huangdi-neijing': { file: 'wu-huangdi-neijing-full.json', badge: '全本原典' },
     'wu-nanjing': { file: 'wu-nanjing-full.json', badge: '全本原典' },
     'wu-shanghan': { file: 'wu-shanghan-full.json', badge: '全本原典' },
@@ -58,22 +58,23 @@
     'wu-shanghan-guide': { file: 'wu-shanghan.json', badge: '白话选读' },
     'wu-jingui-guide': { file: 'wu-jingui.json', badge: '白话选读' },
     'wu-shennong-guide': { file: 'wu-shennong.json', badge: '白话选读' },
-    'wu-yuanhai': { file: 'wu-yuanhai.json', badge: '选读导读' },
-    'wu-sanming': { file: 'wu-sanming.json', badge: '选读导读' },
-    'wu-ditian': { file: 'wu-ditian.json', badge: '选读导读' },
-    'wu-qiongtong': { file: 'wu-qiongtong.json', badge: '选读导读' },
-    'wu-ziwei': { file: 'wu-ziwei.json', badge: '选读导读' },
-    'wu-mayix': { file: 'wu-mayix.json', badge: '读书笔记' },
-    'wu-liuzhuang': { file: 'wu-liuzhuang.json', badge: '选读导读' },
+    'wu-yuanhai': { file: 'wu-yuanhai-full.json', badge: '全本原典' },
+    'wu-sanming': { file: 'wu-sanming-full.json', badge: '全本原典' },
+    'wu-ditian': { file: 'wu-ditian-full.json', badge: '全本原典' },
+    'wu-qiongtong': { file: 'wu-qiongtong-full.json', badge: '全本原典' },
+    'wu-ziwei': { file: 'wu-ziwei-full.json', badge: '精选原典' },
+    'wu-mayix': { file: 'wu-mayix-full.json', badge: '参读全本' },
+    'wu-liuzhuang': { file: 'wu-liuzhuang-full.json', badge: '全本原典' },
     'wu-bingjian': { file: 'wu-bingjian.json', badge: '原文对照' },
-    'wu-zangshu': { file: 'wu-zangshu.json', badge: '选读导读' },
-    'wu-qingnang': { file: 'wu-qingnang.json', badge: '选读导读' },
-    'wu-meihua': { file: 'wu-meihua.json', badge: '选读导读' },
-    'wu-zengshan': { file: 'wu-zengshan.json', badge: '选读导读' },
-    'wu-qimen': { file: 'wu-qimen.json', badge: '选读导读' },
-    'wu-liuren': { file: 'wu-liuren.json', badge: '选读导读' },
+    'wu-zangshu': { file: 'wu-zangshu-full.json', badge: '全本原典' },
+    'wu-qingnang': { file: 'wu-qingnang-full.json', badge: '参读全文' },
+    'wu-meihua': { file: 'wu-meihua-full.json', badge: '全本原典' },
+    'wu-zengshan': { file: 'wu-zengshan-full.json', badge: '全本原典' },
+    'wu-qimen': { file: 'wu-qimen-full.json', badge: '全本原典' },
+    'wu-liuren': { file: 'wu-liuren-full.json', badge: '全本原典' },
     'wu-jinsuoyuguan': { file: 'wu-jinsuoyuguan.json', badge: '全本原典' },
-    'wu-zoumayinyang': { file: 'wu-zoumayinyang.json', badge: '口诀选读' }
+    'wu-zoumayinyang': { file: 'wu-zoumayinyang.json', badge: '口诀选读' },
+    'zhouyi-guide': { file: 'guided.json', guided: 'zhouyi', badge: '白话选读' }
   };
 
   // 按页面卡片中出现的关键词匹配 → 内部 id
@@ -156,7 +157,7 @@
     $('jy-reader-intro').innerHTML = '<b>导读：</b>' + esc(doc.intro || '') + relHtml;
     var kind = doc.kind || 'parallel';
     var single = kind === 'text' || kind === 'notes';
-    $('jy-reader-kind').textContent = kind === 'text' ? '全文' : (kind === 'notes' ? '导读笔记' : (kind === 'guide' ? '原文 + 章节导读' : '原文 ⇄ 白话对照'));
+    $('jy-reader-kind').textContent = doc.kindLabel || (kind === 'text' ? '全文' : (kind === 'notes' ? '导读笔记' : (kind === 'guide' ? '原文 + 章节导读' : '原文 ⇄ 白话对照')));
     var colheads = document.querySelector('.jy-reader-colheads');
     if (colheads) colheads.style.display = single ? 'none' : '';
     var sel = $('jy-reader-chapter');
