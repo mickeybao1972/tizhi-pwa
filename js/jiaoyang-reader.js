@@ -48,11 +48,16 @@
     'wu-huangting': { file: 'wu-huangting.json', badge: '选读导读' },
     'wu-cantongqi': { file: 'wu-cantongqi.json', badge: '选读导读' },
     'wu-wuzhen': { file: 'wu-wuzhen.json', badge: '选读导读' },
-    'wu-huangdi-neijing': { file: 'wu-huangdi-neijing.json', badge: '选读导读' },
-    'wu-nanjing': { file: 'wu-nanjing.json', badge: '选读导读' },
-    'wu-shanghan': { file: 'wu-shanghan.json', badge: '选读导读' },
-    'wu-jingui': { file: 'wu-jingui.json', badge: '选读导读' },
-    'wu-shennong': { file: 'wu-shennong.json', badge: '选读导读' },
+    'wu-huangdi-neijing': { file: 'wu-huangdi-neijing-full.json', badge: '全本原典' },
+    'wu-nanjing': { file: 'wu-nanjing-full.json', badge: '全本原典' },
+    'wu-shanghan': { file: 'wu-shanghan-full.json', badge: '全本原典' },
+    'wu-jingui': { file: 'wu-jingui-full.json', badge: '全本原典' },
+    'wu-shennong': { file: 'wu-shennong-full.json', badge: '全本原典' },
+    'wu-huangdi-neijing-guide': { file: 'wu-huangdi-neijing.json', badge: '白话选读' },
+    'wu-nanjing-guide': { file: 'wu-nanjing.json', badge: '白话选读' },
+    'wu-shanghan-guide': { file: 'wu-shanghan.json', badge: '白话选读' },
+    'wu-jingui-guide': { file: 'wu-jingui.json', badge: '白话选读' },
+    'wu-shennong-guide': { file: 'wu-shennong.json', badge: '白话选读' },
     'wu-yuanhai': { file: 'wu-yuanhai.json', badge: '选读导读' },
     'wu-sanming': { file: 'wu-sanming.json', badge: '选读导读' },
     'wu-ditian': { file: 'wu-ditian.json', badge: '选读导读' },
@@ -66,7 +71,9 @@
     'wu-meihua': { file: 'wu-meihua.json', badge: '选读导读' },
     'wu-zengshan': { file: 'wu-zengshan.json', badge: '选读导读' },
     'wu-qimen': { file: 'wu-qimen.json', badge: '选读导读' },
-    'wu-liuren': { file: 'wu-liuren.json', badge: '选读导读' }
+    'wu-liuren': { file: 'wu-liuren.json', badge: '选读导读' },
+    'wu-jinsuoyuguan': { file: 'wu-jinsuoyuguan.json', badge: '全本原典' },
+    'wu-zoumayinyang': { file: 'wu-zoumayinyang.json', badge: '口诀选读' }
   };
 
   // 按页面卡片中出现的关键词匹配 → 内部 id
@@ -86,6 +93,7 @@
     ['黄帝内经', 'wu-huangdi-neijing'], ['难经', 'wu-nanjing'], ['伤寒论', 'wu-shanghan'], ['金匮要略', 'wu-jingui'], ['神农本草经', 'wu-shennong'],
     ['渊海子平', 'wu-yuanhai'], ['三命通会', 'wu-sanming'], ['滴天髓', 'wu-ditian'], ['穷通宝鉴', 'wu-qiongtong'], ['紫微斗数全书', 'wu-ziwei'],
     ['麻衣神相', 'wu-mayix'], ['柳庄相法', 'wu-liuzhuang'], ['冰鉴', 'wu-bingjian'], ['葬书', 'wu-zangshu'], ['青囊经', 'wu-qingnang'],
+    ['金锁玉关', 'wu-jinsuoyuguan'], ['走马阴阳', 'wu-zoumayinyang'],
     ['周易', 'zhouyi'], ['梅花易数', 'wu-meihua'], ['增删卜易', 'wu-zengshan'], ['奇门遁甲', 'wu-qimen'], ['大六壬', 'wu-liuren']
   ];
 
@@ -141,7 +149,11 @@
   function renderBook(doc) {
     $('jy-reader-title').textContent = doc.title || '';
     $('jy-reader-sub').textContent = (doc.sub || '') + (doc.author ? ' · ' + doc.author : '');
-    $('jy-reader-intro').innerHTML = '<b>导读：</b>' + esc(doc.intro || '');
+    var rel = doc.related || [], relHtml = '';
+    for (var ri = 0; ri < rel.length; ri++) {
+      relHtml += ' <button type="button" class="jy-related-link" data-jy-open="' + esc(rel[ri].id) + '">' + esc(rel[ri].label) + '</button>';
+    }
+    $('jy-reader-intro').innerHTML = '<b>导读：</b>' + esc(doc.intro || '') + relHtml;
     var kind = doc.kind || 'parallel';
     var single = kind === 'text' || kind === 'notes';
     $('jy-reader-kind').textContent = kind === 'text' ? '全文' : (kind === 'notes' ? '导读笔记' : (kind === 'guide' ? '原文 + 章节导读' : '原文 ⇄ 白话对照'));
