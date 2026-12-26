@@ -36,7 +36,14 @@
     'haiguo-shengshi': { file: 'guided.json', guided: 'haiguo-shengshi', badge: '精选对照' },
     caocao: { file: 'guided.json', guided: 'caocao', badge: '诗文选读' },
     mao: { file: 'guided.json', guided: 'mao', badge: '诗文选读' },
-    sushi: { file: 'guided.json', guided: 'sushi', badge: '诗文选读' }
+    sushi: { file: 'guided.json', guided: 'sushi', badge: '诗文选读' },
+    'mao-shijianlun': { file: 'mao-shijianlun.json', badge: '全文' },
+    'mao-maodunlun': { file: 'mao-maodunlun.json', badge: '全文' },
+    'mao-lunchijiuzhan': { file: 'mao-lunchijiuzhan.json', badge: '全文' },
+    'mao-weirenmin': { file: 'mao-weirenmin.json', badge: '全文' },
+    'mao-baishien': { file: 'mao-baishien.json', badge: '全文' },
+    'mao-yugong': { file: 'mao-yugong.json', badge: '全文' },
+    'mao-qinyuanchun': { file: 'mao-qinyuanchun.json', badge: '全文' }
   };
 
   // 按页面卡片中出现的关键词匹配 → 内部 id
@@ -106,7 +113,9 @@
     $('jy-reader-sub').textContent = (doc.sub || '') + (doc.author ? ' · ' + doc.author : '');
     $('jy-reader-intro').innerHTML = '<b>导读：</b>' + esc(doc.intro || '');
     var kind = doc.kind || 'parallel';
-    $('jy-reader-kind').textContent = kind === 'guide' ? '原文 + 章节导读' : '原文 ⇄ 白话对照';
+    $('jy-reader-kind').textContent = kind === 'text' ? '全文' : (kind === 'guide' ? '原文 + 章节导读' : '原文 ⇄ 白话对照');
+    var colheads = document.querySelector('.jy-reader-colheads');
+    if (colheads) colheads.style.display = kind === 'text' ? 'none' : '';
     var sel = $('jy-reader-chapter');
     var chs = doc.chapters || [];
     sel.innerHTML = '';
@@ -127,13 +136,24 @@
     var chs = doc.chapters || [];
     if (index < 0 || index >= chs.length) return;
     var ch = chs[index];
+    var paras = ch.paragraphs || [];
     $('jy-reader-chapter').value = String(index);
     $('jy-reader-progress').textContent = '共 ' + chs.length + ' 章 · 第 ' + (index + 1) + ' 章';
+    if (doc.kind === 'text') {
+      var full = '';
+      for (var fi = 0; fi < paras.length; fi++) {
+        var ft = typeof paras[fi] === 'string' ? paras[fi] : (paras[fi].original || '');
+        if (ft) full += '<p>' + esc(ft) + '</p>';
+      }
+      $('jy-reader-content').innerHTML = '<div class="jy-reader-fulltext">' + full + '</div>';
+      var fscroll = $('jy-reader-scroll');
+      if (fscroll) fscroll.scrollTop = 0;
+      return;
+    }
     var isGuide = doc.kind === 'guide' || (ch.summary && !!(ch.paragraphs && ch.paragraphs.length));
     var modHead = $('jy-reader-modhead');
     if (modHead) modHead.textContent = isGuide ? '现代文 · 章节导读' : '现代文 · 白话解释';
     var html = '';
-    var paras = ch.paragraphs || [];
     if (isGuide) {
       var left = '';
       for (var i = 0; i < paras.length; i++) {
