@@ -196,16 +196,14 @@
     if (lastFocused && lastFocused.focus) { try { lastFocused.focus(); } catch (e) {} }
   }
 
-  function addReadButton(card, id, isPerson) {
-    if (!card || card.getAttribute('data-jy-button') === '1') return;
-    card.setAttribute('data-jy-button', '1');
-    card.classList.add('jy-has-read');
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'jy-readbtn';
-    btn.setAttribute('data-jy-open', id);
-    btn.innerHTML = '📖 ' + (BOOKS[id].badge || '打开阅读') + ' →';
-    card.appendChild(btn);
+  // 把书名/人物名本身变成阅读入口，不再额外放“阅读”按钮
+  function makeTitleClickable(titleEl, id) {
+    if (!titleEl || titleEl.getAttribute('data-jy-open')) return;
+    titleEl.setAttribute('data-jy-open', id);
+    titleEl.setAttribute('role', 'button');
+    titleEl.setAttribute('tabindex', '0');
+    titleEl.classList.add('jy-title-link');
+    titleEl.title = '点击阅读 · ' + (BOOKS[id].badge || '打开阅读');
   }
 
   function bindCards() {
@@ -217,7 +215,7 @@
       if (!nameEl) continue;
       var txt = nameEl.textContent || '';
       for (var k = 0; k < CARD_KEYS.length; k++) {
-        if (txt.indexOf(CARD_KEYS[k][0]) >= 0) { addReadButton(books[i], CARD_KEYS[k][1], false); break; }
+        if (txt.indexOf(CARD_KEYS[k][0]) >= 0) { makeTitleClickable(nameEl, CARD_KEYS[k][1]); break; }
       }
     }
     var people = root.querySelectorAll('.jy-person');
@@ -226,7 +224,7 @@
       if (!nm) continue;
       var pt = nm.textContent || '';
       for (var q = 0; q < PERSON_KEYS.length; q++) {
-        if (pt.indexOf(PERSON_KEYS[q][0]) >= 0) { addReadButton(people[j], PERSON_KEYS[q][1], true); break; }
+        if (pt.indexOf(PERSON_KEYS[q][0]) >= 0) { makeTitleClickable(nm, PERSON_KEYS[q][1]); break; }
       }
     }
   }
@@ -239,6 +237,10 @@
   });
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Escape' || e.keyCode === 27) && isOpen()) closeJyReader();
+    if ((e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32) && e.target && e.target.closest) {
+      var t = e.target.closest('[data-jy-open]');
+      if (t && !isOpen()) { e.preventDefault(); openJyReader(t.getAttribute('data-jy-open')); }
+    }
   });
   document.addEventListener('change', function (e) {
     if (e.target && e.target.id === 'jy-reader-chapter') renderChapter(parseInt(e.target.value, 10) || 0);
