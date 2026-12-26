@@ -44,7 +44,7 @@
     'mao-baishien': { file: 'mao-baishien.json', badge: '全文' },
     'mao-yugong': { file: 'mao-yugong.json', badge: '全文' },
     'mao-qinyuanchun': { file: 'mao-qinyuanchun.json', badge: '全文' },
-    'wu-yinfu': { file: 'wu-yinfu.json', badge: '原文对照' },
+    'wu-yinfu': { file: 'wu-yinfu-full.json', badge: '全本原典' },
     'wu-huangting': { file: 'wu-huangting-full.json', badge: '全本原典' },
     'wu-cantongqi': { file: 'wu-cantongqi-full.json', badge: '全本原典' },
     'wu-wuzhen': { file: 'wu-wuzhen-full.json', badge: '全本原典' },
@@ -62,19 +62,22 @@
     'wu-sanming': { file: 'wu-sanming-full.json', badge: '全本原典' },
     'wu-ditian': { file: 'wu-ditian-full.json', badge: '全本原典' },
     'wu-qiongtong': { file: 'wu-qiongtong-full.json', badge: '全本原典' },
-    'wu-ziwei': { file: 'wu-ziwei-full.json', badge: '精选原典' },
+    'wu-ziwei': { file: 'wu-ziwei-full.json', badge: '全本原典' },
     'wu-mayix': { file: 'wu-mayix-full.json', badge: '参读全本' },
     'wu-liuzhuang': { file: 'wu-liuzhuang-full.json', badge: '全本原典' },
-    'wu-bingjian': { file: 'wu-bingjian.json', badge: '原文对照' },
+    'wu-bingjian': { file: 'wu-bingjian-full.json', badge: '全文对照' },
     'wu-zangshu': { file: 'wu-zangshu-full.json', badge: '全本原典' },
-    'wu-qingnang': { file: 'wu-qingnang-full.json', badge: '参读全文' },
+    'wu-qingnang': { file: 'wu-qingnang-full.json', badge: '全本原典' },
     'wu-meihua': { file: 'wu-meihua-full.json', badge: '全本原典' },
     'wu-zengshan': { file: 'wu-zengshan-full.json', badge: '全本原典' },
     'wu-qimen': { file: 'wu-qimen-full.json', badge: '全本原典' },
     'wu-liuren': { file: 'wu-liuren-full.json', badge: '全本原典' },
     'wu-jinsuoyuguan': { file: 'wu-jinsuoyuguan.json', badge: '全本原典' },
-    'wu-zoumayinyang': { file: 'wu-zoumayinyang.json', badge: '口诀选读' },
-    'zhouyi-guide': { file: 'guided.json', guided: 'zhouyi', badge: '白话选读' }
+    'wu-zoumayinyang': { file: 'wu-zoumayinyang-full.json', badge: '全文' },
+    'zhouyi-guide': { file: 'guided.json', guided: 'zhouyi', badge: '白话选读' },
+    'wu-yinfu-guide': { file: 'wu-yinfu.json', badge: '白话对照' },
+    'wu-ziwei-guide': { file: 'wu-ziwei.json', badge: '白话选读' },
+    'wu-zoumayinyang-guide': { file: 'wu-zoumayinyang.json', badge: '歌诀选读' }
   };
 
   // 按页面卡片中出现的关键词匹配 → 内部 id
