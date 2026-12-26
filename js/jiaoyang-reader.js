@@ -44,6 +44,7 @@
     'mao-baishien': { file: 'mao-baishien.json', badge: '全文' },
     'mao-yugong': { file: 'mao-yugong.json', badge: '全文' },
     'mao-qinyuanchun': { file: 'mao-qinyuanchun.json', badge: '全文' },
+    'mao-poems': { file: 'mao-poems.json', badge: '诗词编年' },
     'wu-yinfu': { file: 'wu-yinfu-full.json', badge: '全本原典' },
     'wu-huangting': { file: 'wu-huangting-full.json', badge: '全本原典' },
     'wu-cantongqi': { file: 'wu-cantongqi-full.json', badge: '全本原典' },
@@ -90,7 +91,7 @@
     ['曾国藩家书', 'zengjiashu'], ['海国图志', 'haiguo-shengshi']
   ];
   var PERSON_KEYS = [
-    ['曹操', 'caocao'], ['毛泽东', 'mao'], ['曾国藩', 'zengjiashu'], ['苏轼', 'sushi']
+    ['曹操', 'caocao'], ['毛泽东', 'mao-poems'], ['曾国藩', 'zengjiashu'], ['苏轼', 'sushi']
   ];
   var WUSHU_KEYS = [
     ['黄帝阴符经', 'wu-yinfu'], ['黄庭经', 'wu-huangting'], ['周易参同契', 'wu-cantongqi'], ['悟真篇', 'wu-wuzhen'],
@@ -159,7 +160,7 @@
     }
     $('jy-reader-intro').innerHTML = '<b>导读：</b>' + esc(doc.intro || '') + relHtml;
     var kind = doc.kind || 'parallel';
-    var single = kind === 'text' || kind === 'notes';
+    var single = kind === 'text' || kind === 'notes' || kind === 'poems';
     $('jy-reader-kind').textContent = doc.kindLabel || (kind === 'text' ? '全文' : (kind === 'notes' ? '导读笔记' : (kind === 'guide' ? '原文 + 章节导读' : '原文 ⇄ 白话对照')));
     var colheads = document.querySelector('.jy-reader-colheads');
     if (colheads) colheads.style.display = single ? 'none' : '';
@@ -185,7 +186,10 @@
     var ch = chs[index];
     var paras = ch.paragraphs || [];
     $('jy-reader-chapter').value = String(index);
-    $('jy-reader-progress').textContent = '共 ' + chs.length + ' 章 · 第 ' + (index + 1) + ' 章';
+    $('jy-reader-progress').textContent = doc.kind === 'poems'
+      ? '共 ' + chs.length + ' 段 · 第 ' + (index + 1) + ' 段'
+      : '共 ' + chs.length + ' 章 · 第 ' + (index + 1) + ' 章';
+    if (doc.kind === 'poems') { renderPoemPeriod(doc, index); return; }
     if (doc.kind === 'text' || doc.kind === 'notes') {
       var full = '';
       for (var fi = 0; fi < paras.length; fi++) {
@@ -223,6 +227,44 @@
           + '</div>';
       }
     }
+    $('jy-reader-content').innerHTML = html;
+    var scroll = $('jy-reader-scroll');
+    if (scroll) scroll.scrollTop = 0;
+  }
+
+  function renderPoemPeriod(doc, index) {
+    var ch = doc.chapters[index];
+    var html = '';
+    var rail = '<div class="jy-poem-rail" aria-label="诗词编年段落">';
+    for (var i = 0; i < doc.chapters.length; i++) {
+      var cc = doc.chapters[i];
+      var short = String(cc.title || '').split(' · ')[0].replace(/^\s+|\s+$/g, '');
+      rail += '<button type="button" class="jy-poem-stop' + (i === index ? ' active' : '')
+        + '" onclick="jyReaderSelect(' + i + ')" title="' + esc(cc.title) + '">' + esc(short) + '</button>';
+    }
+    rail += '</div>';
+    html += rail;
+    html += '<div class="jy-poem-period-head"><div class="jy-poem-kicker">诗词编年 · 第 ' + (index + 1) + ' 段</div>'
+      + '<h3>' + esc(ch.title || '') + '</h3>'
+      + '<span class="jy-poem-period-years">' + esc(ch.years || '') + '</span>'
+      + '<p class="jy-poem-period-summary">' + esc(ch.summary || '') + '</p></div>';
+    var poems = ch.poems || [];
+    for (var pi = 0; pi < poems.length; pi++) {
+      var p = poems[pi];
+      var lines = String(p.text || '').split('\n');
+      var body = '';
+      for (var li = 0; li < lines.length; li++) body += '<div>' + esc(lines[li] || ' ') + '</div>';
+      html += '<article class="jy-poem-card">'
+        + '<div class="jy-poem-date">' + esc(p.date || '') + '</div>'
+        + '<h4 class="jy-poem-title">' + esc(p.title || '') + '</h4>'
+        + '<div class="jy-poem-text">' + body + '</div>'
+        + (p.note ? '<p class="jy-poem-note"><b>背景</b> ' + esc(p.note) + '</p>' : '')
+        + '</article>';
+    }
+    html += '<div class="jy-poem-nav">';
+    if (index > 0) html += '<button type="button" onclick="jyReaderSelect(' + (index - 1) + ')">← 上一段</button>';
+    if (index < doc.chapters.length - 1) html += '<button type="button" onclick="jyReaderSelect(' + (index + 1) + ')">下一段 →</button>';
+    html += '</div>';
     $('jy-reader-content').innerHTML = html;
     var scroll = $('jy-reader-scroll');
     if (scroll) scroll.scrollTop = 0;
