@@ -653,7 +653,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261227at"></script>
+<script src="js/i18n.js?v=20261227au"></script>
 
 
 
@@ -841,7 +841,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261227at"></script>
+<script src="js/app-core.js?v=20261227au"></script>
 
 
 
@@ -1195,7 +1195,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261227at"></script>
+<script src="js/app-disc.js?v=20261227au"></script>
 
 
 
@@ -3486,7 +3486,19 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="jy-quote">“所有模型都是错的，但有些是有用的。”<cite>乔治·博克斯（统计学家）</cite></div>
       <p>艮为山，是界，也是“时止则止，时行则行”。现代科学没有把牛顿一棍子打死：经典力学在宏观低速下仍然有效，相对论与量子力学把适用范围推进到高速、微观和强引力。范式会换，证据要留。</p>
 
-      <h3>四个入口</h3>
+      <div class="jy-qian-nav" aria-label="现代科学本宫导读">
+        <span class="jy-qian-nav-title">本宫导读</span>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyg-core').scrollIntoView({behavior:'smooth',block:'start'})">01 入口书</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyg-map').scrollIntoView({behavior:'smooth',block:'start'})">02 学科地图</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyg-timeline').scrollIntoView({behavior:'smooth',block:'start'})">03 时间线</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyg-people').scrollIntoView({behavior:'smooth',block:'start'})">04 世界人物</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyg-china').scrollIntoView({behavior:'smooth',block:'start'})">05 中国现代</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyg-risks').scrollIntoView({behavior:'smooth',block:'start'})">06 风险与规矩</button>
+      </div>
+      <p style="font-size:11.5px;color:#7A6F60;margin:0 0 6px;">读法：五本入口书 → 七大学科地图 → 现代科学时间线 → 世界与中国人物 → 风险、伦理与拓界规矩。不要从结论开始，先看问题怎么被提出。</p>
+
+      <div class="jy-part-head"><span class="jy-part-num">01</span><span class="jy-part-name">入口书</span><span class="jy-part-note">先读五本，建立现代科学的地图</span></div>
+      <h3 id="jyg-core">五本入口书</h3>
       <div class="jy-books">
         <div class="jy-book">
           <div class="jy-book-name">《狭义与广义相对论浅说》<span>爱因斯坦</span></div>
@@ -3510,13 +3522,261 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         </div>
       </div>
 
-      <h3>拓界的规矩</h3>
+      <div class="jy-part-head"><span class="jy-part-num">02</span><span class="jy-part-name">学科地图</span><span class="jy-part-note">现代科学在看什么</span></div>
+      <h3 id="jyg-map">学科地图 · 现代科学在问什么</h3>
+      <p>经典科学先把世界分成力学、天文、化学与生命；现代科学又拆得更细，又把它们连得更紧。数学是共同语言，物理、化学、天文、地球与生命科学从不同尺度追问自然，信息与复杂系统则研究组织、计算和涌现。这里不是完整的学科清单，只是一张入口地图。</p>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">数学<span>语言、结构、概率与计算</span></div>
+          <p>从抽象结构、数论、几何到概率统计、微分方程、优化与计算数学。它不靠实验发现自然定律，却给所有科学提供表达、证明与建模的语言；计算模拟成为实验与理论之外的“第三只眼”。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">物理学<span>时空、物质、能量与相互作用</span></div>
+          <p>相对论把时间、空间与引力相对化，量子力学描述微观世界的概率与不确定，量子场论、标准模型统一电磁、弱、强三种相互作用；凝聚态物理催生半导体、激光、超导与新材料。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">化学<span>分子、反应、合成与材料</span></div>
+          <p>量子化学、有机与无机合成、催化、分析化学、材料与生物化学。化学在原子和分子尺度设计药物、肥料、电池、塑料与新材料；绿色化学追问怎样少污染、少能耗。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">天文学与宇宙学<span>从太阳系到整个宇宙</span></div>
+          <p>恒星与星系演化、宇宙大爆炸、宇宙微波背景、系外行星、黑洞、暗物质与暗能量。观测窗口从可见光扩展到射电、X射线、红外、中微子与引力波；2019年事件视界望远镜拍到黑洞阴影，2022年韦布望远镜开始传回深空图像。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">地球与环境科学<span>板块、气候、生态</span></div>
+          <p>板块构造解释了大陆漂移、山脉、地震与火山；气象学、海洋学、生态学与地球系统科学研究大气、水圈、生物圈和人类活动。气候变化与生物多样性不是纯自然科学，也是政治和经济问题。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">生命科学<span>演化、遗传、发育与神经</span></div>
+          <p>达尔文演化论、孟德尔遗传学、分子生物学、基因组学、神经科学与生态学。1953年DNA双螺旋、1973年重组DNA、2003年人类基因组计划、2012年CRISPR基因编辑，改变了我们理解生命与改造生命的能力。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">信息与复杂系统<span>计算、网络、混沌、AI</span></div>
+          <p>图灵的计算理论、香农的信息论、控制论、网络科学、混沌与复杂系统、统计学习。AI 是其中一支，不是全部；复杂系统研究“整体大于部分之和”，很多生命、社会与气候现象都要这样看。</p>
+        </div>
+      </div>
+
+      <div class="jy-part-head"><span class="jy-part-num">03</span><span class="jy-part-name">现代科学长河</span><span class="jy-part-note">20世纪以来的关键转折</span></div>
+      <h3 id="jyg-timeline">现代科学长河 · 1900–2022</h3>
+      <p>现代科学不是1900年突然开始：19世纪的演化论、电磁学、热力学和微生物学已经铺路。这张时间线从量子革命讲起，把一百多年里改变世界观的发现排在一条轴上；间距仍然只是阅读顺序，不是年份比例尺。</p>
+      <div class="jy-tl-wrap">
+        <ol class="jy-tl" id="jy-modern-timeline" aria-label="现代科学时间线">
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1900</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>普朗克：量子假说</b></div><p class="jy-tl-desc">普朗克为解释黑体辐射，提出能量只能以一份一份的“量子”发射和吸收，量子论由此开端。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1905</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>爱因斯坦的“奇迹年”</b></div><p class="jy-tl-desc">光量子假说解释光电效应，布朗运动研究原子，狭义相对论打破绝对时空，E=mc² 预告质能等价。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1915</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>广义相对论：引力是时空弯曲</b></div><p class="jy-tl-desc">牛顿的超距引力被改写为质量与能量弯曲时空；1919年日食观测验证光线偏折，2015年引力波被直接探测。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1925–1927</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>量子力学建立</b></div><p class="jy-tl-desc">海森堡矩阵力学、薛定谔波动方程、玻恩的概率解释、海森堡的不确定性原理；微观世界不再是可以算尽因果的钟表。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1928</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>弗莱明发现青霉素</b></div><p class="jy-tl-desc">霉菌抑制细菌生长；1940年代提纯与量产，抗生素时代开始，许多感染不再等于死亡。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1938–1942</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>核裂变与首次链式反应</b></div><p class="jy-tl-desc">哈恩、斯特拉斯曼发现核裂变，迈特纳与弗里施给出解释；1942年费米团队实现可控链式反应，核能与核武器同时来到人间。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1953</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>DNA双螺旋</b></div><p class="jy-tl-desc">沃森、克里克利用富兰克林与高斯林的关键 X 射线衍射图像，提出DNA双螺旋结构；分子生物学进入新阶段。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1957</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>斯普特尼克1号升空</b></div><p class="jy-tl-desc">第一颗人造地球卫星由苏联发射，太空时代开始；航天、通信与冷战军备竞赛深深缠绕。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1960s</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>板块构造论成形</b></div><p class="jy-tl-desc">海底扩张、古地磁条带与地幔对流把魏格纳的大陆漂移变成可检验的板块构造：地震、火山、造山带终于有了统一解释。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1964</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>宇宙微波背景被发现</b></div><p class="jy-tl-desc">彭齐亚斯与威尔逊意外测到来自各方向的微波噪声，这是宇宙大爆炸留下的“余晖”，大爆炸模型获得关键证据。</p></div></li>
+          <li class="jy-tl-item" data-track="china"><div class="jy-tl-year">1970s</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>屠呦呦团队与青蒿素</b></div><p class="jy-tl-desc">从中医药古籍《肘后备急方》获得线索，系统筛选青蒿，分离出抗疟疗效的青蒿素；2015年获诺贝尔生理学或医学奖。</p></div></li>
+          <li class="jy-tl-item" data-track="china"><div class="jy-tl-year">1973</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>袁隆平与杂交水稻</b></div><p class="jy-tl-desc">袁隆平团队实现籼型杂交水稻三系配套，大幅提高水稻产量，为中国与世界的粮食安全提供重要技术路线。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1973</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>重组DNA技术</b></div><p class="jy-tl-desc">科恩、博耶等把不同来源的DNA片段拼接并转入细菌；基因工程诞生，胰岛素、疫苗与转基因作物成为可能。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">1991</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>万维网向公众开放</b></div><p class="jy-tl-desc">蒂姆·伯纳斯-李在CERN提出万维网，HTML、HTTP、URL让互联网从研究所走向全球；信息传播成本再次剧降。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">2003</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>人类基因组计划完成</b></div><p class="jy-tl-desc">多国合作完成人类基因组测序；生命被读成一串可分析的遗传代码，精准医学、基因检测与伦理争议随之而来。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">2012</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>希格斯玻色子与CRISPR基因编辑</b></div><p class="jy-tl-desc">大型强子对撞机宣布发现希格斯玻色子，补上标准模型的关键拼图；同年Doudna与Charpentier发表CRISPR-Cas9基因编辑，2020年获诺贝尔化学奖。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">2015</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>LIGO直接探测引力波</b></div><p class="jy-tl-desc">两个黑洞并合产生的时空涟漪到达地球，100年前广义相对论的预言被直接证实；2017年获诺贝尔物理学奖。</p></div></li>
+          <li class="jy-tl-item" data-track="china"><div class="jy-tl-year">2016</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>FAST“中国天眼”落成</b></div><p class="jy-tl-desc">500米口径球面射电望远镜在贵州落成，利用喀斯特洼地，主攻脉冲星、快速射电暴与中性氢等射电天文问题。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">2020</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>mRNA疫苗与AlphaFold2</b></div><p class="jy-tl-desc">新冠疫情期间mRNA疫苗快速研发并大规模使用；DeepMind的AlphaFold2高精度预测蛋白质折叠结构。生物学与AI加速融合。</p></div></li>
+          <li class="jy-tl-item" data-track="world"><div class="jy-tl-year">2022</div><div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div><div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>韦布望远镜与生成式AI</b></div><p class="jy-tl-desc">詹姆斯·韦布空间望远镜传回早期宇宙的红外图像；ChatGPT等生成式AI引发全球热潮，也把模型、版权、幻觉与治理问题推到眼前。</p></div></li>
+        </ol>
+      </div>
+      <div class="jy-note">这张现代科学时间线不是“发现排行榜”，而是几条主线的交汇：相对论与量子改写时空和物质，DNA与基因编辑改写生命，板块构造与宇宙学扩展尺度，互联网与AI改写知识生产。它们同时也在制造新的伦理与政治问题。</div>
+
+      <div class="jy-part-head"><span class="jy-part-num">04</span><span class="jy-part-name">现代科学名人堂</span><span class="jy-part-note">十位 · 不是排名</span></div>
+      <h3 id="jyg-people">现代科学名人堂 · 十位</h3>
+      <p>从放射性到量子、从大陆漂移到DNA、从可计算世界到信息时代：看他们怎样提出新问题，也看他们和错误、争议、时代局限的关系。</p>
+      <div class="jy-people">
+        <div class="jy-person">
+          <div class="jy-person-name">玛丽·居里 <span>1867–1934</span></div>
+          <div class="jy-person-role">波兰裔法国物理学家、化学家 · 放射性研究先驱</div>
+          <p><b>生平：</b>生于华沙，后赴巴黎求学；与皮埃尔·居里研究放射性，发现钋和镭。1903年物理学奖、1911年化学奖，是首位两获诺贝尔奖的人；一战时组织移动X光车救护伤员；长期受辐射伤害，死于再生障碍性贫血。</p>
+          <p><b>思想／方法：</b>以艰苦提纯和精密测量，从沥青铀矿中分离出极微量的新元素；提出放射性是原子本身的现象，为核物理开路。她也是一位女性科学家的开路者。</p>
+          <p><b>著作：</b>《放射性通论》《放射性论》等。</p>
+          <p><b>给今天：</b>真正的突破常来自重复、枯燥、危险的实验；科学也需要公平的机会。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">爱因斯坦 <span>1879–1955</span></div>
+          <div class="jy-person-role">理论物理学家 · 相对论与量子论奠基者之一</div>
+          <p><b>生平：</b>生于德国乌尔姆，1900年毕业于苏黎世联邦理工；在伯尔尼专利局工作期间发表1905年四篇论文。1915年完成广义相对论；1933年因纳粹迫害移居美国，任教普林斯顿。1921年获诺贝尔物理学奖（光电效应）。</p>
+          <p><b>思想／方法：</b>不靠实验室，而靠思想实验、数学与物理直觉：光速不变、相对性原理、等效原理、质能关系。他不断追问时间、空间、光与引力的本质，也曾怀疑量子力学的完备性。</p>
+          <p><b>著作：</b>《狭义与广义相对论浅说》《相对论的意义》《我的世界观》等。</p>
+          <p><b>给今天：</b>别把“常识”当成最终证据；但要敢推翻自己，接受实验的裁判。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">尼尔斯·玻尔 <span>1885–1962</span></div>
+          <div class="jy-person-role">丹麦物理学家 · 量子力学哥本哈根学派领袖</div>
+          <p><b>生平：</b>生于哥本哈根，1911年获博士学位；1913年提出氢原子量子模型；1922年获诺贝尔物理学奖；创办理论物理研究所，吸引海森堡、泡利、狄拉克等年轻学者，成为量子力学的中心。</p>
+          <p><b>思想／方法：</b>量子化轨道与能级跃迁、对应原理、互补原理；强调测量仪器和经典语言对描述量子现象的必要性。与爱因斯坦关于“上帝掷不掷骰子”的争论，是科学史上最著名的对话之一。</p>
+          <p><b>著作：</b>《原子理论与自然界的描述》《论原子和分子的构造》等。</p>
+          <p><b>给今天：</b>敢于说“问题提错了”；不同现象可能互补，不是非黑即白。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">维尔纳·海森堡 <span>1901–1976</span></div>
+          <div class="jy-person-role">德国物理学家 · 矩阵力学与不确定性原理</div>
+          <p><b>生平：</b>生于维尔茨堡，师从索末菲；1925年提出矩阵力学，1927年提出不确定性原理；1932年获诺贝尔物理学奖。二战期间留在德国，参与核研究，这段经历至今有争议。</p>
+          <p><b>思想／方法：</b>物理量应是可观测的矩阵关系；测量位置与动量、时间与能量不能同时任意精确。量子跃迁不是连续的轨道，而是概率幅的变化。</p>
+          <p><b>著作：</b>《量子论的物理原则》《物理学与哲学》等。</p>
+          <p><b>给今天：</b>承认“不知道”与不确定，不等于停止思考，而是换一种更诚实的描述。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">埃德温·哈勃 <span>1889–1953</span></div>
+          <div class="jy-person-role">美国天文学家 · 观测宇宙学的奠基者</div>
+          <p><b>生平：</b>生于密苏里，曾在牛津学法律，后转向天文学，在芝加哥大学耶基斯天文台和威尔逊山天文台工作。1920年代用造父变星测距，证明仙女座星云在银河系之外；1929年发表哈勃定律。</p>
+          <p><b>思想／方法：</b>用观测而非猜测测量宇宙：星系越远，退行速度越大，宇宙在膨胀；这为勒梅特、伽莫夫等人的大爆炸理论提供了关键观测基础。</p>
+          <p><b>著作：</b>《星云世界》《宇宙的观测》等。</p>
+          <p><b>给今天：</b>要敢于修正“宇宙只有银河系”的旧边界；尺度一变，世界观就变。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">阿尔弗雷德·魏格纳 <span>1880–1930</span></div>
+          <div class="jy-person-role">德国气象学家、地球物理学家 · 大陆漂移说提出者</div>
+          <p><b>生平：</b>德国格陵兰探险家与气象学家；1912年提出大陆漂移假说，1915年出版《大陆与海洋的起源》；当时因缺少驱动力机制被强烈质疑，1930年格陵兰冰原考察中遇难。</p>
+          <p><b>思想／方法：</b>从海岸线拼合、化石分布、岩层与冰川证据出发，推断非洲与南美曾连在一起。证据和机制缺一不可；1960年代板块构造说最终为他的直觉提供机制。</p>
+          <p><b>著作：</b>《大陆与海洋的起源》《气象学教程》。</p>
+          <p><b>给今天：</b>提出新想法，也要准备被别人质疑。被拒绝不自动说明你对，但证据累积会说话。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">芭芭拉·麦克林托克 <span>1902–1992</span></div>
+          <div class="jy-person-role">美国细胞遗传学家 · 转座子发现者</div>
+          <p><b>生平：</b>生于康涅狄格，在康奈尔大学研究玉米遗传；1940–50年代发现玉米基因可在染色体上“跳跃”，长期不被理解，直到分子生物学时代才被证实；1983年获诺贝尔生理学或医学奖。</p>
+          <p><b>思想／方法：</b>用玉米杂交、显微镜观察与数十年追踪，证明基因组不是静止的积木，转座子会移动并影响基因表达；她强调“与材料对话”的长期观察。</p>
+          <p><b>著作：</b>《玉米的转座元件》及相关论文、实验记录。</p>
+          <p><b>给今天：</b>冷板凳上也可能有真问题；不要因为没人相信就放弃诚实的数据。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">艾伦·图灵 <span>1912–1954</span></div>
+          <div class="jy-person-role">英国数学家、逻辑学家 · 计算机科学与人工智能先驱</div>
+          <p><b>生平：</b>生于伦敦，1936年提出图灵机模型，定义“可计算”；二战期间在布莱切利园破译德军密码，研制机电设备，极大帮助反法西斯战争；1950年提出模仿游戏（图灵测试）；因同性恋遭英国法律迫害，1954年去世，2009/2013年获政府道歉与赦免。</p>
+          <p><b>思想／方法：</b>把“计算”抽象为符号在纸带上的操作，证明有些问题不可判定；把“机器能思考吗？”变成可讨论的行为测试。计算机、AI 与理论计算机科学都源于他。</p>
+          <p><b>著作：</b>《论可计算数及其在判定问题上的应用》《计算机器与智能》《形态发生的化学基础》等。</p>
+          <p><b>给今天：</b>用清晰的定义代替空泛的口号；“能不能做到”之前，先问“你说的智能是什么”。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">克劳德·香农 <span>1916–2001</span></div>
+          <div class="jy-person-role">美国数学家、工程师 · 信息论之父</div>
+          <p><b>生平：</b>生于密歇根，1948年发表《通信的数学理论》，把信息量化为“比特”；战时研究密码与火控，后在贝尔实验室、MIT 工作；他让信息、噪声、信道容量成为可计算的工程概念。</p>
+          <p><b>思想／方法：</b>用概率来测信息，用熵描述不确定性，用信道容量给出可靠传输的极限；将通信从经验技术变成数学理论。</p>
+          <p><b>著作：</b>《通信的数学理论》《保密系统的通信理论》等。</p>
+          <p><b>给今天：</b>“信息”不是感觉，是可以量化的；面对信息爆炸，问什么被压缩、什么被丢掉。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">蕾切尔·卡森 <span>1907–1964</span></div>
+          <div class="jy-person-role">美国海洋生物学家、环境科学作家 · 现代环保运动先驱</div>
+          <p><b>生平：</b>生于宾夕法尼亚，1930年代在渔业部门工作；《我们周围的海洋》成为畅销科普书；1962年出版《寂静的春天》，揭露DDT等农药对鸟类与生态的连锁伤害；遭化工行业攻击，1964年因乳腺癌去世。</p>
+          <p><b>思想／方法：</b>用生态学证据与公共写作证明：单个“害虫”问题牵动食物链、水源与整个生态系统。她让科学进入公共政策，促成了现代环境法规与联合国环境会议。</p>
+          <p><b>著作：</b>《寂静的春天》《我们周围的海洋》《海的边缘》等。</p>
+          <p><b>给今天：</b>科学家的责任不仅在实验室；谁能把复杂证据讲给公众听，谁就可能改变政策。</p>
+        </div>
+      </div>
+      <div class="jy-note">十位只是一个入口。现代科学还包括DNA结构的发现者沃森、克里克与关键X射线图像提供者罗莎琳德·富兰克林，量子电动力学的费曼，遗传工程的博耶与科恩，引力波团队的上千人，以及数不清的技术员、护士、观测者与无名的实验者。</div>
+
+      <div class="jy-part-head"><span class="jy-part-num">05</span><span class="jy-part-name">中国现代科学</span><span class="jy-part-note">八位 · 不封闭的名单</span></div>
+      <h3 id="jyg-china">中国现代科学 · 八位</h3>
+      <p>从20世纪初到当代，中国现代科学在战争、封锁、贫困与追赶中展开。下面八位只是入口；他们的贡献不能脱离团队、国家投入与时代代价，也不能被简单神化。</p>
+      <div class="jy-people">
+        <div class="jy-person">
+          <div class="jy-person-name">李四光 <span>1889–1971</span></div>
+          <div class="jy-person-role">地质学家 · 中国地质力学与地质事业奠基人</div>
+          <p><b>生平：</b>湖北黄冈人，早年留学日本、英国，曾任北京大学教授、地质部部长、中国地质科学院首任院长。他把地质力学系统化，研究中国构造体系与石油地质。</p>
+          <p><b>思想／方法：</b>把地壳当作受力变形的整体，提出构造体系与地质力学方法；重视实地调查与区域地质图，为国家能源与矿产资源勘探提供基础。</p>
+          <p><b>著作：</b>《地质力学概论》《中国地质学》等。</p>
+          <p><b>给今天：</b>在地图上找油、找矿，先要把大地当成有历史、有构造的活体。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">华罗庚 <span>1910–1985</span></div>
+          <div class="jy-person-role">数学家 · 中国现代数论与数学普及的开拓者</div>
+          <p><b>生平：</b>江苏金坛人，少年时因贫困辍学，自学数学被熊庆来发现，进入清华；后赴剑桥大学研究，1950年回国。曾任中国科学院数学研究所所长、中国科学技术大学副校长。</p>
+          <p><b>思想／方法：</b>在解析数论、矩阵几何、典型群等领域有重要贡献；开创“华氏定理”等；大力推广统筹法与优选法，把数学带进工厂、农村与日常生活。</p>
+          <p><b>著作：</b>《数论导引》《堆垒素数论》《统筹方法平话》《优选法平话》。</p>
+          <p><b>给今天：</b>数学不是少数人的游戏；能否把复杂问题讲给普通人听，也是科学的一部分。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">钱学森 <span>1911–2009</span></div>
+          <div class="jy-person-role">空气动力学家、系统工程学家 · 中国航天事业奠基人</div>
+          <p><b>生平：</b>生于上海，1935年赴美，在麻省理工、加州理工学习，师从冯·卡门；1955年冲破阻挠回国。长期领导中国导弹与航天工程，参与“两弹一星”事业，倡导系统工程与工程控制论。</p>
+          <p><b>思想／方法：</b>把空气动力学、火箭技术与大规模系统工程结合；重视总体设计、组织管理与人才培养，是中国航天从仿制走向自主的重要设计者。</p>
+          <p><b>著作：</b>《工程控制论》《物理力学讲义》《星际航行概论》等。</p>
+          <p><b>给今天：</b>大工程不只靠一个公式，而靠成千上万人的协同；科学家也能成为组织者。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">杨振宁 <span>1922–</span></div>
+          <div class="jy-person-role">理论物理学家 · 杨—米尔斯规范场论与宇称不守恒</div>
+          <p><b>生平：</b>安徽合肥人，1945年公费留美，1948年获芝加哥大学博士；1954年与米尔斯提出非阿贝尔规范场论，1956年与李政道提出宇称不守恒；1957年同获诺贝尔物理学奖。后长期任教石溪，2003年回清华定居。</p>
+          <p><b>思想／方法：</b>杨—米尔斯规范场成为粒子物理标准模型的骨架；他重视数学与物理的深层结构，晚年推动清华高等研究院与中国基础研究。</p>
+          <p><b>著作：</b>《杨振宁论文选》《物理学中的对称原理》等。</p>
+          <p><b>给今天：</b>基础科学的突破可能要等几十年；对“暂时没用”的好奇心要有耐心。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">邓稼先 <span>1924–1986</span></div>
+          <div class="jy-person-role">核物理学家 · 中国核武器事业的开拓者</div>
+          <p><b>生平：</b>安徽怀宁人，西南联大毕业，留美获普渡大学博士；1950年回国，1958年起隐姓埋名，长期在西北核试验基地工作，主持原子弹与氢弹的理论设计，被追授“两弹一星”功勋奖章。</p>
+          <p><b>思想／方法：</b>在极端困难与保密条件下，组织理论计算、实验与工程团队，用有限的计算机与手算完成关键计算。长期受辐射伤害，1986年病逝。</p>
+          <p><b>著作：</b>核武器理论设计相关内部文献、论文（多未公开发表）。</p>
+          <p><b>给今天：</b>科学的价值不只在论文上的名字；还有许多无名者的奉献，也有核武器带来的深重伦理问题。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">袁隆平 <span>1930–2021</span></div>
+          <div class="jy-person-role">农学家 · 杂交水稻研究的开创者</div>
+          <p><b>生平：</b>生于北平，1953年毕业于西南农学院，长期在湖南从事育种；1973年实现籼型杂交水稻三系配套，大幅提高单产，被尊称“杂交水稻之父”。晚年推动海水稻、耐盐碱水稻研究。</p>
+          <p><b>思想／方法：</b>把田间试验、遗传理论与长期气候条件结合；在“野生稻雄性不育株”等关键材料上反复寻找，证明杂交优势可用于水稻。</p>
+          <p><b>著作：</b>《杂交水稻学》《中国杂交水稻的发展》等。</p>
+          <p><b>给今天：</b>农业科学在泥水里；一株稻穗，也可以关系十几亿人的饭碗。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">屠呦呦 <span>1930–</span></div>
+          <div class="jy-person-role">药物化学家 · 青蒿素发现者之一</div>
+          <p><b>生平：</b>浙江宁波人，1955年毕业于北京医学院药学系，进入中医研究院；1970年代领导抗疟药研究，从东晋葛洪《肘后备急方》中得到低温提取的启发，分离出有效成分青蒿素。2015年获诺贝尔生理学或医学奖。</p>
+          <p><b>思想／方法：</b>从古籍、民间用药与实验筛选间往返，改进提取工艺；不迷信古书，也不盲目排斥传统。青蒿素联合疗法（ACT）成为全球抗疟一线方案，拯救了大量生命。</p>
+          <p><b>著作：</b>《中药炮制经验集成》《青蒿及青蒿素类药物》及抗疟研究论文。</p>
+          <p><b>给今天：</b>传统文献可以是线索，但必须用现代实验检验；“偶然发现”背后是成千次筛选。</p>
+        </div>
+        <div class="jy-person">
+          <div class="jy-person-name">王选 <span>1937–2006</span></div>
+          <div class="jy-person-role">计算机科学家 · 汉字激光照排系统的开拓者</div>
+          <p><b>生平：</b>生于上海，祖籍江苏无锡，毕业于北京大学数学系；1970年代投身汉字信息处理，主持研发汉字激光照排系统，使中国印刷业告别铅与火、走向光与电，被誉为“当代毕昇”；后参与创办方正集团。</p>
+          <p><b>思想／方法：</b>把汉字字形压缩、存储与高速还原的数学问题工程化，跨越硬件、算法与产业；在中文信息处理落后时选择直接跳过第二代、第三代照排，瞄准第四代激光照排。</p>
+          <p><b>著作：</b>《汉字信息处理技术》等。</p>
+          <p><b>给今天：</b>技术自主不是封闭；能在中文环境中把基础研究变成可用系统，就是创新。</p>
+        </div>
+      </div>
+      <div class="jy-note">还可延伸：南仁东与FAST、潘建伟与量子通信、于敏与氢弹理论、黄旭华与核潜艇、陈景润的数论、施一公的结构生物学等。科学史不是“完人榜”，每一代都有局限与被遮蔽的人。</div>
+
+      <div class="jy-part-head"><span class="jy-part-num">06</span><span class="jy-part-name">双刃剑与拓界规矩</span><span class="jy-part-note">能力越大，越要问边界</span></div>
+      <h3 id="jyg-risks">现代科学的风险与伦理 · 光也会投下影子</h3>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">核能 · 从实验室到原子弹<span>1945年以后</span></div>
+          <p>同一种核物理既能造核电站与放疗设备，也造出广岛、长崎的原子弹；冷战核威慑、切尔诺贝利（1986）与福岛（2011）事故提醒我们：技术安全需要独立监管、透明信息与国际约束。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">气候与环境 · 后果可以很远<span>全球尺度</span></div>
+          <p>化石燃料排放让大气CO₂浓度上升，气候变暖、海平面上升与极端天气加剧；臭氧层空洞曾靠《蒙特利尔议定书》（1987）得到控制。科学能诊断，但减排与分配是政治选择。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">生命伦理 · 能改不等于该改<span>基因编辑时代</span></div>
+          <p>基因编辑可用于治疗遗传病，也可能用于“设计婴儿”、优生学与基因歧视；生殖系编辑尤其有不可逆风险。中国2018年“基因编辑婴儿”事件被依法追责。基因隐私、知情同意与公平可及都需要治理。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">信息与AI · 不是中立的魔法<span>算法权力</span></div>
+          <p>AI 可以帮助诊断、翻译、科研，也可能生成假新闻与深度伪造、放大偏见、侵犯隐私、被用于监控与自主武器；算法由数据与目标函数塑造，也会重塑劳动与权力。它不是“觉醒的神”，更不是天然公平。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">科学自身也会出错<span>可重复性、利益冲突</span></div>
+          <p>心理学、癌症生物学、医学试验都出现过可重复性危机；p值滥用、发表偏倚、论文工厂、行业资助与名利竞争都会扭曲证据。科学的力量不在“科学家永远正确”，而在有机制纠错。</p>
+        </div>
+      </div>
+
+      <h3 id="jyg-rules">拓界的规矩</h3>
       <ul class="jy-list">
         <li><b>先找边界：</b>问旧理论在哪些条件下有效，在哪里失灵；“推翻”之前先确认适用条件。</li>
         <li><b>分清四件事：</b>科学理论、工程技术、商业产品、营销话术。AI 是工具与工程，不是“已经觉醒的神”。</li>
         <li><b>读来源：</b>优先读论文、综述、可靠的科学史与科学家自述；对“量子能量”“AI 末日”这类爆款词保持追问。</li>
         <li><b>在不确定里求真：</b>给自己保留校准的余地，不因为一个新词就交出判断力。</li>
+        <li><b>追问后果：</b>这项技术让谁受益、谁承担风险、谁有权决定？把“能不能”与“该不该”一起问。</li>
       </ul>
+
       <div class="jy-note">乾6是立柱，艮8是开门。门外的路不是玄学：量子力学不是“心想事成”，AI 也不是“全知”；真正的拓界，是知道旧边界在哪里，再拿证据去探新边界。</div>
     </section>
 
@@ -3729,7 +3989,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261227at"></script>
+<script src="js/patch-lunar-umd.js?v=20261227au"></script>
 
 
 
@@ -3776,25 +4036,25 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261227at"></script>
-<script src="js/bazi-core.js?v=20261227at"></script>
-<script src="js/bazi-children-v3.js?v=20261227at"></script><script src="js/bazi-time-dimension.js?v=20261227at"></script>
+      <script src="js/archive-store.js?v=20261227au"></script>
+<script src="js/bazi-core.js?v=20261227au"></script>
+<script src="js/bazi-children-v3.js?v=20261227au"></script><script src="js/bazi-time-dimension.js?v=20261227au"></script>
 
-<script src="js/bazi-init.js?v=20261227at"></script>
+<script src="js/bazi-init.js?v=20261227au"></script>
 
-<script src="js/bazi-shehui.js?v=20261227at"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261227au"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261227at"></script>
-<script src="js/app-init.js?v=20261227at"></script>
-<script src="js/ziwei-engine.js?v=20261227at"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261227at"></script>
-<script src="js/ziwei-life-db.js?v=20261227at"></script>
-<script src="js/ziwei-ui.js?v=20261227at"></script>
-<script src="js/jiaoyang-reader.js?v=20261227at"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261227au"></script>
+<script src="js/app-init.js?v=20261227au"></script>
+<script src="js/ziwei-engine.js?v=20261227au"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261227au"></script>
+<script src="js/ziwei-life-db.js?v=20261227au"></script>
+<script src="js/ziwei-ui.js?v=20261227au"></script>
+<script src="js/jiaoyang-reader.js?v=20261227au"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
