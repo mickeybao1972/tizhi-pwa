@@ -370,6 +370,63 @@
     if (e.target && e.target.id === 'jy-reader-chapter') renderChapter(parseInt(e.target.value, 10) || 0);
   });
 
+  // ── 九宫单页阅读模式：点一宫，只显示这一宫 ──
+  var JY_PALACES = [
+    { id: 'jy-north', label: '坎1 · 道教' },
+    { id: 'jy-kun', label: '坤2 · 西医' },
+    { id: 'jy-east', label: '震3 · 儒教' },
+    { id: 'jy-xun', label: '巽4 · 人文' },
+    { id: 'jy-center', label: '中5 · 中治' },
+    { id: 'jy-qian', label: '乾6 · 经典科学' },
+    { id: 'jy-west', label: '兑7 · 基督教' },
+    { id: 'jy-gen', label: '艮8 · 现代科学' },
+    { id: 'jy-south', label: '离9 · 大乘佛教' }
+  ];
+
+  function jyShowPalace(id) {
+    var page = $('p-jiaoyang');
+    if (!page) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    var sections = page.querySelectorAll('.jy-wrap > section.jy-sec');
+    for (var i = 0; i < sections.length; i++) sections[i].classList.remove('jy-palace-active');
+    target.classList.add('jy-palace-active');
+    page.classList.add('jy-palace-mode');
+    var info = null;
+    for (var k = 0; k < JY_PALACES.length; k++) if (JY_PALACES[k].id === id) { info = JY_PALACES[k]; break; }
+    var here = $('jy-palace-here');
+    if (here) here.textContent = info ? info.label : '';
+    window.scrollTo(0, 0);
+  }
+
+  function jyShowOverview(skipScroll) {
+    var page = $('p-jiaoyang');
+    if (!page) return;
+    page.classList.remove('jy-palace-mode');
+    var sections = page.querySelectorAll('.jy-wrap > section.jy-palace-active');
+    for (var i = 0; i < sections.length; i++) sections[i].classList.remove('jy-palace-active');
+    var here = $('jy-palace-here');
+    if (here) here.textContent = '';
+    if (skipScroll !== false) window.scrollTo(0, 0);
+  }
+
+  function jyPalaceStep(delta) {
+    var page = $('p-jiaoyang');
+    if (!page || !page.classList.contains('jy-palace-mode')) return;
+    var idx = -1;
+    for (var i = 0; i < JY_PALACES.length; i++) {
+      var el = document.getElementById(JY_PALACES[i].id);
+      if (el && el.classList.contains('jy-palace-active')) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var next = (idx + (delta < 0 ? -1 : 1) + JY_PALACES.length) % JY_PALACES.length;
+    jyShowPalace(JY_PALACES[next].id);
+  }
+
+  global.jyShowPalace = jyShowPalace;
+  global.jyShowOverview = jyShowOverview;
+  global.jyPalaceStep = jyPalaceStep;
+
   global.openJyReader = openJyReader;
   global.closeJyReader = closeJyReader;
   global.JY_READER_BOOKS = BOOKS;

@@ -653,7 +653,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261227o"></script>
+<script src="js/i18n.js?v=20261227p"></script>
 
 
 
@@ -841,7 +841,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261227o"></script>
+<script src="js/app-core.js?v=20261227p"></script>
 
 
 
@@ -1195,7 +1195,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261227o"></script>
+<script src="js/app-disc.js?v=20261227p"></script>
 
 
 
@@ -1595,6 +1595,13 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
+    <div class="jy-palace-bar" id="jy-palace-bar" aria-label="宫位阅读导航">
+      <button type="button" class="jy-palace-btn jy-palace-back" onclick="jyShowOverview()">← 返回九宫</button>
+      <span class="jy-palace-here" id="jy-palace-here"></span>
+      <button type="button" class="jy-palace-btn" onclick="jyPalaceStep(-1)">← 上一宫</button>
+      <button type="button" class="jy-palace-btn" onclick="jyPalaceStep(1)">下一宫 →</button>
+    </div>
+
     <div class="jy-hero">
       <div class="jy-kicker">修 身 · 明 理 · 担 当</div>
       <h1>教养篇</h1>
@@ -1603,35 +1610,35 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
     </div>
 
     <div class="jy-map" aria-label="九宫教养总览">
-      <button type="button" class="jy-tile jy-southeast" onclick="var e=document.getElementById('jy-xun');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+      <button type="button" class="jy-tile jy-southeast" onclick="jyShowPalace('jy-xun')">
         <span class="jy-dir">巽4 · 东南 · 木 · 求美</span><span class="jy-nm">人文</span><small>文学 · 历史 · 哲学<br>音乐 · 绘画 · 艺术</small>
       </button>
-      <button type="button" class="jy-tile jy-south" onclick="var e=document.getElementById('jy-south');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+      <button type="button" class="jy-tile jy-south" onclick="jyShowPalace('jy-south')">
         <span class="jy-dir">离9 · 南 · 火 · 慈悲</span><span class="jy-nm">大乘佛教</span><small>心经 · 金刚经 · 地藏经<br>楞严经 · 六祖坛经</small>
       </button>
-      <button type="button" class="jy-tile jy-southwest" onclick="var e=document.getElementById('jy-kun');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+      <button type="button" class="jy-tile jy-southwest" onclick="jyShowPalace('jy-kun')">
         <span class="jy-dir">坤2 · 西南 · 土 · 求生</span><span class="jy-nm">西医</span><small>现代医学 · 临床<br>循证 · 公共卫生</small>
       </button>
-      <button type="button" class="jy-tile jy-east" onclick="var e=document.getElementById('jy-east');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+      <button type="button" class="jy-tile jy-east" onclick="jyShowPalace('jy-east')">
         <span class="jy-dir">震3 · 东 · 木 · 仁礼</span><span class="jy-nm">儒教</span><small>四书五经<br>修身入世</small>
       </button>
-      <button type="button" class="jy-tile jy-center" onclick="var e=document.getElementById('jy-center');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+      <button type="button" class="jy-tile jy-center" onclick="jyShowPalace('jy-center')">
         <span class="jy-dir">中5 · 黄 · 土 · 中治</span><span class="jy-nm">中治 · 经世</span><small>治心 · 治业 · 利他<br>四教安心 · 科学立业</small>
       </button>
-      <button type="button" class="jy-tile jy-west" onclick="var e=document.getElementById('jy-west');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+      <button type="button" class="jy-tile jy-west" onclick="jyShowPalace('jy-west')">
         <span class="jy-dir">兑7 · 西 · 金 · 信望爱</span><span class="jy-nm">基督教</span><small>圣经<br>信 · 望 · 爱</small>
       </button>
-      <button type="button" class="jy-tile jy-northeast" onclick="var e=document.getElementById('jy-gen');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+      <button type="button" class="jy-tile jy-northeast" onclick="jyShowPalace('jy-gen')">
         <span class="jy-dir">艮8 · 东北 · 土 · 拓界</span><span class="jy-nm">现代科学</span><small>量子 · 相对论 · AI<br>复杂系统 · 新范式</small>
       </button>
-      <button type="button" class="jy-tile jy-north" onclick="var e=document.getElementById('jy-north');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+      <button type="button" class="jy-tile jy-north" onclick="jyShowPalace('jy-north')">
         <span class="jy-dir">坎1 · 北 · 水 · 自然</span><span class="jy-nm">道教</span><small>道德经 · 自然<br>清静 · 养生</small>
       </button>
-      <button type="button" class="jy-tile jy-northwest" onclick="var e=document.getElementById('jy-qian');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+      <button type="button" class="jy-tile jy-northwest" onclick="jyShowPalace('jy-qian')">
         <span class="jy-dir">乾6 · 西北 · 金 · 求真</span><span class="jy-nm">经典科学</span><small>数学 · 牛顿<br>实验 · 经典物理</small>
       </button>
     </div>
-    <div class="jy-map-note">后天八卦配洛书：戴九履一，左三右七，二四为肩，六八为足，五居中央。<br>点一宫进入；九宫是阅读地图，不是严格学科分类。<br><button type="button" class="jy-textbook-jump" onclick="var e=document.getElementById('jy-textbook');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">📚 从熟悉的课本读起 →</button></div>
+    <div class="jy-map-note">后天八卦配洛书：戴九履一，左三右七，二四为肩，六八为足，五居中央。<br>点一宫进入独立阅读；顶部可返回九宫。九宫是阅读地图，不是严格学科分类。<br><button type="button" class="jy-textbook-jump" onclick="var e=document.getElementById('jy-textbook');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">📚 从熟悉的课本读起 →</button></div>
 
     <div class="jy-thesis">
       <b>九宫总纲：</b>四教是心的方向（儒、释、道、耶），四学是到达彼岸的工具和方法（经典科学、现代科学、人文、西医）；<b>中五中治：管好当下的自己，以四教治心，以科学治业，以利他经世。</b>
@@ -2761,7 +2768,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261227o"></script>
+<script src="js/patch-lunar-umd.js?v=20261227p"></script>
 
 
 
@@ -2808,25 +2815,25 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261227o"></script>
-<script src="js/bazi-core.js?v=20261227o"></script>
-<script src="js/bazi-children-v3.js?v=20261227o"></script><script src="js/bazi-time-dimension.js?v=20261227o"></script>
+      <script src="js/archive-store.js?v=20261227p"></script>
+<script src="js/bazi-core.js?v=20261227p"></script>
+<script src="js/bazi-children-v3.js?v=20261227p"></script><script src="js/bazi-time-dimension.js?v=20261227p"></script>
 
-<script src="js/bazi-init.js?v=20261227o"></script>
+<script src="js/bazi-init.js?v=20261227p"></script>
 
-<script src="js/bazi-shehui.js?v=20261227o"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261227p"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261227o"></script>
-<script src="js/app-init.js?v=20261227o"></script>
-<script src="js/ziwei-engine.js?v=20261227o"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261227o"></script>
-<script src="js/ziwei-life-db.js?v=20261227o"></script>
-<script src="js/ziwei-ui.js?v=20261227o"></script>
-<script src="js/jiaoyang-reader.js?v=20261227o"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261227p"></script>
+<script src="js/app-init.js?v=20261227p"></script>
+<script src="js/ziwei-engine.js?v=20261227p"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261227p"></script>
+<script src="js/ziwei-life-db.js?v=20261227p"></script>
+<script src="js/ziwei-ui.js?v=20261227p"></script>
+<script src="js/jiaoyang-reader.js?v=20261227p"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -3654,6 +3661,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 @media(max-width:720px){.jy-first-grid{grid-template-columns:1fr;}}
 @media(max-width:560px){.jy-first-title{font-size:17px;}.jy-first-orig{font-size:13.5px;line-height:1.8;}.jy-first-plain{font-size:11px;}}
 
+/* 教养篇 · 九宫单页阅读模式 */
+#p-jiaoyang.jy-palace-mode .jy-wrap > *{display:none !important;}
+#p-jiaoyang.jy-palace-mode .jy-wrap > .backbar{display:flex !important;}
+#p-jiaoyang.jy-palace-mode .jy-wrap > .jy-palace-bar{display:flex !important;}
+#p-jiaoyang.jy-palace-mode .jy-wrap > section.jy-sec.jy-palace-active{display:block !important;}
+.jy-palace-bar{display:none;align-items:center;flex-wrap:wrap;gap:7px;margin:2px auto 12px;padding:7px 10px;border:1px solid rgba(180,136,77,.28);border-radius:12px;background:rgba(255,250,240,.84);}
+.jy-palace-btn{border:1px solid rgba(180,136,77,.32);background:rgba(255,255,255,.7);color:#7A4B16;font-family:inherit;font-size:12px;padding:5px 10px;border-radius:9px;cursor:pointer;line-height:1.5;white-space:nowrap;}
+.jy-palace-btn:hover{background:#8B5A2B;color:#fff;border-color:#8B5A2B;}
+.jy-palace-here{flex:1;min-width:120px;text-align:center;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;font-weight:700;color:#5D2E0A;letter-spacing:.5px;}
+@media(max-width:560px){
+  .jy-palace-bar{gap:5px;padding:6px 7px;}
+  .jy-palace-btn{font-size:11px;padding:4px 7px;}
+  .jy-palace-here{font-size:13px;min-width:100px;}
+}
 /* 教养篇：书名即阅读入口（不再单独显示阅读按钮） */
 .jy-title-link{cursor:pointer;border-radius:4px;color:inherit;transition:color .15s,background .15s;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(180,136,77,.55);text-underline-offset:3px;}
 .jy-title-link:hover,.jy-title-link:focus{color:#A64B1A;background:rgba(180,136,77,.12);text-decoration:underline;text-decoration-style:solid;text-underline-offset:3px;outline:none;}
