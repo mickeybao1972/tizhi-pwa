@@ -653,7 +653,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261227am"></script>
+<script src="js/i18n.js?v=20261227an"></script>
 
 
 
@@ -841,7 +841,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261227am"></script>
+<script src="js/app-core.js?v=20261227an"></script>
 
 
 
@@ -1195,7 +1195,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261227am"></script>
+<script src="js/app-disc.js?v=20261227an"></script>
 
 
 
@@ -2890,12 +2890,17 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <p>把两套传统放在同一根时间轴上对照：它们各有自己的问题、方法和节奏。下面按年代从早到晚排列；条目的间距是阅读顺序，不是按年份比例的坐标轴。</p>
       <div class="jy-tl-wrap">
         <div class="jy-tl-controls" role="group" aria-label="科学时间轴筛选">
-          <button type="button" class="jy-tl-btn active" data-jy-track="all" aria-pressed="true" onclick="jyScienceTimeline('all')">全部 · 21</button>
-          <button type="button" class="jy-tl-btn" data-jy-track="world" aria-pressed="false" onclick="jyScienceTimeline('world')">世界 · 12</button>
+          <button type="button" class="jy-tl-btn active" data-jy-track="all" aria-pressed="true" onclick="jyScienceTimeline('all')">全部 · 27</button>
+          <button type="button" class="jy-tl-btn" data-jy-track="world" aria-pressed="false" onclick="jyScienceTimeline('world')">世界 · 18</button>
           <button type="button" class="jy-tl-btn" data-jy-track="china" aria-pressed="false" onclick="jyScienceTimeline('china')">中国 · 9</button>
-          <span class="jy-tl-count" id="jy-tl-count" aria-live="polite">显示 21 个节点</span>
+          <span class="jy-tl-count" id="jy-tl-count" aria-live="polite">显示 27 个节点</span>
         </div>
         <ol class="jy-tl" id="jy-science-timeline">
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">约前1万年</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>第一次农业革命</b></div><p class="jy-tl-desc">小麦、稻米、玉米被驯化，牲畜入栏、灌溉与定居出现；人口从数百万开始增长。这是观察与经验选择的胜利，不是近代科学。</p></div>
+          </li>
           <li class="jy-tl-item" data-track="world">
             <div class="jy-tl-year">前3000–前600</div>
             <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
@@ -2992,6 +2997,16 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
             <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>牛顿《自然哲学的数学原理》</b></div><p class="jy-tl-desc">三条运动定律与万有引力，把天上和地上的运动统一；微积分与莱布尼茨各自独立发明。</p></div>
           </li>
           <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1700–1850</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>近代农业革命</b></div><p class="jy-tl-desc">轮作、豆科固氮、厩肥、良种、农具与圈地提高了土地产出，也把劳动力推向城市。科学开始更系统地介入农业。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1760–1840</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>第一次工业革命</b></div><p class="jy-tl-desc">棉纺织机械、蒸汽机、焦炭炼铁、铁路。机器替代人力与畜力，工厂和城市化出现；1800年世界人口约10亿，仍处在工业革命前夜的低生产水平。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
             <div class="jy-tl-year">1789</div>
             <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
             <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>拉瓦锡《化学基础论》</b></div><p class="jy-tl-desc">质量守恒、氧、元素表与化学命名；把精密天平带进化学，建立定量化学。</p></div>
@@ -3000,6 +3015,22 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
             <div class="jy-tl-year">1831</div>
             <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
             <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>法拉第：发现电磁感应</b></div><p class="jy-tl-desc">实验发现感应电流，提出场与力线的图像；电磁学进入新阶段，也为后来的电力技术开路。</p></div>
+          </li>
+
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1870–1914</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>第二次工业革命</b></div><p class="jy-tl-desc">电灯、发电、电动机、钢、化学染料、内燃机、流水线；科学越来越直接地进入产业。哈伯—博施合成氨（1909／1913）把空气里的氮变成肥料，也养活了更多人。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1950s–1970s</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>绿色革命</b></div><p class="jy-tl-desc">矮秆小麦、矮秆水稻、化肥、农药与灌溉大幅提高粮食产量；代价是地下水超采、土壤退化与单一化。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">2022</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>世界人口80亿：技术、公共卫生与制度</b></div><p class="jy-tl-desc">人口：1800年约10亿 → 1927年20亿 → 2022年80亿；全球预期寿命约从30岁升到70岁以上；极端贫困率从1990年约38%降到2019年约8.4%（世界银行口径）。科技是强大推动力，但不是唯一原因。</p></div>
           </li>
         </ol>
       </div>
@@ -3562,7 +3593,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261227am"></script>
+<script src="js/patch-lunar-umd.js?v=20261227an"></script>
 
 
 
@@ -3609,25 +3640,25 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261227am"></script>
-<script src="js/bazi-core.js?v=20261227am"></script>
-<script src="js/bazi-children-v3.js?v=20261227am"></script><script src="js/bazi-time-dimension.js?v=20261227am"></script>
+      <script src="js/archive-store.js?v=20261227an"></script>
+<script src="js/bazi-core.js?v=20261227an"></script>
+<script src="js/bazi-children-v3.js?v=20261227an"></script><script src="js/bazi-time-dimension.js?v=20261227an"></script>
 
-<script src="js/bazi-init.js?v=20261227am"></script>
+<script src="js/bazi-init.js?v=20261227an"></script>
 
-<script src="js/bazi-shehui.js?v=20261227am"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261227an"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261227am"></script>
-<script src="js/app-init.js?v=20261227am"></script>
-<script src="js/ziwei-engine.js?v=20261227am"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261227am"></script>
-<script src="js/ziwei-life-db.js?v=20261227am"></script>
-<script src="js/ziwei-ui.js?v=20261227am"></script>
-<script src="js/jiaoyang-reader.js?v=20261227am"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261227an"></script>
+<script src="js/app-init.js?v=20261227an"></script>
+<script src="js/ziwei-engine.js?v=20261227an"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261227an"></script>
+<script src="js/ziwei-life-db.js?v=20261227an"></script>
+<script src="js/ziwei-ui.js?v=20261227an"></script>
+<script src="js/jiaoyang-reader.js?v=20261227an"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
