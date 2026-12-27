@@ -653,7 +653,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261227as"></script>
+<script src="js/i18n.js?v=20261227at"></script>
 
 
 
@@ -841,7 +841,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261227as"></script>
+<script src="js/app-core.js?v=20261227at"></script>
 
 
 
@@ -1195,7 +1195,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261227as"></script>
+<script src="js/app-disc.js?v=20261227at"></script>
 
 
 
@@ -2837,7 +2837,19 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="jy-quote">“如果我能看得更远，那是因为我站在巨人的肩上。”<cite>牛顿致胡克的信，1675</cite></div>
       <p>这里的“经典”不是过时，而是科学的第一座完整大厦：从欧几里得的公理，到伽利略的实验，再到牛顿的《原理》，人类第一次用数学把天上与地上的运动写成一套规律。数学与逻辑是它的语言，可重复的实验是它的法官。</p>
 
-      <h3>四本骨架书</h3>
+      <div class="jy-qian-nav" aria-label="经典科学本宫导读">
+        <span class="jy-qian-nav-title">本宫导读</span>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyq-core').scrollIntoView({behavior:'smooth',block:'start'})">01 骨架</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyq-timeline').scrollIntoView({behavior:'smooth',block:'start'})">02 时间线</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyq-astro').scrollIntoView({behavior:'smooth',block:'start'})">03 天文·数学</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyq-people').scrollIntoView({behavior:'smooth',block:'start'})">04 人物</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyq-power').scrollIntoView({behavior:'smooth',block:'start'})">05 生产力</button>
+        <button type="button" class="jy-tl-btn" onclick="document.getElementById('jyq-how').scrollIntoView({behavior:'smooth',block:'start'})">06 怎么学</button>
+      </div>
+      <p style="font-size:11.5px;color:#7A6F60;margin:0 0 6px;">读法：先看骨架，再沿时间线走一遍，选天文、数学、中国专题深读，认人物与发明，最后看科学怎样变成生产力。不必一次读完，每一章都可以单独回看。</p>
+
+      <div class="jy-part-head"><span class="jy-part-num">01</span><span class="jy-part-name">先看骨架</span><span class="jy-part-note">四本骨架书 · 三根支柱</span></div>
+      <h3 id="jyq-core">四本骨架书</h3>
       <div class="jy-books">
         <div class="jy-book">
           <div class="jy-book-name">《几何原本》<span>欧几里得</span></div>
@@ -2883,7 +2895,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <li><b>经典科学不是封闭体系：</b>牛顿力学后来被相对论、量子力学划定适用边界；化学后来与物理结合成物理化学、量子化学；生命科学在20世纪变成分子生物学。科学不是三根不再生长的柱子，而是一张不断长出新枝的网。</li>
       </ul>
 
-      <h3>更长的前史 · 从巴比伦天文到化学革命</h3>
+      <div class="jy-part-head"><span class="jy-part-num">02</span><span class="jy-part-name">科学怎样长成</span><span class="jy-part-note">前史六阶段 → 科学长河时间线</span></div>
+      <h3 id="jyq-history">更长的前史 · 从巴比伦天文到化学革命</h3>
       <p>经典科学不是牛顿一个人忽然发明出来的。它前面有数千年观测与算术，有古希腊的几何证明，有希腊化与伊斯兰世界的翻译和研究，有中世纪大学的逻辑训练，还有望远镜、显微镜、印刷术、航海与战争带来的问题。科学史不是“西方自古聪明”，而是一条多方交流、不断纠错的接力。</p>
       <div class="jy-books">
         <div class="jy-book">
@@ -2917,7 +2930,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <li><b>不是新理论一句话推翻旧理论：</b>牛顿力学至今在低速、宏观、弱引力下准确；相对论和量子力学是扩大边界。科学史的每一步，都既继承又修正。</li>
       </ul>
 
-      <h3>科学长河 · 世界与中国同轴时间线</h3>
+      <h3 id="jyq-timeline">科学长河 · 世界与中国同轴时间线</h3>
       <p>把两套传统放在同一根时间轴上对照：它们各有自己的问题、方法和节奏。下面按年代从早到晚排列；条目的间距是阅读顺序，不是按年份比例的坐标轴。</p>
       <div class="jy-tl-wrap">
         <div class="jy-tl-controls" role="group" aria-label="科学时间轴筛选">
@@ -3102,7 +3115,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       </div>
       <div class="jy-note">这条时间轴把两套传统放在同一时间尺度上：欧几里得、阿基米德与《九章算术》相隔数百年；张衡、祖冲之活跃时，欧洲正处罗马帝国后期至中世纪早期；牛顿与郭守敬相隔四百年。并排是为了看清不同路径，不是把一种传统当作另一种的“预备阶段”。</div>
 
-      <h3>天文历法 · 古人怎样观天、授时、定历</h3>
+      <div class="jy-part-head"><span class="jy-part-num">03</span><span class="jy-part-name">深读三个专题</span><span class="jy-part-note">天文历法 · 数学 · 农历</span></div>
+      <h3 id="jyq-astro">天文历法 · 古人怎样观天、授时、定历</h3>
       <div class="jy-quote">“乃命羲和，钦若昊天，历象日月星辰，敬授人时。”<cite>《尚书·尧典》</cite></div>
       <p>天文历法是最古老的科学活动之一：看太阳定节气，看月亮定朔望，看星星定方位与季节。它既为农业、航海和日常生活提供时间，也与王权、祭祀和“天命”连在一起。古代的天文台不只是实验室，也是国家权力的象征。</p>
       <div class="jy-books">
@@ -3193,7 +3207,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <li><b>最好的态度：</b>为祖先的历算成就自豪，同时承认其他文明的贡献。把“农历伟大”说成“只有中国有、别家都落后”，反而把真正了不起的观测、计算与制度传统讲窄了。</li>
       </ul>
 
-      <h3>经典科学名人堂 · 十位</h3>
+      <div class="jy-part-head"><span class="jy-part-num">04</span><span class="jy-part-name">人物与发明</span><span class="jy-part-note">世界十位 · 中国九位 · 四大发明</span></div>
+      <h3 id="jyq-people">经典科学名人堂 · 十位</h3>
       <p>不按“谁最伟大”排名，只看十个人怎样提出问题、使用什么方法、留下什么书，以及他们和错误、争议、时代的关系。科学家不是神，他们也会错、会固执；科学之所以能前进，靠的是让证据说话。</p>
       <div class="jy-people">
         <div class="jy-person">
@@ -3278,7 +3293,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         </div>
       </div>
 
-      <h3>中国科学传统 · 九位</h3>
+      <h3 id="jyq-china">中国科学传统 · 九位</h3>
       <p>中国古代没有“科学家”这个现代职业名，但天文历法、算学、农学、医药、地理、水利与工艺里，有大量可以称为科学工作的积累。下面九位不顾此失彼：既看他们做了什么，也看他们的时代与限度。</p>
       <div class="jy-note"><b>先订正一个字：</b>通行写作“张苍”，不是“张仓”。《九章算术》约成书于公元1世纪，是先秦至汉代数学成果的累积，共收246题，分方田、粟米、衰分、少广、商功、均输、盈不足、方程、勾股九章，涉及分数、比例、线性方程组、负数与勾股。旧说张苍、耿寿昌等做过删补，刘徽在263年作注；不能把全书当作张苍一人所著。</div>
       <div class="jy-people">
@@ -3357,7 +3372,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       </div>
       <div class="jy-note">这九位不是“用西方标准挑出的例外”，也不该被神化：他们受时代限制，许多知识是经验性的，尚不是实验科学。但他们的工作提醒我们：求真、测量、记录、纠错和传承，不是哪一个文明的专利。</div>
 
-      <h3>四大发明 · 技术如何改变世界</h3>
+      <h3 id="jyq-inventions">四大发明 · 技术如何改变世界</h3>
       <p>“四大发明”通常指造纸术、印刷术、火药和指南针。它们不是同一时代、同一个人或同一门学科的产物，也很长时间里是工匠、炼丹家、官员与书坊共同积累的经验技术。把它们放回中国与世界历史里，才看得清它们的分量。</p>
       <div class="jy-books">
         <div class="jy-book">
@@ -3382,6 +3397,33 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <li><b>影响是双向的：</b>纸与印刷让经典、科学与宗教文本能够大量流通；火药改变了战争与国家形态；指南针让跨洋航行成为常态。但传播不是单向“中国发明、欧洲接受”，巴比伦、印度、伊斯兰、欧亚草原都参与了技术交流。</li>
         <li><b>“四大发明”不是全部：</b>中国还有水利、农具、冶铁、瓷器、丝织、天文仪器、造船、桥梁、水利等大量技术。把中国科技只压缩成四项，也会丢掉瓷、茶、丝、算学与医药的丰富传统。</li>
         <li><b>李约瑟难题：</b>李约瑟追问“为什么中国古代有这么多技术成就，却没有产生近代科学”。这不是贬低，而是提醒我们：技术经验、工匠传统、官僚制度和学院科学是不同东西，要分开看，也更值得研究。</li>
+      </ul>
+
+      <div class="jy-part-head"><span class="jy-part-num">05</span><span class="jy-part-name">科学作为生产力</span><span class="jy-part-note">四波工业革命 → 农业、人口与财富</span></div>
+      <h3 id="jyq-power">工业革命四波 · 机械、电气、信息、AI</h3>
+      <p>常说有四次工业革命：第一次机械化，第二次电气化，第三次信息化，第四次智能化。这个分法不是唯一的：有的学者只把前两次叫“工业革命”，把第三次叫“科技革命”；起止年代也并不整齐。但“机械—电气—信息—AI”这条主轴，确实能帮我们看清技术与产业怎样一代代叠加。</p>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">第一次 · 机械化<span>约1760–1840 · 蒸汽、煤、铁、棉纺织</span></div>
+          <p>机械替代人力、畜力与水力的部分劳动；蒸汽机（纽科门、瓦特改良）、纺织机械、焦炭炼铁、铁路与工厂制度兴起。英国是先行者，煤炭、殖民地市场、金融与高工资压力都在背后推它。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">第二次 · 电气化<span>约1870–1914 · 电力、钢铁、化工、内燃机</span></div>
+          <p>电灯、发电、电动机、电话、钢铁、合成染料、化肥、内燃机、汽车、飞机与流水线。科学与工业实验室开始紧密结合，大企业、标准化与大规模生产成为新常态。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">第三次 · 信息化<span>1950年代以后 · 计算机、半导体、互联网</span></div>
+          <p>晶体管、集成电路、计算机、软件、互联网、移动通信、自动化、核能、航天与生物技术。信息处理、存储与传输成本急剧下降，生产、商业、教育与日常生活都数字化。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">第四次 · 智能化<span>2010年代以后 · AI、物联网、机器人</span></div>
+          <p>人工智能、机器学习、物联网、大数据、云计算、机器人、增材制造、基因编辑与合成生物学。它们不仅替代体力，也进入认知与决策；“工业4.0”一词在2011年德国汉诺威工业博览会后流行。它还在展开，不能说已经完成。</p>
+        </div>
+      </div>
+      <ul class="jy-list">
+        <li><b>不是一台机器、一个天才：</b>每一次革命都同时需要能源、材料、运输、金融、教育、市场与国家制度；也不是后一次把前一次淘汰，它们会叠加共存。</li>
+        <li><b>第四次不是“AI=第四次”这么窄：</b>AI 是最抢眼的引擎，但物联网、机器人、云计算、增材制造、生物工程、脑机接口等也在其中。把第四次只当聊天机器人，会看浅它。</li>
+        <li><b>第四次还在展开：</b>它的边界、就业影响、能耗与碳排、数据权力、武器化、责任归属都尚未定论。第四次工业革命不是“未来必然更好”，而是我们正在参与选择的方向。</li>
       </ul>
 
       <h3>科技是第一生产力 · 从农业革命、工业革命到人口与财富</h3>
@@ -3420,33 +3462,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       </ul>
       <div class="jy-note">科学是生产力，但不是“只要科技发达，一切就会好”的许愿。真正改变世界的，是科学、技术、教育、制度与政治选择的组合。能问“这项技术怎样让普通人更自由、更健康、更有尊严”，才不只是技术崇拜。</div>
 
-      <h3>工业革命四波 · 机械、电气、信息、AI</h3>
-      <p>常说有四次工业革命：第一次机械化，第二次电气化，第三次信息化，第四次智能化。这个分法不是唯一的：有的学者只把前两次叫“工业革命”，把第三次叫“科技革命”；起止年代也并不整齐。但“机械—电气—信息—AI”这条主轴，确实能帮我们看清技术与产业怎样一代代叠加。</p>
-      <div class="jy-books">
-        <div class="jy-book">
-          <div class="jy-book-name">第一次 · 机械化<span>约1760–1840 · 蒸汽、煤、铁、棉纺织</span></div>
-          <p>机械替代人力、畜力与水力的部分劳动；蒸汽机（纽科门、瓦特改良）、纺织机械、焦炭炼铁、铁路与工厂制度兴起。英国是先行者，煤炭、殖民地市场、金融与高工资压力都在背后推它。</p>
-        </div>
-        <div class="jy-book">
-          <div class="jy-book-name">第二次 · 电气化<span>约1870–1914 · 电力、钢铁、化工、内燃机</span></div>
-          <p>电灯、发电、电动机、电话、钢铁、合成染料、化肥、内燃机、汽车、飞机与流水线。科学与工业实验室开始紧密结合，大企业、标准化与大规模生产成为新常态。</p>
-        </div>
-        <div class="jy-book">
-          <div class="jy-book-name">第三次 · 信息化<span>1950年代以后 · 计算机、半导体、互联网</span></div>
-          <p>晶体管、集成电路、计算机、软件、互联网、移动通信、自动化、核能、航天与生物技术。信息处理、存储与传输成本急剧下降，生产、商业、教育与日常生活都数字化。</p>
-        </div>
-        <div class="jy-book">
-          <div class="jy-book-name">第四次 · 智能化<span>2010年代以后 · AI、物联网、机器人</span></div>
-          <p>人工智能、机器学习、物联网、大数据、云计算、机器人、增材制造、基因编辑与合成生物学。它们不仅替代体力，也进入认知与决策；“工业4.0”一词在2011年德国汉诺威工业博览会后流行。它还在展开，不能说已经完成。</p>
-        </div>
-      </div>
-      <ul class="jy-list">
-        <li><b>不是一台机器、一个天才：</b>每一次革命都同时需要能源、材料、运输、金融、教育、市场与国家制度；也不是后一次把前一次淘汰，它们会叠加共存。</li>
-        <li><b>第四次不是“AI=第四次”这么窄：</b>AI 是最抢眼的引擎，但物联网、机器人、云计算、增材制造、生物工程、脑机接口等也在其中。把第四次只当聊天机器人，会看浅它。</li>
-        <li><b>第四次还在展开：</b>它的边界、就业影响、能耗与碳排、数据权力、武器化、责任归属都尚未定论。第四次工业革命不是“未来必然更好”，而是我们正在参与选择的方向。</li>
-      </ul>
-
-      <h3>这一宫怎么学</h3>
+      <div class="jy-part-head"><span class="jy-part-num">06</span><span class="jy-part-name">这一宫怎么学</span><span class="jy-part-note">观察 · 数学 · 实验 · 科学史</span></div>
+      <h3 id="jyq-how">这一宫怎么学</h3>
       <ul class="jy-list">
         <li><b>先问事实：</b>区分观察、推论、假说和解释；一个说法再漂亮，也要能拿证据检验。</li>
         <li><b>再学数学：</b>不必先啃完整高等数学，但要把函数、概率、统计与“误差”当作基础语言。</li>
@@ -3712,7 +3729,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261227as"></script>
+<script src="js/patch-lunar-umd.js?v=20261227at"></script>
 
 
 
@@ -3759,25 +3776,25 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261227as"></script>
-<script src="js/bazi-core.js?v=20261227as"></script>
-<script src="js/bazi-children-v3.js?v=20261227as"></script><script src="js/bazi-time-dimension.js?v=20261227as"></script>
+      <script src="js/archive-store.js?v=20261227at"></script>
+<script src="js/bazi-core.js?v=20261227at"></script>
+<script src="js/bazi-children-v3.js?v=20261227at"></script><script src="js/bazi-time-dimension.js?v=20261227at"></script>
 
-<script src="js/bazi-init.js?v=20261227as"></script>
+<script src="js/bazi-init.js?v=20261227at"></script>
 
-<script src="js/bazi-shehui.js?v=20261227as"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261227at"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261227as"></script>
-<script src="js/app-init.js?v=20261227as"></script>
-<script src="js/ziwei-engine.js?v=20261227as"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261227as"></script>
-<script src="js/ziwei-life-db.js?v=20261227as"></script>
-<script src="js/ziwei-ui.js?v=20261227as"></script>
-<script src="js/jiaoyang-reader.js?v=20261227as"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261227at"></script>
+<script src="js/app-init.js?v=20261227at"></script>
+<script src="js/ziwei-engine.js?v=20261227at"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261227at"></script>
+<script src="js/ziwei-life-db.js?v=20261227at"></script>
+<script src="js/ziwei-ui.js?v=20261227at"></script>
+<script src="js/jiaoyang-reader.js?v=20261227at"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -4649,6 +4666,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .jy-tl-desc{font-size:11px;line-height:1.68;}
   .jy-tl-count{flex-basis:100%;margin-left:0;}
 }
+
+/* 教养篇 · 乾6 章节导读 */
+.jy-qian-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 6px;padding:8px 10px;border:1px solid rgba(180,136,77,.26);border-radius:12px;background:rgba(255,250,240,.7);}
+.jy-qian-nav-title{font-size:11px;font-weight:700;color:#8A5A2B;letter-spacing:.5px;margin-right:2px;}
+.jy-part-head{display:flex;align-items:center;gap:8px;margin:22px 0 2px;padding:8px 10px;border-left:3px solid #C49A6C;border-radius:0 9px 9px 0;background:linear-gradient(90deg,rgba(196,154,108,.15),rgba(196,154,108,.02));}
+.jy-part-num{display:inline-block;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:11px;font-weight:800;color:#fff;background:#9B6A38;border-radius:999px;padding:2px 7px;letter-spacing:.4px;}
+.jy-part-name{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:16px;font-weight:700;color:#5A3215;}
+.jy-part-note{margin-left:auto;font-size:10.5px;color:#8A7C6A;text-align:right;line-height:1.4;}
+@media(max-width:640px){.jy-part-note{display:none;}.jy-qian-nav .jy-tl-btn{font-size:10.5px;padding:3px 8px;}}
 
 /* 教养篇：书名即阅读入口（不再单独显示阅读按钮） */
 .jy-title-link{cursor:pointer;border-radius:4px;color:inherit;transition:color .15s,background .15s;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(180,136,77,.55);text-underline-offset:3px;}
