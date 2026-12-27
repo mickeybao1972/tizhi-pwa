@@ -630,8 +630,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="hm-icon" style="background:#fff4db">📖</div>
       <div class="hm-body">
         <div class="hm-tag hm-tag-jy">教养篇</div>
-        <div class="hm-title">五方五典 · 教养</div>
-        <div class="hm-sub">东儒 · 南释 · 西圣 · 北道 · 中治<br>四书五经 · 圣经 · 道德经 · 人物志</div>
+        <div class="hm-title">九宫教养 · 四教四学</div>
+        <div class="hm-sub">儒释道耶 · 经典科学 · 现代科学<br>人文 · 西医 · 一中治</div>
       </div>
       <div class="hm-arrow">›</div>
     </div>
@@ -653,7 +653,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261226c"></script>
+<script src="js/i18n.js?v=20261227b"></script>
 
 
 
@@ -841,7 +841,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261226c"></script>
+<script src="js/app-core.js?v=20261227b"></script>
 
 
 
@@ -1195,7 +1195,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261226c"></script>
+<script src="js/app-disc.js?v=20261227b"></script>
 
 
 
@@ -1586,7 +1586,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<!-- ═══ 教养篇 · 五方五典 ═══ -->
+<!-- ═══ 教养篇 · 九宫教养 ═══ -->
 <div id="p-jiaoyang" class="page" style="padding:16px 12px 100px">
   <div class="jy-wrap">
     <div class="backbar jy-backbar">
@@ -1598,31 +1598,43 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
     <div class="jy-hero">
       <div class="jy-kicker">修 身 · 明 理 · 担 当</div>
       <h1>教养篇</h1>
-      <p class="jy-hero-sub">五方 · 五色 · 五行 · 五条看世界的路</p>
-      <p class="jy-lead">不是五选一，而是五种眼光一起用：<br>东方的仁礼、南方的慈悲、中央的担当、西方的信望爱、北方的自然。</p>
+      <p class="jy-hero-sub">九宫 · 四教 · 四学 · 一中治</p>
+      <p class="jy-lead">不是九选一，而是九种眼光一起用：<br>四教安顿心，四学打开眼，中治把学到的一切落到今天具体的人与事上。</p>
     </div>
 
-    <div class="jy-map" aria-label="五方五典总览">
+    <div class="jy-map" aria-label="九宫教养总览">
+      <button type="button" class="jy-tile jy-southeast" onclick="var e=document.getElementById('jy-xun');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="jy-dir">巽4 · 东南 · 木 · 求美</span><span class="jy-nm">人文</span><small>文学 · 历史 · 哲学<br>音乐 · 绘画 · 艺术</small>
+      </button>
       <button type="button" class="jy-tile jy-south" onclick="var e=document.getElementById('jy-south');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
-        <span class="jy-dir">南 · 赤 · 火</span><span class="jy-nm">大乘佛教</span><small>心经 · 金刚经 · 地藏经<br>楞严经 · 六祖坛经</small>
+        <span class="jy-dir">离9 · 南 · 火 · 慈悲</span><span class="jy-nm">大乘佛教</span><small>心经 · 金刚经 · 地藏经<br>楞严经 · 六祖坛经</small>
+      </button>
+      <button type="button" class="jy-tile jy-southwest" onclick="var e=document.getElementById('jy-kun');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="jy-dir">坤2 · 西南 · 土 · 求生</span><span class="jy-nm">西医</span><small>现代医学 · 临床<br>循证 · 公共卫生</small>
       </button>
       <button type="button" class="jy-tile jy-east" onclick="var e=document.getElementById('jy-east');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
-        <span class="jy-dir">东 · 青 · 木</span><span class="jy-nm">儒教</span><small>四书五经<br>修身入世</small>
+        <span class="jy-dir">震3 · 东 · 木 · 仁礼</span><span class="jy-nm">儒教</span><small>四书五经<br>修身入世</small>
       </button>
       <button type="button" class="jy-tile jy-center" onclick="var e=document.getElementById('jy-center');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
-        <span class="jy-dir">中 · 黄 · 土</span><span class="jy-nm">经世 · 政治</span><small>曹操 · 毛泽东<br>曾国藩 · 苏轼</small>
+        <span class="jy-dir">中5 · 黄 · 土 · 经世</span><span class="jy-nm">经世 · 政治</span><small>曹操 · 毛泽东<br>曾国藩 · 苏轼</small>
       </button>
       <button type="button" class="jy-tile jy-west" onclick="var e=document.getElementById('jy-west');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
-        <span class="jy-dir">西 · 白 · 金</span><span class="jy-nm">基督教</span><small>圣经<br>信 · 望 · 爱</small>
+        <span class="jy-dir">兑7 · 西 · 金 · 信望爱</span><span class="jy-nm">基督教</span><small>圣经<br>信 · 望 · 爱</small>
+      </button>
+      <button type="button" class="jy-tile jy-northeast" onclick="var e=document.getElementById('jy-gen');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="jy-dir">艮8 · 东北 · 土 · 拓界</span><span class="jy-nm">现代科学</span><small>量子 · 相对论 · AI<br>复杂系统 · 新范式</small>
       </button>
       <button type="button" class="jy-tile jy-north" onclick="var e=document.getElementById('jy-north');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
-        <span class="jy-dir">北 · 黑 · 水</span><span class="jy-nm">道教</span><small>道德经<br>山医命相卜</small>
+        <span class="jy-dir">坎1 · 北 · 水 · 自然</span><span class="jy-nm">道教</span><small>道德经 · 自然<br>清静 · 养生</small>
+      </button>
+      <button type="button" class="jy-tile jy-northwest" onclick="var e=document.getElementById('jy-qian');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="jy-dir">乾6 · 西北 · 金 · 求真</span><span class="jy-nm">经典科学</span><small>数学 · 牛顿<br>实验 · 经典物理</small>
       </button>
     </div>
-    <div class="jy-map-note">点一方 → 看这一路的经典、人物与做法；点击《书名》即可打开原文 · 白话对照</div>
+    <div class="jy-map-note">后天八卦配洛书：戴九履一，左三右七，二四为肩，六八为足，五居中央。<br>点一宫进入；九宫是阅读地图，不是严格学科分类。</div>
 
     <div class="jy-thesis">
-      <b>一句话总纲：</b>儒家教你拿起责任，道家教你看清分寸，佛家教你看破执著，基督信仰教你以爱待人；经世之学，把这些落在今天具体的人与事上。
+      <b>九宫总纲：</b>四教安顿心（儒、释、道、耶），四学打开眼（经典科学、现代科学、人文、西医）；中五经世，把学到的一切落到今天具体的人与事上。
     </div>
 
     <!-- 东 · 儒 -->
@@ -1931,6 +1943,182 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="jy-note">不是“用宗教治国”：更准确地说，政治人物从不同思想传统中取用修身、用人、安民、应变的智慧。我们可以学其伦理、方法、心性，而不是把经典当权谋。对历史人物，既要看见贡献，也要看见时代与局限。</div>
     </section>
 
+    <!-- 西北 · 乾6 · 经典科学 -->
+    <section class="jy-sec jy-qian" id="jy-qian">
+      <div class="jy-sec-head">
+        <div class="jy-seal">乾</div>
+        <div>
+          <div class="jy-sec-meta">乾6 · 西北 · 金 · 求真</div>
+          <h2>经典科学 · 牛顿的大厦</h2>
+          <div class="jy-sub">用观察、实验和数学去问：世界怎样运转？</div>
+        </div>
+      </div>
+      <div class="jy-quote">“如果我能看得更远，那是因为我站在巨人的肩上。”<cite>牛顿致胡克的信，1675</cite></div>
+      <p>这里的“经典”不是过时，而是科学的第一座完整大厦：从欧几里得的公理，到伽利略的实验，再到牛顿的《原理》，人类第一次用数学把天上与地上的运动写成一套规律。数学与逻辑是它的语言，可重复的实验是它的法官。</p>
+
+      <h3>四本骨架书</h3>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">《几何原本》<span>欧几里得</span></div>
+          <p>从定义、公设、公理出发，一步一步推出定理。它教的不只是几何，更是“什么叫证明”。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《关于两门新科学的对话》<span>伽利略</span></div>
+          <p>把实验与数学结合起来讨论运动：落体、惯性、抛体。近代实验科学的开场锣。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《自然哲学的数学原理》<span>牛顿</span></div>
+          <p>运动三定律与万有引力；用同一套数学解释苹果落地和行星绕日。经典力学的奠基之作。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《化学基础论》<span>拉瓦锡</span></div>
+          <p>用定量实验推翻燃素说，建立物质不灭与元素的新体系；化学从经验走向精密的实验科学。</p>
+        </div>
+      </div>
+
+      <h3>这一宫怎么学</h3>
+      <ul class="jy-list">
+        <li><b>先问事实：</b>区分观察、推论、假说和解释；一个说法再漂亮，也要能拿证据检验。</li>
+        <li><b>再学数学：</b>不必先啃完整高等数学，但要把函数、概率、统计与“误差”当作基础语言。</li>
+        <li><b>亲手做一次：</b>做一个简单实验、重复一次经典推导，比只看科普更能体会“求真”是怎么回事。</li>
+        <li><b>读一点科学史：</b>看一条定律如何被提出、质疑、修补，知道科学不是一代人的独白。</li>
+      </ul>
+      <div class="jy-note">经典科学不是“最终真理”，而是一套把话说清楚、把验证做扎实的训练。乾为天，天行健——先立起这根求真的柱子，再去看旧边界外的世界。</div>
+    </section>
+
+    <!-- 东北 · 艮8 · 现代科学 -->
+    <section class="jy-sec jy-gen" id="jy-gen">
+      <div class="jy-sec-head">
+        <div class="jy-seal">艮</div>
+        <div>
+          <div class="jy-sec-meta">艮8 · 东北 · 土 · 拓界</div>
+          <h2>现代科学 · 在旧边界外开新门</h2>
+          <div class="jy-sub">量子、相对论、复杂系统、AI：看清旧范式的边界，再向前走一步。</div>
+        </div>
+      </div>
+      <div class="jy-quote">“所有模型都是错的，但有些是有用的。”<cite>乔治·博克斯（统计学家）</cite></div>
+      <p>艮为山，是界，也是“时止则止，时行则行”。现代科学没有把牛顿一棍子打死：经典力学在宏观低速下仍然有效，相对论与量子力学把适用范围推进到高速、微观和强引力。范式会换，证据要留。</p>
+
+      <h3>四个入口</h3>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">《狭义与广义相对论浅说》<span>爱因斯坦</span></div>
+          <p>时空不是绝对舞台：光、引力、运动与时间彼此牵连。从“牛顿怎么被越过”读起。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《上帝掷骰子吗？：量子物理史话》<span>曹天元</span></div>
+          <p>从黑体辐射到不确定性原理，看量子力学怎样逼人放下“只要知道初始条件，就能算尽未来”的旧梦。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《科学革命的结构》<span>托马斯·库恩</span></div>
+          <p>常规科学、反常、危机、范式转换：科学不是一路平滑积累，而是在旧边界失灵时换一套眼镜。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《人工智能：一种现代的方法》<span>罗素、诺维格</span></div>
+          <p>搜索、知识表示、机器学习、决策与语言。把它当 AI 的入门地图，而不是“许愿池”。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《复杂》<span>梅拉妮·米歇尔</span></div>
+          <p>混沌、分形、自组织、涌现：很多系统不能靠拆成零件来理解。它连接物理、生命、社会与计算。</p>
+        </div>
+      </div>
+
+      <h3>拓界的规矩</h3>
+      <ul class="jy-list">
+        <li><b>先找边界：</b>问旧理论在哪些条件下有效，在哪里失灵；“推翻”之前先确认适用条件。</li>
+        <li><b>分清四件事：</b>科学理论、工程技术、商业产品、营销话术。AI 是工具与工程，不是“已经觉醒的神”。</li>
+        <li><b>读来源：</b>优先读论文、综述、可靠的科学史与科学家自述；对“量子能量”“AI 末日”这类爆款词保持追问。</li>
+        <li><b>在不确定里求真：</b>给自己保留校准的余地，不因为一个新词就交出判断力。</li>
+      </ul>
+      <div class="jy-note">乾6是立柱，艮8是开门。门外的路不是玄学：量子力学不是“心想事成”，AI 也不是“全知”；真正的拓界，是知道旧边界在哪里，再拿证据去探新边界。</div>
+    </section>
+
+    <!-- 东南 · 巽4 · 人文 -->
+    <section class="jy-sec jy-xun" id="jy-xun">
+      <div class="jy-sec-head">
+        <div class="jy-seal">巽</div>
+        <div>
+          <div class="jy-sec-meta">巽4 · 东南 · 木 · 求明 · 求美</div>
+          <h2>人文 · 文学、历史、哲学、艺术</h2>
+          <div class="jy-sub">风声入耳，文以化人：理解人，理解文明，也理解自己。</div>
+        </div>
+      </div>
+      <div class="jy-quote">“观乎天文，以察时变；观乎人文，以化成天下。”<cite>《周易·贲卦·彖》</cite></div>
+      <p>人文不是风花雪月的装饰，也不是空谈道理。文学让你进入别人的经验，历史让你看见选择与后果，哲学教你追问前提，艺术让你恢复感受力。它们合起来回答：人是什么，人怎样生活，人怎样把自己说清楚。</p>
+
+      <h3>四扇门</h3>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">文学 · 语言与想象<span>求美</span></div>
+          <p>《诗经》《楚辞》《唐诗三百首》《红楼梦》《荷马史诗》《哈姆雷特》《堂吉诃德》《百年孤独》。读故事，也读语言、结构与人心。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">历史 · 时间与记忆<span>求鉴</span></div>
+          <p>《史记》《资治通鉴》《全球通史》《历史是什么？》。看重证据、看处境、看人怎样被时代塑造。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">哲学 · 追问与论证<span>求明</span></div>
+          <p>《理想国》《沉思录》《第一哲学沉思集》《中国哲学简史》《西方哲学史》。追问概念，分清前提，敢说“我不知道”。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">艺术 · 看与听的能力<span>求感</span></div>
+          <p>《艺术的故事》贡布里希、《美的历程》李泽厚；音乐、绘画、书法、建筑、戏剧、电影。练眼睛和耳朵，不只练记忆。</p>
+        </div>
+      </div>
+
+      <h3>怎么学 · 用起来</h3>
+      <ul class="jy-list">
+        <li><b>一周四读：</b>一首诗、一章史、一段哲学、一件艺术作品；各用十分钟，不求多，只求有反应。</li>
+        <li><b>问三句：</b>作者看见了什么？他没有看见什么？这和我今天的选择有什么关系？</li>
+        <li><b>不把经典当饰物：</b>读《庄子》不只背“逍遥”，读《史记》不只看故事，读哲学不只是记人名。</li>
+        <li><b>尊重信仰与人文的不同入口：</b>同一本经典，可以在宗教里读信仰与修行，也可以在人文里读文本、思想史与人的处境。</li>
+      </ul>
+      <div class="jy-note">巽为风，风行而教化行。人文的“求美”不是矫情：它让你对语言、时间、论证和感受更敏感，也更不容易被口号和短视频牵着走。</div>
+    </section>
+
+    <!-- 西南 · 坤2 · 西医 -->
+    <section class="jy-sec jy-kun" id="jy-kun">
+      <div class="jy-sec-head">
+        <div class="jy-seal">坤</div>
+        <div>
+          <div class="jy-sec-meta">坤2 · 西南 · 土 · 求生</div>
+          <h2>西医 · 以证据守生命</h2>
+          <div class="jy-sub">现代医学：从解剖、病理、临床到公共卫生；珍视身体，也面对有限。</div>
+        </div>
+      </div>
+      <div class="jy-quote">“有时去治愈，常常去帮助，总是去安慰。”<cite>特鲁多医生（E. L. Trudeau）</cite></div>
+      <p>这里的西医特指现代医学：它用物理、化学、生物学和统计学研究人体、疾病、诊断与疗效。它不是“洋人的偏方”，也不等于冷冰冰的技术；它既有解剖、疫苗、麻醉、抗生素和循证医学的战绩，也有治不好、看不透、资源有限的时刻。</p>
+
+      <h3>四本入门书</h3>
+      <div class="jy-books">
+        <div class="jy-book">
+          <div class="jy-book-name">《最好的告别》<span>阿图·葛文德</span></div>
+          <p>衰老、临终、养老院与抢救：医学不只是延长生命，还要问怎样活得像个人，怎样好好告别。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《当呼吸化为空气》<span>保罗·卡拉尼什</span></div>
+          <p>一位医生在成为病人之后，重新思考生命的意义、医术的边界与“活着”这两个字。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《众病之王：癌症传》<span>悉达多·穆克吉</span></div>
+          <p>一部癌症治疗史：手术、放疗、化疗、靶向与免疫治疗，每一步都来自失败、试验和积累。</p>
+        </div>
+        <div class="jy-book">
+          <div class="jy-book-name">《我们为什么会生病》<span>尼斯、威廉斯</span></div>
+          <p>从演化医学看发烧、疼痛、过敏与衰老：身体不是设计出来的机器，而是权衡与妥协的产物。</p>
+        </div>
+      </div>
+
+      <h3>先学四件事</h3>
+      <ul class="jy-list">
+        <li><b>感染与预防：</b>疫苗、手卫生、无菌操作、抗生素合理使用、公共卫生。许多功劳属于集体制度，不只属于天才医生。</li>
+        <li><b>证据从哪来：</b>认识随机对照试验、系统综述与“可重复”；不要靠个案、口碑和头衔替代证据。</li>
+        <li><b>三问医生：</b>我得的到底是什么病？诊断依据是什么？有哪些选择、各自风险和证据？</li>
+        <li><b>找正规医疗：</b>体检、慢病管理、急救走正规医院；别让 AI、偏方、玄学，替代合格的临床诊断和治疗。</li>
+      </ul>
+      <div class="jy-note">坤为地，厚德载物。医学不是万能，也不能承诺“包治”；正因为有限，才更该尊重证据与边界。中医、道医、佛医等传统医疗体系各有自己的历史与理论，不能与现代医学混为一谈；身体不适请找正规医疗，不要自行用药。</div>
+    </section>
+
     <!-- 日课 -->
     <section class="jy-sec jy-method" id="jy-method">
       <div class="jy-sec-head">
@@ -1941,16 +2129,19 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
           <div class="jy-sub">教养不是“知道多少”，而是遇事时能不能站得住、担得起。</div>
         </div>
       </div>
-      <h3>一周共读法</h3>
-      <div class="jy-plan">
-        <div class="jy-day"><b>周一 · 儒</b><span>读《论语》或《大学》一段，选一句当天做到。</span></div>
-        <div class="jy-day"><b>周二 · 道</b><span>读《道德经》一章，静坐或散步 10 分钟，练“不争”。</span></div>
-        <div class="jy-day"><b>周三 · 佛</b><span>读《心经》或《金刚经》一段，日行一善，观照起心动念。</span></div>
-        <div class="jy-day"><b>周四 · 基督</b><span>读《诗篇》或福音一段，写三件感恩；对一个人多行一步爱。</span></div>
-        <div class="jy-day"><b>周五 · 经世</b><span>读人物文集或史书一篇，问：若这事落到我头上，我怎样负责？</span></div>
-        <div class="jy-day"><b>周六 · 复盘</b><span>回看这一周：哪句话我做到了？哪件事亏待了别人？下周改哪一点？</span></div>
-        <div class="jy-day"><b>周日 · 休养</b><span>休息、陪伴家人、服务他人；把心放空，给下周留余地。</span></div>
+      <h3>九宫轮读法 · 九天一轮</h3>
+      <div class="jy-plan jy-plan-nine">
+        <div class="jy-day"><b>第1日 · 坎一 · 道</b><span>读《道德经》一章，静坐或散步 10 分钟，练“不争”。</span></div>
+        <div class="jy-day"><b>第2日 · 坤二 · 西医</b><span>读一篇可靠的健康科普，按时吃饭、睡觉，学看证据。</span></div>
+        <div class="jy-day"><b>第3日 · 震三 · 儒</b><span>读《论语》或《大学》一段，选一句当天做到。</span></div>
+        <div class="jy-day"><b>第4日 · 巽四 · 人文</b><span>读一首诗、一章史、一段哲学或看一件艺术作品，问三个问题。</span></div>
+        <div class="jy-day"><b>第5日 · 中五 · 经世</b><span>读人物文集或史书一篇，问：若落到我头上，我怎样负责？</span></div>
+        <div class="jy-day"><b>第6日 · 乾六 · 经典科学</b><span>读《几何原本》或科学史一章，练一次推理与验证。</span></div>
+        <div class="jy-day"><b>第7日 · 兑七 · 基督</b><span>读《诗篇》或福音一段，写三件感恩；对一个人多行一步爱。</span></div>
+        <div class="jy-day"><b>第8日 · 艮八 · 现代科学</b><span>读一篇前沿科普或论文，问：旧边界在哪里、证据是什么？</span></div>
+        <div class="jy-day"><b>第9日 · 离九 · 佛</b><span>读《心经》或《金刚经》一段，日行一善，观照起心动念。</span></div>
       </div>
+      <p class="jy-plan-foot">九天走完一圈，再回到自己：哪一宫让你开了眼，哪一宫提醒你脚下有边界？</p>
 
       <h3>每天三问</h3>
       <ul class="jy-list">
@@ -1958,7 +2149,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <li><b>凭据？</b>今天做的决定，哪一个来自经典的智慧，哪一个只是自己的惯性？</li>
         <li><b>担当？</b>哪件事本该我负责，我有没有推给别人？明天第一步做什么？</li>
       </ul>
-      <div class="jy-note">经典不是护身符，也不是权术手册。它们提供的是看世界、做判断、约束自己的坐标。健康问题请就医，法律与财务问题请找专业人士；宗教修行请尊重各自传统与善知识指导。愿你在五方五典里，找到自己的定盘星。</div>
+      <div class="jy-note">经典不是护身符，也不是权术手册。它们提供的是看世界、做判断、约束自己的坐标。健康问题请就医，法律与财务问题请找专业人士；宗教修行请尊重各自传统与善知识指导。愿你在九宫教养里，找到自己的定盘星。</div>
     </section>
 
     <div class="jy-sources">
@@ -1967,7 +2158,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <a href="https://cbetaonline.dila.edu.tw/" target="_blank" rel="noopener">CBETA 线上藏经</a> ·
       <a href="https://www.biblegateway.com/" target="_blank" rel="noopener">Bible Gateway</a> ·
       <a href="https://zh.wikisource.org/" target="_blank" rel="noopener">维基文库</a>。
-      本页是阅读地图与学习笔记，不是各宗教的权威教义裁定；不同宗派、不同注家会有差异，请以原典和所在传统的教导为准。
+      九宫编号用后天八卦配洛书：坎1、坤2、震3、巽4、中5、乾6、兑7、艮8、离9；宫位是阅读地图，不是严格学科分类。本页不是各宗教的权威教义裁定；不同宗派、不同注家会有差异，请以原典和所在传统的教导为准。
     </div>
   </div>
 </div>
@@ -1976,7 +2167,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261226c"></script>
+<script src="js/patch-lunar-umd.js?v=20261227b"></script>
 
 
 
@@ -2023,25 +2214,25 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261226c"></script>
-<script src="js/bazi-core.js?v=20261226c"></script>
-<script src="js/bazi-children-v3.js?v=20261226c"></script><script src="js/bazi-time-dimension.js?v=20261226c"></script>
+      <script src="js/archive-store.js?v=20261227b"></script>
+<script src="js/bazi-core.js?v=20261227b"></script>
+<script src="js/bazi-children-v3.js?v=20261227b"></script><script src="js/bazi-time-dimension.js?v=20261227b"></script>
 
-<script src="js/bazi-init.js?v=20261226c"></script>
+<script src="js/bazi-init.js?v=20261227b"></script>
 
-<script src="js/bazi-shehui.js?v=20261226c"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261227b"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261226c"></script>
-<script src="js/app-init.js?v=20261226c"></script>
-<script src="js/ziwei-engine.js?v=20261226c"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261226c"></script>
-<script src="js/ziwei-life-db.js?v=20261226c"></script>
-<script src="js/ziwei-ui.js?v=20261226c"></script>
-<script src="js/jiaoyang-reader.js?v=20261226c"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261227b"></script>
+<script src="js/app-init.js?v=20261227b"></script>
+<script src="js/ziwei-engine.js?v=20261227b"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261227b"></script>
+<script src="js/ziwei-life-db.js?v=20261227b"></script>
+<script src="js/ziwei-ui.js?v=20261227b"></script>
+<script src="js/jiaoyang-reader.js?v=20261227b"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -2624,7 +2815,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .zw-dec-year{font-size:8.5px;}
 }
 
-/* ---------- 教养篇 · 五方五典 ---------- */
+/* ---------- 教养篇 · 九宫教养 ---------- */
 #p-jiaoyang{padding:16px 12px 100px;background:linear-gradient(180deg,rgba(255,250,240,.36),transparent 320px);}
 .jy-wrap{max-width:980px;margin:0 auto;width:100%;}
 #p-jiaoyang .backbar{max-width:980px;}
@@ -2634,17 +2825,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .jy-hero h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:32px;letter-spacing:8px;font-weight:700;color:#3E2B1E;margin:6px 0 0;}
 .jy-hero-sub{font-size:12px;color:#8A7A62;letter-spacing:1.5px;margin:5px 0 0;}
 .jy-lead{font-size:13px;line-height:1.9;color:#5F574A;margin:10px auto 0;max-width:680px;}
-.jy-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:". south ." "east center west" ". north .";gap:8px;max-width:720px;margin:18px auto 0;}
+.jy-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"southeast south southwest" "east center west" "northeast north northwest";gap:7px;max-width:780px;margin:18px auto 0;}
 .jy-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:82px;padding:8px 6px;border-radius:16px;border:1px solid rgba(140,112,76,.18);background:rgba(255,253,248,.72);cursor:pointer;font-family:inherit;color:#5F574A;box-shadow:0 4px 12px rgba(80,60,30,.05);transition:transform .15s,box-shadow .15s;}
 .jy-tile:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(80,60,30,.11);}
-.jy-tile .jy-dir{font-size:10px;letter-spacing:1.5px;opacity:.88;color:inherit;}
-.jy-tile .jy-nm{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:17px;font-weight:700;letter-spacing:1px;margin:2px 0 1px;color:inherit;}
-.jy-tile small{display:block;font-size:9.5px;line-height:1.5;color:#7A6F60;}
+.jy-tile .jy-dir{font-size:10.5px;letter-spacing:1px;opacity:.9;color:inherit;}
+.jy-tile .jy-nm{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px;font-weight:700;letter-spacing:1px;margin:2px 0 1px;color:inherit;}
+.jy-tile small{display:block;font-size:10px;line-height:1.5;color:#7A6F60;}
 .jy-tile.jy-south{grid-area:south;background:linear-gradient(160deg,#fff5f0,#fbe5da);border-color:rgba(190,80,55,.32);color:#8D2F20;}
 .jy-tile.jy-east{grid-area:east;background:linear-gradient(160deg,#f3faf3,#e0efdf);border-color:rgba(63,118,86,.35);color:#2D5B3F;}
 .jy-tile.jy-center{grid-area:center;background:linear-gradient(160deg,#fffaf0,#f5e6c6);border-color:rgba(180,136,77,.45);color:#6B4A1B;}
 .jy-tile.jy-west{grid-area:west;background:linear-gradient(160deg,#fcfbf8,#e9e5da);border-color:rgba(130,125,110,.3);color:#575248;}
 .jy-tile.jy-north{grid-area:north;background:linear-gradient(160deg,#eef5f8,#d9e6ec);border-color:rgba(45,80,100,.33);color:#203B4A;}
+.jy-tile.jy-southeast{grid-area:southeast;background:linear-gradient(160deg,#edf9f5,#d7efe6);border-color:rgba(40,120,108,.32);color:#1E5C55;}
+.jy-tile.jy-southwest{grid-area:southwest;background:linear-gradient(160deg,#edf7fa,#d6e8f0);border-color:rgba(54,98,125,.32);color:#24536A;}
+.jy-tile.jy-northeast{grid-area:northeast;background:linear-gradient(160deg,#f1f5fd,#dde5f5);border-color:rgba(75,95,145,.32);color:#344A7A;}
+.jy-tile.jy-northwest{grid-area:northwest;background:linear-gradient(160deg,#fbf5e6,#eee0c2);border-color:rgba(155,125,60,.34);color:#62501D;}
 .jy-map-note{text-align:center;font-size:10.5px;color:#9A8A73;margin:7px 0 0;}
 .jy-thesis{margin:16px auto 2px;max-width:860px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(180,136,77,.10),rgba(63,118,86,.06));border:1px solid rgba(180,136,77,.22);font-size:12.5px;line-height:1.85;color:#5F574A;text-align:center;}
 .jy-thesis b{color:#8B4513;}
@@ -2655,6 +2850,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .jy-sec.jy-north{border-left-color:#2F5366;}
 .jy-sec.jy-center{border-left-color:#B4884D;}
 .jy-sec.jy-method{border-left-color:#8B6F4E;}
+.jy-sec.jy-qian{border-left-color:#9A7B2D;}
+.jy-sec.jy-gen{border-left-color:#52679C;}
+.jy-sec.jy-xun{border-left-color:#2F7D73;}
+.jy-sec.jy-kun{border-left-color:#3E748E;}
 .jy-sec-head{display:flex;align-items:center;gap:12px;}
 .jy-seal{flex:0 0 auto;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:23px;font-weight:700;color:#fff;background:#B4884D;box-shadow:inset 0 0 0 2px rgba(255,255,255,.33);}
 .jy-sec.jy-east .jy-seal{background:#4F8A62;}
@@ -2662,6 +2861,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .jy-sec.jy-west .jy-seal{background:#8E8879;}
 .jy-sec.jy-north .jy-seal{background:#2F5366;}
 .jy-sec.jy-method .jy-seal{background:#8B6F4E;}
+.jy-sec.jy-qian .jy-seal{background:#9A7B2D;}
+.jy-sec.jy-gen .jy-seal{background:#52679C;}
+.jy-sec.jy-xun .jy-seal{background:#2F7D73;}
+.jy-sec.jy-kun .jy-seal{background:#3E748E;}
 .jy-sec-meta{font-size:10.5px;color:#9A8A73;letter-spacing:2px;}
 .jy-sec h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:23px;letter-spacing:2px;line-height:1.35;color:#3E3529;margin:1px 0 2px;}
 .jy-sec .jy-sub{font-size:12px;line-height:1.7;color:#7A6F60;}
@@ -2691,6 +2894,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .jy-list li{margin:3px 0;}
 .jy-note{font-size:10.5px;color:#8A7A62;line-height:1.75;margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(140,112,76,.05);}
 .jy-plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;}
+.jy-plan.jy-plan-nine{grid-template-columns:repeat(3,minmax(0,1fr));}
+.jy-plan-foot{font-size:11px;line-height:1.8;color:#7A6F60;margin:8px 0 0;text-align:center;}
 .jy-day{border:1px solid rgba(140,112,76,.16);border-radius:10px;padding:8px 9px;background:rgba(255,255,255,.62);font-size:11px;line-height:1.65;color:#5F574A;}
 .jy-day b{display:block;color:#5D2E0A;font-size:12px;margin-bottom:2px;}
 .jy-sources{font-size:10.5px;line-height:1.75;color:#8A7A62;margin-top:18px;padding:12px 14px;border-radius:14px;background:rgba(255,253,248,.65);border:1px solid rgba(140,112,76,.15);}
@@ -2702,16 +2907,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .jy-five{grid-template-columns:repeat(2,minmax(0,1fr));}
   .jy-five-item:last-child{grid-column:1 / -1;}
   .jy-plan{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .jy-plan.jy-plan-nine{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media(max-width:560px){
   #p-jiaoyang{padding:12px 8px 90px;}
   .jy-hero h1{font-size:28px;letter-spacing:6px;}
   .jy-lead{font-size:12px;}
   .jy-map{gap:5px;}
-  .jy-tile{min-height:70px;padding:6px 3px;border-radius:11px;}
-  .jy-tile .jy-dir{font-size:8.5px;letter-spacing:.5px;}
-  .jy-tile .jy-nm{font-size:14px;}
-  .jy-tile small{font-size:8px;line-height:1.35;}
+  .jy-tile{min-height:78px;padding:7px 3px;border-radius:11px;}
+  .jy-tile .jy-dir{font-size:9px;letter-spacing:.25px;}
+  .jy-tile .jy-nm{font-size:15px;}
+  .jy-tile small{font-size:8.5px;line-height:1.42;}
   .jy-thesis{font-size:11.5px;padding:10px 12px;}
   .jy-sec{padding:14px 12px 12px;border-left-width:4px;border-radius:16px;}
   .jy-sec-head{gap:9px;}
@@ -2839,7 +3045,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   <div class="jy-reader-panel" role="dialog" aria-modal="true" aria-labelledby="jy-reader-title">
     <div class="jy-reader-top">
       <div class="jy-reader-heading">
-        <div class="jy-reader-kicker">教养篇 · 五方五典 · 典籍阅读</div>
+        <div class="jy-reader-kicker">教养篇 · 九宫教养 · 典籍阅读</div>
         <h2 id="jy-reader-title">典籍阅读</h2>
         <div id="jy-reader-sub" class="jy-reader-sub"></div>
       </div>
