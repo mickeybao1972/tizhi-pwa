@@ -45,6 +45,7 @@
     'mao-yugong': { file: 'mao-yugong.json', badge: '全文' },
     'mao-qinyuanchun': { file: 'mao-qinyuanchun.json', badge: '全文' },
     'mao-poems': { file: 'mao-poems.json', badge: '诗词编年' },
+    'wang-yangming': { file: 'wang-yangming.json', badge: '选读对照' },
     'wu-yinfu': { file: 'wu-yinfu-full.json', badge: '全本原典' },
     'wu-huangting': { file: 'wu-huangting-full.json', badge: '全本原典' },
     'wu-cantongqi': { file: 'wu-cantongqi-full.json', badge: '全本原典' },
@@ -91,7 +92,7 @@
     ['曾国藩家书', 'zengjiashu'], ['海国图志', 'haiguo-shengshi']
   ];
   var PERSON_KEYS = [
-    ['曹操', 'caocao'], ['毛泽东', 'mao-poems'], ['曾国藩', 'zengjiashu'], ['苏轼', 'sushi']
+    ['曹操', 'caocao'], ['毛泽东', 'mao-poems'], ['王阳明', 'wang-yangming'], ['曾国藩', 'zengjiashu'], ['苏轼', 'sushi']
   ];
   var WUSHU_KEYS = [
     ['黄帝阴符经', 'wu-yinfu'], ['黄庭经', 'wu-huangting'], ['周易参同契', 'wu-cantongqi'], ['悟真篇', 'wu-wuzhen'],
