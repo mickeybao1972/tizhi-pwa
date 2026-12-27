@@ -653,7 +653,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261227b"></script>
+<script src="js/i18n.js?v=20261227c"></script>
 
 
 
@@ -841,7 +841,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261227b"></script>
+<script src="js/app-core.js?v=20261227c"></script>
 
 
 
@@ -1195,7 +1195,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261227b"></script>
+<script src="js/app-disc.js?v=20261227c"></script>
 
 
 
@@ -1631,11 +1631,117 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <span class="jy-dir">乾6 · 西北 · 金 · 求真</span><span class="jy-nm">经典科学</span><small>数学 · 牛顿<br>实验 · 经典物理</small>
       </button>
     </div>
-    <div class="jy-map-note">后天八卦配洛书：戴九履一，左三右七，二四为肩，六八为足，五居中央。<br>点一宫进入；九宫是阅读地图，不是严格学科分类。</div>
+    <div class="jy-map-note">后天八卦配洛书：戴九履一，左三右七，二四为肩，六八为足，五居中央。<br>点一宫进入；九宫是阅读地图，不是严格学科分类。<br><button type="button" class="jy-textbook-jump" onclick="var e=document.getElementById('jy-textbook');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">📚 从熟悉的课本读起 →</button></div>
 
     <div class="jy-thesis">
       <b>九宫总纲：</b>四教安顿心（儒、释、道、耶），四学打开眼（经典科学、现代科学、人文、西医）；中五经世，把学到的一切落到今天具体的人与事上。
     </div>
+
+    <!-- 教材里的九宫 -->
+    <section class="jy-sec jy-textbook" id="jy-textbook">
+      <div class="jy-sec-head">
+        <div class="jy-seal">材</div>
+        <div>
+          <div class="jy-sec-meta">教材里的九宫 · 九年义务教育 → 本科通识基础</div>
+          <h2>从熟悉的课本，回到九宫</h2>
+          <div class="jy-sub">你背过的诗、做过的实验、记过的朝代表，都可以成为进入文明的入口。</div>
+        </div>
+      </div>
+      <p>九宫不是一个陌生的新学科。把小学、初中、高中到大学本科基础课里学过的东西放回来看，它们早就分属九宫：科学课做实验，语文课读诗文，历史课看兴亡，道法课学是非，生物课认识身体。先从熟悉处进门，再顺着这一门回到原典。</p>
+      <div class="jy-tb-note"><b>版本说明：</b>下面按统编／人教版等常见教材的话题与经典篇目举例；篇目和年级随版本、地区略有差异，以你手里的课本为准。这里列的是课程地图与原典入口，不复制现代教材的整本编排；标注可点的书名，可在本站读原文。</div>
+      <div class="jy-tb-grid">
+        <details class="jy-tb-lane" data-gong="qian" open>
+          <summary><span class="jy-tb-gong">乾6</span><b>经典科学</b><span class="jy-tb-tag">求真</span></summary>
+          <div class="jy-tb-levels">
+            <p><span class="jy-tb-level">小学</span>科学：观察与记录、简单机械、物质的变化、太阳系——先学会问“为什么”。</p>
+            <p><span class="jy-tb-level">初中</span>物理：速度、牛顿第一定律、压强与浮力；化学：质量守恒、元素周期表；数学：勾股定理、一次函数。</p>
+            <p><span class="jy-tb-level">高中</span>物理：匀变速直线运动、牛顿运动定律、机械能守恒；数学：函数与导数；化学：化学平衡。</p>
+            <p><span class="jy-tb-level">本科</span>高等数学、线性代数、大学物理、大学化学；以及各专业的概率统计与实验课。</p>
+            <p class="jy-tb-link"><b>从课本到原典：</b>从“读定理”走到“看证明”，可接欧几里得《几何原本》、牛顿《自然哲学的数学原理》、伽利略《关于两门新科学的对话》。</p>
+          </div>
+        </details>
+        <details class="jy-tb-lane" data-gong="gen">
+          <summary><span class="jy-tb-gong">艮8</span><b>现代科学</b><span class="jy-tb-tag">拓界</span></summary>
+          <div class="jy-tb-levels">
+            <p><span class="jy-tb-level">小学</span>科学：植物的生长、天气与季节、技术与工程——发现问题，做一个小装置。</p>
+            <p><span class="jy-tb-level">初中</span>物理：电磁波、原子与核能初步；生物：遗传与变异；信息科技：算法、数据与网络。</p>
+            <p><span class="jy-tb-level">高中</span>物理：相对论初步、波粒二象性；生物：基因的表达、生态与环境；信息技术：人工智能初步。</p>
+            <p><span class="jy-tb-level">本科</span>大学物理（近代物理）、概率论与数理统计、数据结构、人工智能导论、复杂系统与数据科学。</p>
+            <p class="jy-tb-link"><b>拓界的提醒：</b>AI 是数学、数据与工程，不是“无源的神力”；量子力学讲概率与测量，不是“心想事成”。先学会看证据，再谈新范式。</p>
+          </div>
+        </details>
+        <details class="jy-tb-lane" data-gong="xun">
+          <summary><span class="jy-tb-gong">巽4</span><b>人文</b><span class="jy-tb-tag">求明 · 求美</span></summary>
+          <div class="jy-tb-levels">
+            <p><span class="jy-tb-level">小学</span>语文：古诗、寓言、民间故事；音乐与美术：唱一首歌、画一幅画；道法：尊重与倾听。</p>
+            <p><span class="jy-tb-level">初中</span>语文：《诗经》二首、《论语》十二章、《桃花源记》《小石潭记》《岳阳楼记》《醉翁亭记》；历史：中国古代史；艺术：音乐、美术。</p>
+            <p><span class="jy-tb-level">高中</span>语文：《赤壁赋》《兰亭集序》《师说》《阿房宫赋》《项脊轩志》；历史：中外历史纲要；政治：哲学与文化。</p>
+            <p><span class="jy-tb-level">本科</span>大学语文、中国文学史、中国通史、西方哲学史、艺术概论；各校通识课程的哲学、美学与艺术鉴赏。</p>
+            <p class="jy-tb-link"><b>从背诵到理解：</b>同一篇课文，不只问“考什么”，也问：作者看见了什么、他为什么这样写、这和我今天的处境有什么关系。可点读本站 <span class="jy-title-link" data-jy-open="lunyu" role="button" tabindex="0">《论语》</span>、<span class="jy-title-link" data-jy-open="mengzi" role="button" tabindex="0">《孟子》</span>、<span class="jy-title-link" data-jy-open="daxue" role="button" tabindex="0">《大学》</span>、<span class="jy-title-link" data-jy-open="zhongyong" role="button" tabindex="0">《中庸》</span>。</p>
+          </div>
+        </details>
+        <details class="jy-tb-lane" data-gong="kun">
+          <summary><span class="jy-tb-gong">坤2</span><b>西医</b><span class="jy-tb-tag">求生</span></summary>
+          <div class="jy-tb-levels">
+            <p><span class="jy-tb-level">小学</span>科学：人体与健康、常用急救常识；体育与健康：卫生习惯、运动安全。</p>
+            <p><span class="jy-tb-level">初中</span>生物学：人体生理、神经系统、传染病与免疫；化学：营养物质；体育与健康：心肺耐力。</p>
+            <p><span class="jy-tb-level">高中</span>生物学：分子与细胞、稳态与调节、遗传与进化、免疫；实验：显微观察与对照实验。</p>
+            <p><span class="jy-tb-level">本科</span>大学生健康教育、急救技能；医学相关专业的生理学、病理学、药理学、流行病学与公共卫生，及其他专业的健康通识课。</p>
+            <p class="jy-tb-link"><b>先学什么：</b>洗手、疫苗、无菌、抗生素合理使用、循证思维；不拿偏方、短视频或 AI 替代正规诊断。</p>
+          </div>
+        </details>
+        <details class="jy-tb-lane" data-gong="li">
+          <summary><span class="jy-tb-gong">离9</span><b>大乘佛教</b><span class="jy-tb-tag">慈悲</span></summary>
+          <div class="jy-tb-levels">
+            <p><span class="jy-tb-level">小学</span>语文/道德与法治：善良、感恩、照顾他人；名著阅读里的《西游记》故事。</p>
+            <p><span class="jy-tb-level">初中</span>历史：佛教的创立、汉代佛教传入、玄奘西行；语文：《西游记》整本书阅读、相关古诗。</p>
+            <p><span class="jy-tb-level">高中</span>历史：佛教东传与中外文化交流；语文：古诗文中的禅意与人生感怀；政治：中华优秀传统文化的相关内容。</p>
+            <p><span class="jy-tb-level">本科</span>宗教学导论、中国哲学史、佛教史、宗教社会学、中华文化通识课（依学校设置）。</p>
+            <p class="jy-tb-link"><b>回到原典：</b><span class="jy-title-link" data-jy-open="xinjing" role="button" tabindex="0">《心经》</span>、<span class="jy-title-link" data-jy-open="jingang" role="button" tabindex="0">《金刚经》</span>、<span class="jy-title-link" data-jy-open="tanjing" role="button" tabindex="0">《六祖坛经》</span>、<span class="jy-title-link" data-jy-open="dizang" role="button" tabindex="0">《地藏经》</span>。先读原文，再看注疏；不把佛教只当“求保佑”。</p>
+          </div>
+        </details>
+        <details class="jy-tb-lane" data-gong="zhen">
+          <summary><span class="jy-tb-gong">震3</span><b>儒教</b><span class="jy-tb-tag">仁礼</span></summary>
+          <div class="jy-tb-levels">
+            <p><span class="jy-tb-level">小学</span>道德与法治：诚实、尊重、责任、规则；语文：古代名人故事、孝敬与友爱的诗文。</p>
+            <p><span class="jy-tb-level">初中</span>语文：《论语》十二章、《孟子》三章、《礼记》二则（《虽有嘉肴》《大道之行也》）；历史：百家争鸣。</p>
+            <p><span class="jy-tb-level">高中</span>语文：《劝学》《师说》《论语》十二章；政治：哲学与文化；历史：儒家思想的发展。</p>
+            <p><span class="jy-tb-level">本科</span>中国思想史、儒家哲学、中国伦理思想史、中国传统文化通识；原文可读 <span class="jy-title-link" data-jy-open="lunyu" role="button" tabindex="0">《论语》</span>、<span class="jy-title-link" data-jy-open="mengzi" role="button" tabindex="0">《孟子》</span>、<span class="jy-title-link" data-jy-open="daxue" role="button" tabindex="0">《大学》</span>、<span class="jy-title-link" data-jy-open="zhongyong" role="button" tabindex="0">《中庸》</span>。</p>
+            <p class="jy-tb-link"><b>把修身落到今天：</b>作业写完没有？答应的事做到没有？犯错了，是找借口还是改？</p>
+          </div>
+        </details>
+        <details class="jy-tb-lane" data-gong="dui">
+          <summary><span class="jy-tb-gong">兑7</span><b>基督教</b><span class="jy-tb-tag">信望爱</span></summary>
+          <div class="jy-tb-levels">
+            <p><span class="jy-tb-level">小学</span>道德与法治/艺术：世界文化的多样性、关爱与公益；从西方节日与艺术作品中认识文化符号。</p>
+            <p><span class="jy-tb-level">初中</span>世界历史：基督教的兴起、中世纪欧洲、文艺复兴与宗教改革。</p>
+            <p><span class="jy-tb-level">高中</span>历史：中古时期的世界、近代西方民族国家、宗教改革；语文：西方文学与文化中的基督教意象。</p>
+            <p><span class="jy-tb-level">本科</span>西方文明史、世界宗教概论、《圣经》文学、神学导论等（依学校课程设置）。</p>
+            <p class="jy-tb-link"><b>读法提醒：</b>把它当作人类文明的重要组成部分来学；尊重不同传统，不以概念标签代替原文，也不以宗教立场代替他人信仰自由。</p>
+          </div>
+        </details>
+        <details class="jy-tb-lane" data-gong="kan">
+          <summary><span class="jy-tb-gong">坎1</span><b>道教</b><span class="jy-tb-tag">自然</span></summary>
+          <div class="jy-tb-levels">
+            <p><span class="jy-tb-level">小学</span>科学/语文：观察自然、春秋时令、山水诗；“上善若水”等名句常见于拓展阅读。</p>
+            <p><span class="jy-tb-level">初中</span>语文：《庄子》二则（《北冥有鱼》《庄子与惠子游于濠梁之上》）；历史：道家与道教；地理：山水与生态。</p>
+            <p><span class="jy-tb-level">高中</span>语文：《老子》四章、《庄子》选读；政治：哲学与文化；历史：道教与中华文化。</p>
+            <p><span class="jy-tb-level">本科</span>中国哲学史、道家道教文化、中国文化概论；可点读本站 <span class="jy-title-link" data-jy-open="daodejing" role="button" tabindex="0">《道德经》</span>、<span class="jy-title-link" data-jy-open="zhuangzi-inner" role="button" tabindex="0">《庄子·内篇》</span>。</p>
+            <p class="jy-tb-link"><b>读法：</b>学“自然、无为、知止”，不把养生术当成长生保证；山医命相卜留在道教传统中读，不当作现代科学结论。</p>
+          </div>
+        </details>
+        <details class="jy-tb-lane" data-gong="center">
+          <summary><span class="jy-tb-gong">中5</span><b>经世 · 政治</b><span class="jy-tb-tag">求治</span></summary>
+          <div class="jy-tb-levels">
+            <p><span class="jy-tb-level">小学</span>道德与法治：班级规则、公共生活、责任、爱国；语文：《少年中国说》等家国情怀篇目。</p>
+            <p><span class="jy-tb-level">初中</span>道德与法治：宪法、权利义务、国家机构；历史：中国古代史、中国近现代史。</p>
+            <p><span class="jy-tb-level">高中</span>思想政治：《中国特色社会主义》《经济与社会》《政治与法治》《哲学与文化》；历史：中外历史纲要。</p>
+            <p><span class="jy-tb-level">本科</span>思想道德与法治、中国近现代史纲要、马克思主义基本原理、毛泽东思想和中国特色社会主义理论体系概论、习近平新时代中国特色社会主义思想概论；经济学、管理学、法学概论等通识课。</p>
+            <p class="jy-tb-link"><b>把课本变成担当：</b>不背口号，先问三句——这件事为谁做？凭什么做？做完谁来承担后果？</p>
+          </div>
+        </details>
+      </div>
+    </section>
 
     <!-- 东 · 儒 -->
     <section class="jy-sec jy-east" id="jy-east">
@@ -2167,7 +2273,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261227b"></script>
+<script src="js/patch-lunar-umd.js?v=20261227c"></script>
 
 
 
@@ -2214,25 +2320,25 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261227b"></script>
-<script src="js/bazi-core.js?v=20261227b"></script>
-<script src="js/bazi-children-v3.js?v=20261227b"></script><script src="js/bazi-time-dimension.js?v=20261227b"></script>
+      <script src="js/archive-store.js?v=20261227c"></script>
+<script src="js/bazi-core.js?v=20261227c"></script>
+<script src="js/bazi-children-v3.js?v=20261227c"></script><script src="js/bazi-time-dimension.js?v=20261227c"></script>
 
-<script src="js/bazi-init.js?v=20261227b"></script>
+<script src="js/bazi-init.js?v=20261227c"></script>
 
-<script src="js/bazi-shehui.js?v=20261227b"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261227c"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261227b"></script>
-<script src="js/app-init.js?v=20261227b"></script>
-<script src="js/ziwei-engine.js?v=20261227b"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261227b"></script>
-<script src="js/ziwei-life-db.js?v=20261227b"></script>
-<script src="js/ziwei-ui.js?v=20261227b"></script>
-<script src="js/jiaoyang-reader.js?v=20261227b"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261227c"></script>
+<script src="js/app-init.js?v=20261227c"></script>
+<script src="js/ziwei-engine.js?v=20261227c"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261227c"></script>
+<script src="js/ziwei-life-db.js?v=20261227c"></script>
+<script src="js/ziwei-ui.js?v=20261227c"></script>
+<script src="js/jiaoyang-reader.js?v=20261227c"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -2854,6 +2960,38 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .jy-sec.jy-gen{border-left-color:#52679C;}
 .jy-sec.jy-xun{border-left-color:#2F7D73;}
 .jy-sec.jy-kun{border-left-color:#3E748E;}
+
+/* ---------- 教材里的九宫 ---------- */
+.jy-sec.jy-textbook{border-left-color:#8B6F4E;}
+.jy-sec.jy-textbook .jy-seal{background:#8B6F4E;}
+.jy-tb-note{font-size:10.5px;line-height:1.75;color:#8A7A62;background:rgba(140,112,76,.05);border:1px solid rgba(140,112,76,.13);border-radius:9px;padding:8px 10px;margin:8px 0 10px;}
+.jy-tb-note b{color:#8B4513;}
+.jy-tb-grid{display:grid;gap:7px;margin-top:8px;}
+.jy-tb-lane{border:1px solid rgba(140,112,76,.16);border-left:4px solid #B4884D;border-radius:10px;background:rgba(255,255,255,.5);}
+.jy-tb-lane[data-gong="qian"]{border-left-color:#9A7B2D;}
+.jy-tb-lane[data-gong="gen"]{border-left-color:#52679C;}
+.jy-tb-lane[data-gong="xun"]{border-left-color:#2F7D73;}
+.jy-tb-lane[data-gong="kun"]{border-left-color:#3E748E;}
+.jy-tb-lane[data-gong="li"]{border-left-color:#C7523B;}
+.jy-tb-lane[data-gong="zhen"]{border-left-color:#4F8A62;}
+.jy-tb-lane[data-gong="dui"]{border-left-color:#918A7B;}
+.jy-tb-lane[data-gong="kan"]{border-left-color:#2F5366;}
+.jy-tb-lane[data-gong="center"]{border-left-color:#B4884D;}
+.jy-tb-lane summary{display:flex;align-items:center;gap:7px;padding:8px 11px;cursor:pointer;list-style:none;font-size:13px;color:#5D2E0A;}
+.jy-tb-lane summary::-webkit-details-marker{display:none;}
+.jy-tb-lane summary:hover{background:rgba(180,136,77,.06);border-radius:7px;}
+.jy-tb-lane summary::after{content:"＋";margin-left:auto;color:#9A8A73;font-size:13px;font-weight:700;}
+.jy-tb-lane[open] summary::after{content:"－";}
+.jy-tb-gong{font-size:10px;font-weight:700;color:#8B4513;background:rgba(180,136,77,.13);border-radius:999px;padding:1px 7px;white-space:nowrap;line-height:1.7;}
+.jy-tb-lane summary b{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:16px;color:#5D2E0A;letter-spacing:.5px;}
+.jy-tb-tag{font-size:10.5px;color:#8A7A62;}
+.jy-tb-levels{padding:0 12px 10px;}
+.jy-tb-levels p{font-size:11.5px;line-height:1.8;margin:4px 0;color:#5F574A;}
+.jy-tb-level{display:inline-block;min-width:34px;text-align:center;font-size:10px;font-weight:700;color:#fff;background:#8B6F4E;border-radius:5px;padding:0 5px;margin-right:5px;line-height:1.6;vertical-align:1px;}
+.jy-tb-levels .jy-tb-link{border-top:1px dashed rgba(140,112,76,.22);padding-top:5px;margin-top:6px;color:#4F5A52;}
+.jy-tb-levels .jy-tb-link b{color:#8B4513;}
+.jy-textbook-jump{display:inline-block;margin-top:2px;padding:0;background:none;border:none;border-bottom:1px dotted rgba(139,69,19,.55);font-family:inherit;font-size:11px;font-weight:700;color:#8B4513;line-height:1.5;cursor:pointer;}
+.jy-textbook-jump:hover,.jy-textbook-jump:focus{color:#A64B1A;border-bottom-style:solid;outline:none;}
 .jy-sec-head{display:flex;align-items:center;gap:12px;}
 .jy-seal{flex:0 0 auto;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:23px;font-weight:700;color:#fff;background:#B4884D;box-shadow:inset 0 0 0 2px rgba(255,255,255,.33);}
 .jy-sec.jy-east .jy-seal{background:#4F8A62;}
@@ -2927,6 +3065,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .jy-quote{font-size:13.5px;padding:8px 10px;}
   .jy-sec p,.jy-list{font-size:11.5px;}
   .jy-book,.jy-person{padding:8px 9px;}
+  .jy-tb-lane summary{font-size:12.5px;padding:8px 9px;}
+  .jy-tb-lane summary b{font-size:15px;}
+  .jy-tb-levels{padding:0 9px 9px;}
+  .jy-tb-levels p{font-size:11px;line-height:1.75;}
+  .jy-tb-gong{font-size:9.5px;padding:1px 6px;}
 }
 
 /* ---------- 教养篇 · 典籍阅读器 ---------- */
