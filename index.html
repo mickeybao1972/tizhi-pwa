@@ -653,7 +653,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261227ag"></script>
+<script src="js/i18n.js?v=20261227ah"></script>
 
 
 
@@ -841,7 +841,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261227ag"></script>
+<script src="js/app-core.js?v=20261227ah"></script>
 
 
 
@@ -1195,7 +1195,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261227ag"></script>
+<script src="js/app-disc.js?v=20261227ah"></script>
 
 
 
@@ -2860,6 +2860,125 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <li><b>不是新理论一句话推翻旧理论：</b>牛顿力学至今在低速、宏观、弱引力下准确；相对论和量子力学是扩大边界。科学史的每一步，都既继承又修正。</li>
       </ul>
 
+      <h3>科学长河 · 世界与中国同轴时间线</h3>
+      <p>把两套传统放在同一根时间轴上对照：它们各有自己的问题、方法和节奏。下面按年代从早到晚排列；条目的间距是阅读顺序，不是按年份比例的坐标轴。</p>
+      <div class="jy-tl-wrap">
+        <div class="jy-tl-controls" role="group" aria-label="科学时间轴筛选">
+          <button type="button" class="jy-tl-btn active" data-jy-track="all" aria-pressed="true" onclick="jyScienceTimeline('all')">全部 · 21</button>
+          <button type="button" class="jy-tl-btn" data-jy-track="world" aria-pressed="false" onclick="jyScienceTimeline('world')">世界 · 12</button>
+          <button type="button" class="jy-tl-btn" data-jy-track="china" aria-pressed="false" onclick="jyScienceTimeline('china')">中国 · 9</button>
+          <span class="jy-tl-count" id="jy-tl-count" aria-live="polite">显示 21 个节点</span>
+        </div>
+        <ol class="jy-tl" id="jy-science-timeline">
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">前3000–前600</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>早期文明的观测与算法</b></div><p class="jy-tl-desc">巴比伦泥板记录行星运动，埃及丈量土地、制定历法，印度发展天文与算术；经验、记录和算法先行。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">前6世纪</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>古希腊：追问自然</b></div><p class="jy-tl-desc">泰勒斯、毕达哥拉斯等从神话转向“万物本原”；柏拉图、亚里士多德建立逻辑、分类与自然哲学。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">约前300</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>欧几里得《几何原本》</b></div><p class="jy-tl-desc">定义—公设—公理—证明：把几何组织成演绎体系，也教人“什么叫证明”。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">约前287–前212</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>阿基米德：数学进入力学</b></div><p class="jy-tl-desc">杠杆、浮力、穷竭法；把几何证明与工程、测量结合起来。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="china">
+            <div class="jy-tl-year">约1世纪</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>《九章算术》成书</b></div><p class="jy-tl-desc">246题、九章：分数、比例、线性方程组、负数、勾股。旧说张苍、耿寿昌等做过删补，不能算张苍独著。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="china">
+            <div class="jy-tl-year">132</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>张衡的候风地动仪</b></div><p class="jy-tl-desc">浑天说、水运浑天仪、候风地动仪；《灵宪》讨论月食与宇宙无限。原器已失传，今为复原研究。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="china">
+            <div class="jy-tl-year">263</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>刘徽注《九章算术》</b></div><p class="jy-tl-desc">创割圆术，从圆内接正多边形逼近圆，得 π≈3.1416；让算法有理由、有证明。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="china">
+            <div class="jy-tl-year">429–500</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>祖冲之与《大明历》</b></div><p class="jy-tl-desc">π 算到 3.1415926–3.1415927，提出密率 355/113；祖暅原理求球体积；历法引入岁差。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">约1021</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>伊本·海什木《光学之书》</b></div><p class="jy-tl-desc">暗室、反射与折射实验；视觉来自光进入眼睛，而不是眼睛发光。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="china">
+            <div class="jy-tl-year">1086–1093</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>沈括《梦溪笔谈》</b></div><p class="jy-tl-desc">记磁偏角、凹面镜成像、隙积术、会圆术，也记下毕昇活字印刷、石油等技术与物产。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="china">
+            <div class="jy-tl-year">1281</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>郭守敬《授时历》</b></div><p class="jy-tl-desc">四海测验、简仪与仰仪；岁实 365.2425 日，与后来公历的数值相同。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1543</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>哥白尼《天体运行论》</b></div><p class="jy-tl-desc">日心说：太阳居中、地球自转与公转；用更简洁的模型解释行星逆行。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="china">
+            <div class="jy-tl-year">1596</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>《本草纲目》刊行</b></div><p class="jy-tl-desc">李时珍：近1900种药物，按自然属性分类；书本知识与田野调查结合。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="china">
+            <div class="jy-tl-year">1607</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>《几何原本》前六卷汉译</b></div><p class="jy-tl-desc">徐光启与利玛窦合译；把西方演绎数学带入中文世界，是中西会通的一个节点。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1609–1619</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>开普勒的行星定律</b></div><p class="jy-tl-desc">椭圆轨道、面积速度定律、周期—半长轴关系；用第谷的数据校正自己的模型。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1609–1638</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>伽利略：望远镜与实验</b></div><p class="jy-tl-desc">木星卫星、金星相位、落体与惯性；《关于两门新科学的对话》把实验和数学结合。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="china">
+            <div class="jy-tl-year">1637</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag china">中国</span><b>宋应星《天工开物》</b></div><p class="jy-tl-desc">十八章：农业、纺织、矿冶、造纸、印刷、火药、舟车等；走访匠人，记录工艺流程。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1661–1662</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>波义耳与实验化学</b></div><p class="jy-tl-desc">空气泵、气体弹性；《怀疑的化学家》主张公开、可重复的实验，化学从秘术走向公开科学。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1687</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>牛顿《自然哲学的数学原理》</b></div><p class="jy-tl-desc">三条运动定律与万有引力，把天上和地上的运动统一；微积分与莱布尼茨各自独立发明。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1789</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>拉瓦锡《化学基础论》</b></div><p class="jy-tl-desc">质量守恒、氧、元素表与化学命名；把精密天平带进化学，建立定量化学。</p></div>
+          </li>
+          <li class="jy-tl-item" data-track="world">
+            <div class="jy-tl-year">1831</div>
+            <div class="jy-tl-rail" aria-hidden="true"><span class="jy-tl-dot"></span></div>
+            <div class="jy-tl-card"><div class="jy-tl-head"><span class="jy-tl-tag world">世界</span><b>法拉第：发现电磁感应</b></div><p class="jy-tl-desc">实验发现感应电流，提出场与力线的图像；电磁学进入新阶段，也为后来的电力技术开路。</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="jy-note">这条时间轴把两套传统放在同一时间尺度上：欧几里得、阿基米德与《九章算术》相隔数百年；张衡、祖冲之活跃时，欧洲正处罗马帝国后期至中世纪早期；牛顿与郭守敬相隔四百年。并排是为了看清不同路径，不是把一种传统当作另一种的“预备阶段”。</div>
+
       <h3>经典科学名人堂 · 十位</h3>
       <p>不按“谁最伟大”排名，只看十个人怎样提出问题、使用什么方法、留下什么书，以及他们和错误、争议、时代的关系。科学家不是神，他们也会错、会固执；科学之所以能前进，靠的是让证据说话。</p>
       <div class="jy-people">
@@ -3290,7 +3409,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261227ag"></script>
+<script src="js/patch-lunar-umd.js?v=20261227ah"></script>
 
 
 
@@ -3337,25 +3456,25 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261227ag"></script>
-<script src="js/bazi-core.js?v=20261227ag"></script>
-<script src="js/bazi-children-v3.js?v=20261227ag"></script><script src="js/bazi-time-dimension.js?v=20261227ag"></script>
+      <script src="js/archive-store.js?v=20261227ah"></script>
+<script src="js/bazi-core.js?v=20261227ah"></script>
+<script src="js/bazi-children-v3.js?v=20261227ah"></script><script src="js/bazi-time-dimension.js?v=20261227ah"></script>
 
-<script src="js/bazi-init.js?v=20261227ag"></script>
+<script src="js/bazi-init.js?v=20261227ah"></script>
 
-<script src="js/bazi-shehui.js?v=20261227ag"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261227ah"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261227ag"></script>
-<script src="js/app-init.js?v=20261227ag"></script>
-<script src="js/ziwei-engine.js?v=20261227ag"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261227ag"></script>
-<script src="js/ziwei-life-db.js?v=20261227ag"></script>
-<script src="js/ziwei-ui.js?v=20261227ag"></script>
-<script src="js/jiaoyang-reader.js?v=20261227ag"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261227ah"></script>
+<script src="js/app-init.js?v=20261227ah"></script>
+<script src="js/ziwei-engine.js?v=20261227ah"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261227ah"></script>
+<script src="js/ziwei-life-db.js?v=20261227ah"></script>
+<script src="js/ziwei-ui.js?v=20261227ah"></script>
+<script src="js/jiaoyang-reader.js?v=20261227ah"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -4197,6 +4316,37 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .jy-palace-btn{font-size:11px;padding:4px 7px;}
   .jy-palace-here{font-size:13px;min-width:100px;}
 }
+/* 教养篇 · 科学长河时间线 */
+.jy-tl-wrap{margin-top:10px;}
+.jy-tl-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 11px;}
+.jy-tl-btn{border:1px solid rgba(180,136,77,.32);background:rgba(255,255,255,.68);color:#704818;font-family:inherit;font-size:11px;padding:4px 10px;border-radius:999px;cursor:pointer;line-height:1.5;}
+.jy-tl-btn:hover{border-color:#B58A57;}
+.jy-tl-btn.active{background:#8B5A2B;color:#fff;border-color:#8B5A2B;}
+.jy-tl-count{margin-left:auto;font-size:10.5px;color:#8A7A62;}
+.jy-tl{list-style:none;margin:0;padding:0;}
+.jy-tl-item{display:grid;grid-template-columns:72px 20px minmax(0,1fr);column-gap:8px;align-items:start;}
+.jy-tl-year{padding-top:8px;text-align:right;font-size:11px;font-weight:700;line-height:1.55;letter-spacing:.2px;color:#8A6B42;}
+.jy-tl-rail{position:relative;align-self:stretch;display:flex;justify-content:center;}
+.jy-tl-rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(196,154,108,.6),rgba(120,145,145,.55));}
+.jy-tl-item:first-child .jy-tl-rail::before{top:13px;}
+.jy-tl-item:last-child .jy-tl-rail::before{bottom:auto;height:25px;}
+.jy-tl-dot{position:relative;z-index:1;display:block;width:10px;height:10px;margin-top:13px;border-radius:50%;background:#FFF8EC;border:3px solid #B07A3C;box-shadow:0 0 0 3px rgba(255,250,240,.9);}
+.jy-tl-item[data-track="china"] .jy-tl-dot{border-color:#4E806D;background:#F4FBF5;}
+.jy-tl-card{border:1px solid rgba(180,136,77,.22);border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(250,245,235,.58));padding:7px 11px 7px;margin:0 0 8px;}
+.jy-tl-item[data-track="china"] .jy-tl-card{border-color:rgba(78,128,109,.25);background:linear-gradient(160deg,rgba(252,255,250,.76),rgba(240,248,241,.55));}
+.jy-tl-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15.5px;font-weight:700;line-height:1.45;color:#442A16;}
+.jy-tl-tag{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;line-height:1.5;white-space:nowrap;}
+.jy-tl-tag.world{background:#F6E8D2;color:#8A5726;}
+.jy-tl-tag.china{background:#DCEFE4;color:#376553;}
+.jy-tl-desc{margin:3px 0 0;font-size:11.5px;line-height:1.72;color:#5C5A50;}
+@media(max-width:640px){
+  .jy-tl-item{grid-template-columns:56px 16px minmax(0,1fr);column-gap:5px;}
+  .jy-tl-year{font-size:10px;padding-top:7px;line-height:1.35;}
+  .jy-tl-head{font-size:14px;}
+  .jy-tl-desc{font-size:11px;line-height:1.68;}
+  .jy-tl-count{flex-basis:100%;margin-left:0;}
+}
+
 /* 教养篇：书名即阅读入口（不再单独显示阅读按钮） */
 .jy-title-link{cursor:pointer;border-radius:4px;color:inherit;transition:color .15s,background .15s;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(180,136,77,.55);text-underline-offset:3px;}
 .jy-title-link:hover,.jy-title-link:focus{color:#A64B1A;background:rgba(180,136,77,.12);text-decoration:underline;text-decoration-style:solid;text-underline-offset:3px;outline:none;}

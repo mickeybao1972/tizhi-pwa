@@ -427,6 +427,28 @@
   global.jyShowOverview = jyShowOverview;
   global.jyPalaceStep = jyPalaceStep;
 
+  // ── 科学长河 · 时间线筛选（全部 / 世界 / 中国）──
+  function jyScienceTimeline(track) {
+    var ol = $('jy-science-timeline');
+    if (!ol) return;
+    var items = ol.querySelectorAll('.jy-tl-item');
+    var shown = 0;
+    for (var i = 0; i < items.length; i++) {
+      var show = track === 'all' || items[i].getAttribute('data-track') === track;
+      items[i].style.display = show ? '' : 'none';
+      if (show) shown++;
+    }
+    var btns = document.querySelectorAll('.jy-tl-btn[data-jy-track]');
+    for (var b = 0; b < btns.length; b++) {
+      var on = btns[b].getAttribute('data-jy-track') === track;
+      btns[b].classList.toggle('active', on);
+      btns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var c = $('jy-tl-count');
+    if (c) c.textContent = '显示 ' + shown + ' 个节点';
+  }
+  global.jyScienceTimeline = jyScienceTimeline;
+
   global.openJyReader = openJyReader;
   global.closeJyReader = closeJyReader;
   global.JY_READER_BOOKS = BOOKS;
