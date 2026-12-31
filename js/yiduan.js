@@ -248,12 +248,14 @@
   function renderHistory() {
     var box = $('yd-history-list'); if (!box) return;
     var arr = readHistory();
-    if (!arr.length) { box.innerHTML = '<div class="yd-history-empty">还没有卦录。起一卦后会自动保存在这台设备的浏览器里。</div>'; return; }
+    var count = $('yd-history-count');
+    if (!arr.length) { if (count) count.textContent = '只存本机 · 每条可单独删除'; box.innerHTML = '<div class="yd-history-empty">还没有卦录。起一卦后会自动保存在这台设备的浏览器里。</div>'; return; }
+    if (count) count.textContent = '共 ' + arr.length + ' 条 · 只存本机';
     var s = '';
     for (var i = 0; i < arr.length; i++) {
       var r = arr[i], lines = r.lines || [], bits = bitsOfLines(lines), nm = (DATA[bits] || {}).name || '未知卦';
       var mi = movedIdx(lines), cg = changedBits(bits, mi), cnm = mi.length && DATA[cg] ? ' → ' + DATA[cg].name : '';
-      s += '<div class="yd-history-item"><button type="button" onclick="ydLoadRecord(' + i + ')">' + esc(r.q || '（未填写所问）') + '</button><span class="yd-history-meta">' + esc(fmtTime(r.t)) + ' · ' + esc(nm + cnm) + '</span></div>';
+      s += '<div class="yd-history-item"><button type="button" class="yd-history-main" onclick="ydLoadRecord(' + i + ')"><span class="yd-history-q">' + esc(r.q || '（未填写所问）') + '</span><span class="yd-history-meta">' + esc(fmtTime(r.t)) + ' · ' + esc(nm + cnm) + '</span></button><button type="button" class="yd-history-del" onclick="ydDeleteRecord(' + i + ')" aria-label="删除这条卦录" title="删除这条卦录">删除</button></div>';
     }
     box.innerHTML = s;
   }
@@ -266,9 +268,10 @@
     updateModeUI(); renderCast(); showResult(r.t || Date.now());
     var res = $('yd-result'); if (res) setTimeout(function () { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
   }
-  function clearHistory() {
-    if (!readHistory().length) return;
-    if (window.confirm('清空本地全部卦录？此操作不可恢复。')) { try { localStorage.removeItem(HISTORY_KEY); } catch (e) {} renderHistory(); }
+  function deleteRecord(i) {
+    var arr = readHistory(); if (!arr[i]) return;
+    if (!window.confirm('删除这条卦录？只删除这一条，其他记录会保留。')) return;
+    arr.splice(i, 1); writeHistory(arr); renderHistory();
   }
   window.ydSetMode = setMode;
   window.ydNextTaka = nextTaka;
@@ -277,7 +280,7 @@
   window.ydReset = reset;
   window.ydCopyResult = copyResult;
   window.ydLoadRecord = loadRecord;
-  window.ydClearHistory = clearHistory;
+  window.ydDeleteRecord = deleteRecord;
   window.ydState = function () { return state; };
   function init() {
     if (!$('p-yiduan')) return;
