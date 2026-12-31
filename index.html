@@ -565,6 +565,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <meta name="theme-color" content="#4A7C59">
 
+  <link rel="stylesheet" href="css/yiduan.css?v=20261231b">
 </head>
 
 <body>
@@ -575,7 +576,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <div class="backbar home-bar">
     <div class="home-brand"><span class="brand-seal">三</span><span class="brand-name">三生系统</span></div>
-    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
     <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div>
 
@@ -626,6 +627,16 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
       <div class="hm-arrow">›</div>
     </div>
 
+    <div class="hm-card" data-mod="yd" onclick="showModule('yd')">
+      <div class="hm-icon" style="background:#f4ead8">☯</div>
+      <div class="hm-body">
+        <div class="hm-tag hm-tag-yd">周易六爻</div>
+        <div class="hm-title">高岛易断</div>
+        <div class="hm-sub">三枚铜钱六掷 · 高岛略筮法三步<br>本卦 · 动爻 · 变卦 · 本地卦录</div>
+      </div>
+      <div class="hm-arrow">›</div>
+    </div>
+
     <div class="hm-card" data-mod="jy" onclick="showModule('jy')">
       <div class="hm-icon" style="background:#fff4db">📖</div>
       <div class="hm-body">
@@ -653,7 +664,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261231a"></script>
+<script src="js/i18n.js?v=20261231b"></script>
 
 
 
@@ -666,7 +677,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
  <div id="cover-section" style="display:flex;flex-direction:column;align-items:center;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
@@ -721,7 +732,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div id="report-section" style="display:none;width:100%;max-width:760px">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div><div class="rhd"><h1 data-i18n="report_title">🧘 体质评估报告</h1><p data-i18n="report_sub">依据《中医体质分类与判定》国标运算</p><div id="sync-status" style="font-size:12px;color:var(--tl);margin-top:8px;opacity:0;transition:opacity 0.3s"></div><div id="report-archive" style="font-size:12px;color:#8B4513;margin-top:6px"></div></div>
 
@@ -799,7 +810,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   
   <div class="backbar">
     <button class="back-btn" onclick="showCover()">← 返回测评</button>
-    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
     <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div><div class="thdr">
 
@@ -841,7 +852,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261231a"></script>
+<script src="js/app-core.js?v=20261231b"></script>
 
 
 
@@ -993,7 +1004,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <div class="backbar">
     <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+    <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
     <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
   </div>
 
@@ -1195,7 +1206,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261231a"></script>
+<script src="js/app-disc.js?v=20261231b"></script>
 
 
 
@@ -1206,7 +1217,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
     <div class="hist-page-hd">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
     <h2 data-i18n="hist_title">📋 测试档案</h2>
 
@@ -1241,7 +1252,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn active" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div><span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
     <div class="bz-hero" style="text-align:center;margin-bottom:16px">
@@ -1427,7 +1438,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div style="max-width:720px;margin:0 auto;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="showModule('bz')">← 命理</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)"><h3 style="font-size:13px;color:#8B4513;margin:0 0 10px;border-left:3px solid #8B4513;padding-left:8px">🌿 面诊 — 望而知之谓之神</h3><div id="bz-mianzhen" style="background:#FFFDE7;border:1px solid #FFD54F;border-radius:8px;padding:12px"><div id="bz-mianzhen-content"></div></div></div>
@@ -1439,7 +1450,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div style="max-width:720px;margin:0 auto;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="showModule('bz')">← 命理</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 <div id="bz-jingluo" style="margin-top:0;padding:14px;background:linear-gradient(135deg,#f8f9fa 0%,#fff5e6 100%);border-radius:10px;border-left:4px solid #8B4513;box-shadow:0 2px 6px rgba(139,69,19,.15)">
@@ -1463,7 +1474,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div style="max-width:720px;margin:0 auto;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="showModule('bz')">← 命理</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
@@ -1484,7 +1495,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div style="max-width:720px;margin:0 auto;width:100%">
     <div class="backbar">
       <button class="back-btn" onclick="showModule('bz')">← 命理</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn active" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 <div style="background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
@@ -1516,7 +1527,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   <div class="zw-wrap">
     <div class="backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn active" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn active" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
@@ -1586,12 +1597,57 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<!-- ═══ 教养篇 · 九宫教养 ═══ -->
+    <!-- ═══ 高岛易断 · 六爻主程序 ═══ -->
+    <div id="p-yiduan" class="page" style="padding:16px 12px 104px">
+      <div class="yd-wrap">
+        <div class="backbar yd-backbar">
+          <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+          <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+        </div>
+
+        <div class="yd-hero">
+          <div class="yd-seal" aria-hidden="true">☯</div>
+          <div class="yd-kicker">坎1 · 卜 · 高岛易断</div>
+          <h1>高岛易断 · 六爻决疑</h1>
+          <p>三枚铜钱六掷，或高岛略筮法三步成卦；观本卦、动爻与变卦。</p>
+        </div>
+
+        <div class="yd-caution"><b>只作传统文化与自我反省，不是科学预测。</b> 不用于医疗、法律、投资等重大决定；不要反复占同一事。问什么很重要：问清楚“我能做什么”，比问“结果准不准”更有用。</div>
+
+        <section class="yd-panel" aria-labelledby="yd-cast-title">
+          <h2 id="yd-cast-title">起一卦</h2>
+          <label class="yd-label" for="yd-question">此刻所问何事？（可留空）</label>
+          <textarea id="yd-question" maxlength="120" rows="2" placeholder="例如：这个项目现在该不该开始？我该怎样准备？"></textarea>
+
+          <div class="yd-modes" role="group" aria-label="起卦方法">
+            <button type="button" class="yd-mode-btn active" id="yd-mode-taka" data-yd-mode="takashima" aria-pressed="true" onclick="ydSetMode('takashima')">高岛略筮法 · 三步</button>
+            <button type="button" class="yd-mode-btn" id="yd-mode-coin" data-yd-mode="coin" aria-pressed="false" onclick="ydSetMode('coin')">三枚铜钱 · 六爻</button>
+          </div>
+          <p class="yd-mode-note" id="yd-mode-note"></p>
+          <div class="yd-progress" id="yd-progress" aria-live="polite"></div>
+          <div class="yd-actions" id="yd-actions"></div>
+        </section>
+
+        <section id="yd-result" class="yd-result" hidden aria-live="polite"></section>
+
+        <section class="yd-panel" aria-labelledby="yd-history-title">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+            <h2 id="yd-history-title" style="margin:0;">本地卦录</h2>
+            <button type="button" class="yd-btn ghost" onclick="ydClearHistory()">清空记录</button>
+          </div>
+          <div id="yd-history-list" class="yd-history-list"></div>
+        </section>
+
+        <p class="yd-footer-note">卦爻辞与白话“卦意参考”来自开源卦库 <a href="https://github.com/freeyeahman-ai/gaodao-iching" target="_blank" rel="noopener">freeyeahman-ai/gaodao-iching</a>（MIT），请见 <a href="js/yiduan-data-LICENSE.txt" target="_blank" rel="noopener">许可</a>。本程序没有收录《高岛易断》原书占例；“略筮法”由随机数模拟，非真实蓍草。占卜结果仅供参考，决定仍要由证据、责任与你自己的价值观承担。</p>
+      </div>
+    </div>
+
+    <!-- ═══ 教养篇 · 九宫教养 ═══ -->
 <div id="p-jiaoyang" class="page" style="padding:16px 12px 100px">
   <div class="jy-wrap">
     <div class="backbar jy-backbar">
       <button class="back-btn" onclick="backToHome()">← 返回首页</button>
-      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn active" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+      <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn active" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
       <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
     </div>
 
@@ -2599,6 +2655,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
             <div class="jy-part-head"><span class="jy-part-num">03</span><span class="jy-part-name">卜 · 高岛易断</span><span class="jy-part-note">以《周易》卦爻辞断事的一个入口</span></div>
       <h3 id="jy-d-takashima">高岛易断 · 从《周易》六爻读变化</h3>
       <p>高岛易断属于易占传统，不是道教的教义经典，也不是现代科学方法。放在“坎1 · 道教”的“山医命相卜—卜”之下，是因为它承接《周易》的卦象、爻位与爻辞，属于传统决疑之学；读它，既要懂一点《周易》的文本，也要知道它在历史里怎样被使用。</p>
+      <p><button type="button" class="yd-open-btn" onclick="showModule('yd')">打开高岛易断占卜主程序 →</button></p>
       <div class="jy-books">
         <div class="jy-book">
           <div class="jy-book-name">高岛嘉右卫门与《高岛易断》<span>1832–1914 · 号吞象</span></div>
@@ -4458,7 +4515,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261231a"></script>
+<script src="js/patch-lunar-umd.js?v=20261231b"></script>
 
 
 
@@ -4505,25 +4562,27 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261231a"></script>
-<script src="js/bazi-core.js?v=20261231a"></script>
-<script src="js/bazi-children-v3.js?v=20261231a"></script><script src="js/bazi-time-dimension.js?v=20261231a"></script>
+      <script src="js/archive-store.js?v=20261231b"></script>
+<script src="js/bazi-core.js?v=20261231b"></script>
+<script src="js/bazi-children-v3.js?v=20261231b"></script><script src="js/bazi-time-dimension.js?v=20261231b"></script>
 
-<script src="js/bazi-init.js?v=20261231a"></script>
+<script src="js/bazi-init.js?v=20261231b"></script>
 
-<script src="js/bazi-shehui.js?v=20261231a"></script>
-
-
+<script src="js/bazi-shehui.js?v=20261231b"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261231a"></script>
-<script src="js/app-init.js?v=20261231a"></script>
-<script src="js/ziwei-engine.js?v=20261231a"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261231a"></script>
-<script src="js/ziwei-life-db.js?v=20261231a"></script>
-<script src="js/ziwei-ui.js?v=20261231a"></script>
-<script src="js/jiaoyang-reader.js?v=20261231a"></script>
+
+
+<script src="js/bazi-analysis.js?v=20261231b"></script>
+<script src="js/app-init.js?v=20261231b"></script>
+<script src="js/ziwei-engine.js?v=20261231b"></script>
+<script src="js/iztro-2.5.0.min.js?v=20261231b"></script>
+<script src="js/ziwei-life-db.js?v=20261231b"></script>
+<script src="js/ziwei-ui.js?v=20261231b"></script>
+<script src="js/jiaoyang-reader.js?v=20261231b"></script>
+<script src="js/yiduan-data.js?v=20261231b"></script>
+<script src="js/yiduan.js?v=20261231b"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
