@@ -103,6 +103,11 @@
     if (!Object.prototype.hasOwnProperty.call(state.picks, m)) return;
     window.jsSetMountain(m, state.brush);
   };
+  window.jsCycleMountain = function (m) {
+    if (!Object.prototype.hasOwnProperty.call(state.picks, m)) return;
+    state.picks[m] = nextState(state.picks[m] || 'flat');
+    saveState(); hideResult(); renderForm();
+  };
   window.jsSetHouse = function (v) { state.house = v === '阴宅' ? '阴宅' : '阳宅'; saveState(); hideResult(); };
   window.jsSetMountain = function (m, v) {
     if (!('sand' === v || 'water' === v || 'flat' === v)) return;
@@ -130,12 +135,13 @@
     return { counts: counts, per: per };
   }
 
+  function nextState(v) { return v === 'flat' ? 'sand' : (v === 'sand' ? 'water' : 'flat'); }
   function mapCell(p, c, interactive) {
     var chips = '';
     p.mountains.forEach(function (m) {
       var v = state.picks[m] || 'flat', r = resultOf(v, p);
       var title = m + '山：' + stateLabel(v) + ' · ' + resultLabel(r);
-      if (interactive) chips += '<button type="button" class="js-chip ' + v + ' ' + r + '" onclick="jsWheelPick(\'' + m + '\')" aria-label="' + title + '" title="' + title + '">' + m + '<small>' + stateLabel(v) + '</small></button>';
+      if (interactive) { var nv = nextState(v); chips += '<button type="button" class="js-chip ' + v + ' ' + r + '" onclick="jsCycleMountain(\'' + m + '\')" aria-label="' + m + '山，目前' + stateLabel(v) + '，点击轮换为' + stateLabel(nv) + '" title="' + m + '山：' + stateLabel(v) + ' → ' + stateLabel(nv) + '（点一下轮换）">' + m + '<small>' + stateLabel(v) + '</small></button>'; }
       else chips += '<span class="js-chip ' + v + ' ' + r + '" title="' + title + '">' + m + '<small>' + stateLabel(v) + '</small></span>';
     });
     var cls = c.flat === 3 ? 'flat' : (c.break === 0 ? 'match' : (c.match === 0 ? 'break' : 'mixed'));
