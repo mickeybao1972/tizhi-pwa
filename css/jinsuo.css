@@ -299,3 +299,41 @@
   #p-wuyun{padding:12px 8px 96px!important;}
   .wy-notes li{font-size:11px;}
 }
+
+/* 五运六气 · 日期指针、解读、六步起止时间 */
+#wy-date{border:1px solid rgba(140,112,76,.25);border-radius:9px;background:rgba(255,255,255,.76);font:inherit;padding:5px 8px;color:#4E3C2B;margin-left:6px;max-width:150px;}
+.wy-readout{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(170,106,55,.3);border-left:4px solid #BC5B38;border-radius:12px;background:rgba(255,249,237,.86);}
+.wy-readout-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 18px;}
+.wy-readout-k{display:block;font-size:10px;letter-spacing:1px;color:#9B734E;font-weight:700;}
+.wy-readout-date{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:23px;color:#583F2A;margin-top:1px;}
+.wy-readout-top em{display:block;font-style:normal;font-size:10px;color:#8F7A65;margin-top:2px;}
+.wy-readout-stepbox{text-align:right;}
+.wy-readout-stepbox b{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px;color:#7B4D2F;margin:1px 0;}
+.wy-readout-stepbox span:last-child{font-size:11px;color:#78624E;}
+.wy-readout-facts{display:flex;flex-wrap:wrap;gap:4px 7px;margin:8px 0 5px;font-size:10.5px;color:#7B624A;}
+.wy-readout-facts span{background:rgba(255,255,255,.58);border:1px solid rgba(165,120,70,.18);border-radius:999px;padding:2px 8px;}
+.wy-readout-facts b{color:#5C412B;}
+.wy-readout-text{font-size:11.8px!important;line-height:1.9!important;color:#5E4C3D!important;margin:4px 0!important;}
+.wy-readout-text b{color:#8A4E29;}
+.wy-readout-foot{font-size:10px;line-height:1.65;color:#8F7C68;margin-top:4px;}
+.js-lq-pointer{pointer-events:none;}
+.js-lq-hand-halo{stroke:rgba(255,250,238,.92);stroke-width:8;stroke-linecap:round;}
+.js-lq-hand{stroke:#BD4D2E;stroke-width:3.4;stroke-linecap:round;}
+.js-lq-handhead{fill:#BD4D2E;stroke:#FFF8E9;stroke-width:1.2;}
+.js-lq-pivot{fill:#BD4D2E;stroke:#FFF8E9;stroke-width:2.2;}
+.js-lq-main.js-lq-now,.js-lq-guest.js-lq-now{stroke:#BF5433;stroke-width:2.8;}
+.js-qi-grid{grid-template-columns:1fr!important;gap:0!important;}
+.js-qi-row{grid-template-columns:48px minmax(112px,1.05fr) minmax(110px,1fr) minmax(250px,1.8fr);align-items:start;font-size:11.5px;padding:5px 0;}
+.js-qi-when{font-size:10px;line-height:1.55;color:#6B7D88;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.js-qi-when i{font-style:normal;color:#536C7B;margin-right:6px;font-weight:600;}
+@media(max-width:700px){
+ .wy-readout{padding:8px 9px;}
+ .wy-readout-date{font-size:20px;}
+ .wy-readout-stepbox{text-align:left;}
+ .wy-readout-stepbox b{font-size:18px;}
+ .wy-readout-text{font-size:11px!important;}
+ .js-qi-row{grid-template-columns:42px minmax(0,1fr);gap:2px 6px;font-size:11px;padding:5px 0;}
+ .js-qi-zhu{grid-column:2;}
+ .js-qi-when{grid-column:2;text-align:left;white-space:normal;font-size:9.5px;line-height:1.65;}
+ .js-qi-when i{margin-right:4px;}
+}

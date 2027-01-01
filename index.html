@@ -565,8 +565,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <meta name="theme-color" content="#4A7C59">
 
-  <link rel="stylesheet" href="css/yiduan.css?v=20270101o">
-  <link rel="stylesheet" href="css/jinsuo.css?v=20270101o">
+  <link rel="stylesheet" href="css/yiduan.css?v=20270101p">
+  <link rel="stylesheet" href="css/jinsuo.css?v=20270101p">
 </head>
 
 <body>
@@ -685,7 +685,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20270101o"></script>
+<script src="js/i18n.js?v=20270101p"></script>
 
 
 
@@ -873,7 +873,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20270101o"></script>
+<script src="js/app-core.js?v=20270101p"></script>
 
 
 
@@ -1227,7 +1227,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20270101o"></script>
+<script src="js/app-disc.js?v=20270101p"></script>
 
 
 
@@ -1757,15 +1757,20 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <div class="js-caution"><b>传统时令—人体模型，不是现代天气预报或医学诊断。</b> 这里按“大寒起运气年”的口径推演岁运、司天在泉、客气六步与脏腑配属；不展开主运客运、胜复郁发、方药针灸。现实中请以气象预报和正规医疗为准。</div>
 
         <section class="js-panel wy-controls" aria-labelledby="wy-select-title">
-          <h2 id="wy-select-title">选运气年 · 看图</h2>
-          <p class="js-lead">运气年从大寒起，到次年大寒前，不是公历1月1日。选一个年份，圆盘会显示对应的岁运、司天在泉、客气六步、脏腑配属和24节气阳历日期。</p>
+          <h2 id="wy-select-title">选日期 · 看指针所指的运气</h2>
+          <p class="js-lead">默认今天。也可先选运气年，再选查看日期；圆盘指针会像钟表一样转到当日所在的位置，下方直接给出该日的六步、主气客气和脏腑解读。运气年从大寒起，不是公历1月1日。</p>
           <div class="js-toolbar wy-toolbar">
             <label for="wy-year">运气年
               <select id="wy-year" onchange="wySetYear(+this.value)"></select>
             </label>
+            <label for="wy-date">查看日期
+              <input type="date" id="wy-date" onchange="wySetDate(this.value)">
+            </label>
             <span id="wy-current-note" class="js-sel-count"></span>
           </div>
         </section>
+
+        <div id="wy-readout" class="wy-readout" aria-live="polite"></div>
 
         <div id="wy-content" class="wy-content" aria-live="polite"></div>
 
@@ -1773,8 +1778,10 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
           <h2>这张图怎么读</h2>
           <ul>
             <li><b>外圈：</b>24节气，从左侧大寒起顺时针；日期是所选年份的阳历交节日（北京时间），跨年小寒标“次年”。</li>
+            <li><b>指针：</b>日期默认今天，按当天正午（北京时间）在相邻两个交节时刻之间线性定位；调整日期，指针和下方“指针解读”会同步更新。</li>
             <li><b>中环主气：</b>每年固定六步：厥阴风木 → 少阴君火 → 少阳相火 → 太阴湿土 → 阳明燥金 → 太阳寒水。</li>
             <li><b>内环客气：</b>三之气为司天、终之气为在泉；上半年看司天，下半年看在泉。上半圈与下半圈用虚线分开。</li>
+            <li><b>客气六步表：</b>每一步都列出当年准确的公历起止日期时间；该步的主气、客气及脏腑并排显示，便于和指针位置对照。</li>
             <li><b>五运：</b>岁运由年干定（如丁未为木运不及、少角），统管全年“底色”；本页暂不展开主运、客运。</li>
             <li><b>身体象：</b>六气配脏腑与岁运应脏用通行三阴三阳气化配属，只是传统象意，不作诊断。</li>
           </ul>
@@ -4659,7 +4666,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20270101o"></script>
+<script src="js/patch-lunar-umd.js?v=20270101p"></script>
 
 
 
@@ -4706,29 +4713,29 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20270101o"></script>
-<script src="js/bazi-core.js?v=20270101o"></script>
-<script src="js/bazi-children-v3.js?v=20270101o"></script><script src="js/bazi-time-dimension.js?v=20270101o"></script>
+      <script src="js/archive-store.js?v=20270101p"></script>
+<script src="js/bazi-core.js?v=20270101p"></script>
+<script src="js/bazi-children-v3.js?v=20270101p"></script><script src="js/bazi-time-dimension.js?v=20270101p"></script>
 
-<script src="js/bazi-init.js?v=20270101o"></script>
+<script src="js/bazi-init.js?v=20270101p"></script>
 
-<script src="js/bazi-shehui.js?v=20270101o"></script>
-
-
+<script src="js/bazi-shehui.js?v=20270101p"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20270101o"></script>
-<script src="js/app-init.js?v=20270101o"></script>
-<script src="js/ziwei-engine.js?v=20270101o"></script>
-<script src="js/iztro-2.5.0.min.js?v=20270101o"></script>
-<script src="js/ziwei-life-db.js?v=20270101o"></script>
-<script src="js/ziwei-ui.js?v=20270101o"></script>
-<script src="js/jiaoyang-reader.js?v=20270101o"></script>
-<script src="js/yiduan-data.js?v=20270101o"></script>
-<script src="js/yiduan.js?v=20270101o"></script>
-<script src="js/jinsuo.js?v=20270101o"></script>
-<script src="js/wuyun-page.js?v=20270101o"></script>
+
+
+<script src="js/bazi-analysis.js?v=20270101p"></script>
+<script src="js/app-init.js?v=20270101p"></script>
+<script src="js/ziwei-engine.js?v=20270101p"></script>
+<script src="js/iztro-2.5.0.min.js?v=20270101p"></script>
+<script src="js/ziwei-life-db.js?v=20270101p"></script>
+<script src="js/ziwei-ui.js?v=20270101p"></script>
+<script src="js/jiaoyang-reader.js?v=20270101p"></script>
+<script src="js/yiduan-data.js?v=20270101p"></script>
+<script src="js/yiduan.js?v=20270101p"></script>
+<script src="js/jinsuo.js?v=20270101p"></script>
+<script src="js/wuyun-page.js?v=20270101p"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">

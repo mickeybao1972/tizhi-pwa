@@ -67,8 +67,8 @@
     var p0 = lqPolar(ro, a0), p1 = lqPolar(ro, a1), p2 = lqPolar(ri, a1), p3 = lqPolar(ri, a0);
     return 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A ' + ro + ' ' + ro + ' 0 0 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' L ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' A ' + ri + ' ' + ri + ' 0 0 0 ' + p3[0].toFixed(1) + ' ' + p3[1].toFixed(1) + ' Z';
   }
-  function jieqiDateMap(year) {
-    var out = {};
+  function jieqiSolarList(year) {
+    var out = [];
     try {
       var table = Lunar.fromYmd(year, 1, 1).getJieQiTable();
       for (var i = 0; i < JIEQI.length; i++) {
@@ -76,10 +76,29 @@
         if (name === '冬至') solar = table.DONG_ZHI || table[name];
         else if (name === '小寒') solar = table.XIAO_HAN || table[name];
         else solar = table[name];
-        if (solar) out[name] = (solar.getYear() !== year ? '次年' : '') + solar.getMonth() + '月' + solar.getDay() + '日';
+        out.push(solar || null);
       }
-    } catch (e) {}
+    } catch (e) { return []; }
     return out;
+  }
+  function jieqiDateMap(year) {
+    var arr = jieqiSolarList(year), out = {};
+    for (var i = 0; i < JIEQI.length; i++) if (arr[i]) {
+      var solar = arr[i];
+      out[JIEQI[i]] = (solar.getYear() !== year ? '次年' : '') + solar.getMonth() + '月' + solar.getDay() + '日';
+    }
+    return out;
+  }
+  function solarMs(solar) {
+    if (!solar) return null;
+    var p = solar.toYmdHms().split(/[- :]/).map(Number);
+    return new Date(p[0], p[1] - 1, p[2], p[3], p[4], p[5]).getTime();
+  }
+  function jieqiMoments(year) { return jieqiSolarList(year).map(solarMs); }
+  function fmtMoment(ms) {
+    if (!ms) return '—';
+    var d = new Date(ms), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
   function wuyunWheel(year) {
     var w = wuyunInfo(year), s = '<svg class="js-lq-svg" viewBox="0 -36 820 892" role="img" aria-label="' + w.year + ' ' + w.gz.text + ' 五运六气节气图"><title>' + w.year + ' ' + w.gz.text + ' 五运六气：岁运' + w.el + '运' + w.yun + '，' + w.sit + '司天，' + w.zai + '在泉</title>';
@@ -115,8 +134,8 @@
     box.innerHTML = '<b>' + w.year + ' ' + w.gz.text + '</b><span>岁运：' + w.el + '运' + w.yun + '（' + w.tone + '）</span><span>' + w.sit + '司天</span><span>' + w.zai + '在泉</span>';
   }
   function wuyunBlock(year) {
-    var w = wuyunInfo(year), rows = '';
-    for (var i = 0; i < 6; i++) rows += '<div class="js-qi-row"><b>' + QI_STEPS[i] + '</b><span class="js-qi-ke">' + w.ke[i] + ' <small>' + QI_ORGANS[w.ke[i]] + '</small></span><span class="js-qi-zhu">主气 ' + w.zhu[i] + '</span><span class="js-qi-time">' + QI_PERIODS[i] + '</span></div>';
+    var w = wuyunInfo(year), rows = '', moments = jieqiMoments(year), nextMoments = jieqiMoments(year + 1);
+    for (var i = 0; i < 6; i++) { var st = moments[i * 4], en = i < 5 ? moments[(i + 1) * 4] : (nextMoments[0] || null); rows += '<div class="js-qi-row"><b>' + QI_STEPS[i] + '</b><span class="js-qi-ke">' + w.ke[i] + ' <small>' + QI_ORGANS[w.ke[i]] + '</small></span><span class="js-qi-zhu">主气 ' + w.zhu[i] + '</span><span class="js-qi-when"><i>' + QI_PERIODS[i] + '</i>' + fmtMoment(st) + ' → ' + fmtMoment(en) + '</span></div>'; }
     var elcare = ({ '木': '肝胆、筋、目、情志疏泄', '火': '心、小肠、血脉与神志', '土': '脾、胃、肌肉与运化', '金': '肺、大肠、皮毛与呼吸', '水': '肾、膀胱、腰骨与水液' })[w.el];
     var quote = w.el === '木' && w.yun === '不及' ? '《素问·气交变大论》有“岁木不及，燥乃大行”。' : '';
     return '<div class="js-wuyun"><div class="js-wuyun-head"><b>五运六气 · ' + w.year + ' ' + w.gz.text + '</b><span>岁运 ' + w.el + '运' + w.yun + '（' + w.tone + '） · ' + w.sit + '司天 · ' + w.zai + '在泉</span></div>' +
@@ -367,7 +386,7 @@
     } catch (e) {}
     return y;
   }
-  window.Wuyun = { info: wuyunInfo, wheel: wuyunWheel, block: wuyunBlock, yearGZ: yearGZ, luckYearOfDate: luckYearOfDate };
+  window.Wuyun = { info: wuyunInfo, wheel: wuyunWheel, block: wuyunBlock, yearGZ: yearGZ, luckYearOfDate: luckYearOfDate, moments: jieqiMoments, dateMap: jieqiDateMap, terms: JIEQI, periods: QI_PERIODS, steps: QI_STEPS, organs: QI_ORGANS, yunOrgan: YUN_ORGAN };
   window.JINSUO_PALACES = PALACES;
 
   function init() {
