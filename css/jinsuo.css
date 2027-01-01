@@ -59,7 +59,7 @@
 .js-map-head b{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:14px;color:#57361F;line-height:1.3;}
 .js-map-head span{font-size:9.5px;color:#927D64;}
 .js-map-mounts{display:flex;flex-wrap:wrap;gap:3px;}
-.js-chip{display:inline-flex;align-items:center;gap:2px;border:1px solid transparent;border-radius:5px;padding:3px 5px;font-size:10.5px;font-weight:700;line-height:1.2;color:#423010;}
+.js-chip{display:inline-flex;align-items:center;gap:2px;border:1px solid transparent;border-radius:5px;padding:3px 5px;font:inherit;font-size:10.5px;font-weight:700;line-height:1.2;color:#423010;cursor:pointer;}
 .js-chip small{font-size:9px;font-weight:400;opacity:.88;}
 .js-chip.sand{background:#F1D9A7;border-color:#DAB775;}
 .js-chip.water{background:#CFE2F1;border-color:#AAC9E0;color:#254D70;}
@@ -99,6 +99,42 @@
 .js-explain .js-mini{font-size:11.5px;color:#7A6852;line-height:1.8;}
 .js-explain ul{margin:6px 0 0 18px;padding:0;font-size:11.5px;line-height:1.8;color:#6F5D48;}
 .js-footer-note{font-size:10.5px;line-height:1.8;color:#8B7965;margin:14px 4px 0;}
+
+/* 凌空分度盘 + 九宫总览 */
+.js-lead{font-size:12px!important;line-height:1.8!important;color:#6C5C49!important;margin:0 0 10px!important;}
+.js-brushes{display:flex;flex-wrap:wrap;align-items:center;gap:3px;}
+.js-brushes-label{font-size:11px;font-weight:700;color:#5C432C;margin-right:1px;}
+.js-brush{font:inherit;font-size:12px;font-weight:700;border:1px solid rgba(140,112,76,.24);border-radius:8px;padding:5px 12px;background:rgba(255,255,255,.58);color:#6C573E;cursor:pointer;}
+.js-brush.sand.active{background:#D9AD57;color:#3F2B12;border-color:#B68B3E;box-shadow:0 2px 6px rgba(150,110,47,.2);}
+.js-brush.water.active{background:#6D9CC0;color:#fff;border-color:#5A87AA;box-shadow:0 2px 6px rgba(51,100,140,.22);}
+.js-brush.flat.active{background:#7D9B76;color:#fff;border-color:#6A8865;box-shadow:0 2px 6px rgba(80,110,70,.2);}
+.js-board{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:14px;align-items:center;margin:4px 0 4px;}
+.js-dial-wrap,.js-grid-wrap{min-width:0;}
+.js-dial-cap{text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;color:#89653E;margin:4px 0 5px;}
+.js-dial{width:100%;max-width:600px;margin:0 auto;}
+.js-dial-svg{display:block;width:100%;height:auto;user-select:none;}
+.js-dial-bg{fill:rgba(255,250,239,.56);stroke:rgba(140,112,76,.25);stroke-width:1.2;}
+.js-wedge{cursor:pointer;outline:none;}
+.js-wedge path{stroke:#FFF9EC;stroke-width:1.6;transition:stroke .15s,stroke-width .15s;}
+.js-wedge.state-flat path{fill:#EAE4D8;}
+.js-wedge.state-sand path{fill:#E2BD76;}
+.js-wedge.state-water path{fill:#A5CBE4;}
+.js-wedge:hover path,.js-wedge:focus path{stroke:#79552F;stroke-width:3.2;}
+.js-wedge-name{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:24px;font-weight:700;fill:#4D3520;text-anchor:middle;dominant-baseline:middle;pointer-events:none;}
+.js-wedge.state-sand .js-wedge-name{fill:#47300D;}
+.js-wedge.state-water .js-wedge-name{fill:#193E59;}
+.js-wedge-sub{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:12.5px;fill:#5D4A36;text-anchor:middle;dominant-baseline:middle;pointer-events:none;}
+.js-wedge.state-flat .js-wedge-sub{fill:#7E7160;}
+.js-palace-label{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:16px;font-weight:700;fill:#6F4F2F;pointer-events:none;}
+.js-palace-pref{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:11px;font-weight:600;}
+.js-palace-pref.sand{fill:#946522;}
+.js-palace-pref.water{fill:#2C6389;}
+.js-dial-c1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px;font-weight:700;fill:#74512E;letter-spacing:1px;pointer-events:none;}
+.js-dial-c2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:17px;fill:#8D6C47;letter-spacing:2px;pointer-events:none;}
+.js-dial-c3{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:11px;fill:#998368;letter-spacing:1px;pointer-events:none;}
+.js-board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:rgba(89,64,35,.06);padding:5px;border-radius:14px;}
+.js-board-grid .js-chip{cursor:pointer;}
+.js-board-grid .js-chip:hover{filter:brightness(.94);}
 @media(max-width:700px){
   #p-jinsuo{padding:10px 8px 96px;}
   .js-panel{padding:14px 11px;border-radius:18px;}
@@ -114,4 +150,10 @@
   .js-map-count{font-size:8.5px;}
   .js-rrow{grid-template-columns:36px 20px 35px 1fr;}
   .js-hero h1{letter-spacing:2px;}
+  .js-board{grid-template-columns:1fr;gap:10px;}
+  .js-dial-wrap{max-width:430px;margin:0 auto;}
+  .js-dial-cap{font-size:10.5px;}
+  .js-wedge-name{font-size:24px;}
+  .js-wedge-sub{font-size:15px;}
+  .js-palace-label{font-size:17px;}
 }

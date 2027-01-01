@@ -16,9 +16,9 @@
     { num: 8, gua: '艮', dir: '东北', short: '东北', pref: 'water', mountains: ['丑', '艮', '寅'], hint: '传统以艮宫宜水：主少男、田庄、子孙；若见砂，称“破局”，主胎产、少男、家宅不和。' },
     { num: 9, gua: '离', dir: '正南', short: '南', pref: 'water', mountains: ['丙', '午', '丁'], hint: '传统以离宫宜水：主名声、中女、财；若见砂，称“破局”，主目疾、心血、官非火患。' }
   ];
-  var ORDER = [4, 9, 2, 3, 7, 8, 1, 6]; // 罗盘图：上南下北，左东右西（中心单独放五行，见下）
   var KEY = 'jinsuo_inputs_v1';
-  var state = { house: '阳宅', picks: {} };
+  var DEG = { 子: 0, 癸: 15, 丑: 30, 艮: 45, 寅: 60, 甲: 75, 卯: 90, 乙: 105, 辰: 120, 巽: 135, 巳: 150, 丙: 165, 午: 180, 丁: 195, 未: 210, 坤: 225, 申: 240, 庚: 255, 酉: 270, 辛: 285, 戌: 300, 乾: 315, 亥: 330, 壬: 345 };
+  var state = { house: '阳宅', brush: 'sand', picks: {} };
   PALACES.forEach(function (p) { p.mountains.forEach(function (m) { state.picks[m] = 'flat'; }); });
 
   function $(id) { return document.getElementById(id); }
@@ -35,37 +35,74 @@
       var o = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (o && o.picks) {
         if (o.house === '阴宅' || o.house === '阳宅') state.house = o.house;
+        if (o.brush === 'sand' || o.brush === 'water' || o.brush === 'flat') state.brush = o.brush;
         PALACES.forEach(function (p) { p.mountains.forEach(function (m) { var v = o.picks[m]; if (v === 'sand' || v === 'water' || v === 'flat') state.picks[m] = v; }); });
       }
     } catch (e) {}
   }
   function saveState() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
+  function polar(r, deg) { var a = (deg - 90) * Math.PI / 180; return [360 + r * Math.cos(a), 360 + r * Math.sin(a)]; }
+  function sectorPath(ri, ro, a0, a1) {
+    var p0 = polar(ro, a0), p1 = polar(ro, a1), p2 = polar(ri, a1), p3 = polar(ri, a0);
+    return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + ' A ' + ro + ' ' + ro + ' 0 0 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' L ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) + ' A ' + ri + ' ' + ri + ' 0 0 0 ' + p3[0].toFixed(2) + ' ' + p3[1].toFixed(2) + ' Z';
+  }
+  function updateBrushUI() {
+    document.querySelectorAll('#js-brushes .js-brush').forEach(function (b) {
+      var on = b.getAttribute('data-brush') === state.brush;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function selectedCount() { var n = 0; PALACES.forEach(function (p) { p.mountains.forEach(function (m) { if (state.picks[m] !== 'flat') n++; }); }); return n; }
+  function renderDial() {
+    var box = $('js-dial'); if (!box) return;
+    var out = '<svg class="js-dial-svg" viewBox="0 0 720 720" role="group" aria-label="二十四山分度盘，点击山位设置砂水">';
+    out += '<circle class="js-dial-bg" cx="360" cy="360" r="300"></circle>';
+    PALACES.forEach(function (p) {
+      p.mountains.forEach(function (m) {
+        var std = DEG[m], vis = (std - 180 + 360) % 360, v = state.picks[m] || 'flat';
+        var xy = polar(218, vis), pth = sectorPath(140, 292, vis - 7.5, vis + 7.5);
+        out += '<g class="js-wedge state-' + v + '" role="button" tabindex="0" aria-label="' + m + '山，目前' + stateLabel(v) + '，点击设为' + stateLabel(state.brush) + '" onclick="jsWheelPick(\'' + m + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();jsWheelPick(\'' + m + '\')}"><title>' + m + '山：' + stateLabel(v) + '（' + std + '°）</title><path d="' + pth + '"></path><text class="js-wedge-name" x="' + xy[0].toFixed(1) + '" y="' + xy[1].toFixed(1) + '">' + m + '</text><text class="js-wedge-sub" x="' + xy[0].toFixed(1) + '" y="' + (xy[1] + 15).toFixed(1) + '">' + stateLabel(v) + ' · ' + std + '°</text></g>';
+      });
+    });
+    var order = [9, 2, 7, 6, 1, 8, 3, 4];
+    order.forEach(function (num) {
+      var p = pByNum(num), vis = (DEG[p.mountains[1]] - 180 + 360) % 360, q = polar(310, vis);
+      out += '<text class="js-palace-label" text-anchor="middle" x="' + q[0].toFixed(1) + '" y="' + q[1].toFixed(1) + '"><tspan x="' + q[0].toFixed(1) + '" dy="0">' + LABEL[num] + p.gua + '·' + p.short + '</tspan><tspan x="' + q[0].toFixed(1) + '" dy="15" class="js-palace-pref ' + p.pref + '">' + prefLabel(p) + '</tspan></text>';
+    });
+    out += '<text class="js-dial-c1" x="360" y="338" text-anchor="middle">金锁玉关</text><text class="js-dial-c2" x="360" y="366" text-anchor="middle">二十四山</text><text class="js-dial-c3" x="360" y="389" text-anchor="middle">上南 · 下北</text>';
+    box.innerHTML = out + '</svg>';
+  }
+  function renderBoard() {
+    var box = $('js-board-grid'); if (!box) return;
+    var res = evaluate(), by = {}, html = '';
+    res.per.forEach(function (it) { by[it.p.num] = it; });
+    [4, 9, 2, 3, 0, 7, 8, 1, 6].forEach(function (n) {
+      if (!n) { html += '<div class="js-compass-center"><b>五黄</b><span>中宫</span><small>不列入二十四山<br>本试作不计分</small></div>'; return; }
+      html += mapCell(by[n].p, by[n].c, true);
+    });
+    box.innerHTML = html;
+  }
   function renderForm() {
     loadHouseUI();
-    var wrap = $('js-mounts'); if (!wrap) return;
-    var sel = 0;
-    var html = '<div class="js-groups">';
-    PALACES.forEach(function (p) {
-      html += '<div class="js-group"><div class="js-ghead"><div><b>' + LABEL[p.num] + ' · ' + p.gua + '宫</b><span>' + p.dir + '</span></div><span class="js-pref ' + p.pref + '">' + prefLabel(p) + '</span></div>';
-      p.mountains.forEach(function (m) {
-        var v = state.picks[m]; if (v !== 'flat') sel++;
-        html += '<div class="js-mrow"><span class="js-mname">' + m + '山</span><div class="js-seg" role="group" aria-label="' + m + '山形态">';
-        [['sand', '砂'], ['water', '水'], ['flat', '平']].forEach(function (x) {
-          html += '<button type="button" class="js-opt ' + x[0] + (v === x[0] ? ' active' : '') + '" aria-pressed="' + (v === x[0] ? 'true' : 'false') + '" onclick="jsSetMountain(\'' + m + '\',\'' + x[0] + '\')">' + x[1] + '</button>';
-        });
-        html += '</div></div>';
-      });
-      html += '</div>';
-    });
-    html += '</div>';
-    wrap.innerHTML = html;
-    $('js-sel-count').textContent = sel ? ('已设 ' + sel + ' / 24 山') : '24 山皆平 · 先逐山选择实际形态';
+    updateBrushUI();
+    renderDial();
+    renderBoard();
+    var sel = selectedCount();
+    $('js-sel-count').textContent = sel ? ('已设 ' + sel + ' / 24 山') : '24 山皆平 · 选画笔后点山位';
   }
   function loadHouseUI() {
     var h = $('js-house'); if (h) h.value = state.house;
   }
 
+  window.jsSetBrush = function (v) {
+    if (v !== 'sand' && v !== 'water' && v !== 'flat') return;
+    state.brush = v; saveState(); updateBrushUI();
+  };
+  window.jsWheelPick = function (m) {
+    if (!Object.prototype.hasOwnProperty.call(state.picks, m)) return;
+    window.jsSetMountain(m, state.brush);
+  };
   window.jsSetHouse = function (v) { state.house = v === '阴宅' ? '阴宅' : '阳宅'; saveState(); hideResult(); };
   window.jsSetMountain = function (m, v) {
     if (!('sand' === v || 'water' === v || 'flat' === v)) return;
@@ -93,11 +130,13 @@
     return { counts: counts, per: per };
   }
 
-  function mapCell(p, c) {
+  function mapCell(p, c, interactive) {
     var chips = '';
     p.mountains.forEach(function (m) {
       var v = state.picks[m] || 'flat', r = resultOf(v, p);
-      chips += '<span class="js-chip ' + v + ' ' + r + '" title="' + m + '山：' + stateLabel(v) + ' · ' + resultLabel(r) + '">' + m + '<small>' + stateLabel(v) + '</small></span>';
+      var title = m + '山：' + stateLabel(v) + ' · ' + resultLabel(r);
+      if (interactive) chips += '<button type="button" class="js-chip ' + v + ' ' + r + '" onclick="jsWheelPick(\'' + m + '\')" aria-label="' + title + '" title="' + title + '">' + m + '<small>' + stateLabel(v) + '</small></button>';
+      else chips += '<span class="js-chip ' + v + ' ' + r + '" title="' + title + '">' + m + '<small>' + stateLabel(v) + '</small></span>';
     });
     var cls = c.flat === 3 ? 'flat' : (c.break === 0 ? 'match' : (c.match === 0 ? 'break' : 'mixed'));
     return '<div class="js-map-cell ' + cls + '"><div class="js-map-head"><b>' + LABEL[p.num] + ' · ' + p.gua + p.num + '</b><span>' + p.dir + ' · ' + prefLabel(p) + '</span></div><div class="js-map-mounts">' + chips + '</div><div class="js-map-count">合 ' + c.match + ' · 破 ' + c.break + ' · 平 ' + c.flat + '</div></div>';

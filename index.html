@@ -565,8 +565,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <meta name="theme-color" content="#4A7C59">
 
-  <link rel="stylesheet" href="css/yiduan.css?v=20270101a">
-  <link rel="stylesheet" href="css/jinsuo.css?v=20270101a">
+  <link rel="stylesheet" href="css/yiduan.css?v=20270101b">
+  <link rel="stylesheet" href="css/jinsuo.css?v=20270101b">
 </head>
 
 <body>
@@ -665,7 +665,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20270101a"></script>
+<script src="js/i18n.js?v=20270101b"></script>
 
 
 
@@ -853,7 +853,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20270101a"></script>
+<script src="js/app-core.js?v=20270101b"></script>
 
 
 
@@ -1207,7 +1207,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20270101a"></script>
+<script src="js/app-disc.js?v=20270101b"></script>
 
 
 
@@ -1661,7 +1661,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <div class="js-caution"><b>传统术数文化自检，不是科学测量。</b> 本工具按常见总纲“一二三四要砂，六七八九要水”做规则练习；不构成置业、医疗、法律或投资建议。现实中的采光、通风、消防、结构、积水、漏电与噪音永远优先。</div>
 
         <section class="js-panel" aria-labelledby="js-input-title">
-          <h2 id="js-input-title">二十四山砂水形态</h2>
+          <h2 id="js-input-title">分度盘 · 点山位选砂水</h2>
+          <p class="js-lead">先点一支“画笔”（砂 / 水 / 平），再在分度盘上点任意山位。圆盘顶上为南、下为北（传统罗盘方位）；每山 15°，共 24 山。右侧九宫格同步显示宫位与合破情况，同样可以点山位。</p>
           <div class="js-toolbar">
             <label for="js-house">宅体类型
               <select id="js-house" onchange="jsSetHouse(this.value)">
@@ -1669,9 +1670,24 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
                 <option value="阴宅">阴宅</option>
               </select>
             </label>
+            <div class="js-brushes" id="js-brushes" role="group" aria-label="选择设置砂水的画笔">
+              <span class="js-brushes-label">画笔</span>
+              <button type="button" class="js-brush sand active" data-brush="sand" aria-pressed="true" onclick="jsSetBrush('sand')">砂</button>
+              <button type="button" class="js-brush water" data-brush="water" aria-pressed="false" onclick="jsSetBrush('water')">水</button>
+              <button type="button" class="js-brush flat" data-brush="flat" aria-pressed="false" onclick="jsSetBrush('flat')">平</button>
+            </div>
             <span id="js-sel-count" class="js-sel-count"></span>
           </div>
-          <div id="js-mounts" class="js-mounts"></div>
+          <div class="js-board">
+            <div class="js-dial-wrap">
+              <div class="js-dial-cap">二十四山分度盘 · 上南下北</div>
+              <div id="js-dial" class="js-dial" aria-live="polite"></div>
+            </div>
+            <div class="js-grid-wrap">
+              <div class="js-dial-cap">九宫方位总览 · 点山位也可设置</div>
+              <div id="js-board-grid" class="js-board-grid"></div>
+            </div>
+          </div>
           <div class="js-actions">
             <button type="button" class="js-btn" onclick="jsEvaluate()">开始断验</button>
             <button type="button" class="js-btn ghost" onclick="jsResetAll()">全部归平</button>
@@ -1686,7 +1702,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
           <ul>
             <li><b>先立极：</b>站在宅体中心（阳宅常用客厅或院心），确定八方。罗盘上南下北、左东右西；方位拿不准时先别硬填。</li>
             <li><b>再看砂水：</b>砂取“高、实、静、挡”，水取“低、空、动、通透”。室内外不必机械等同：灶、家电、家具、高楼、山丘、桥、堤等可作“砂”；门窗、卫生间、水龙头、鱼缸、河湖、低洼地、城市道路等可作“水”。</li>
-            <li><b>逐山标记：</b>一白坎（壬子癸）、二黑坤（未坤申）、三碧震（甲卯乙）、四绿巽（辰巽巳）以砂为合、以水为破；六白乾（戌乾亥）、七赤兑（庚酉辛）、八白艮（丑艮寅）、九紫离（丙午丁）以水为合、以砂为破。无明显砂水选“平”，不计入合破。</li>
+            <li><b>在分度盘上标记：</b>先选画笔，再点山位；一白坎（壬子癸）、二黑坤（未坤申）、三碧震（甲卯乙）、四绿巽（辰巽巳）以砂为合、以水为破；六白乾（戌乾亥）、七赤兑（庚酉辛）、八白艮（丑艮寅）、九紫离（丙午丁）以水为合、以砂为破。无明显砂水选“平”，不计入合破。</li>
             <li><b>比例怎么算：</b>合局比 = 合局山数 ÷（合局山数＋破局山数），向下取整到百分比；“平”另列。中宫五黄不在二十四山内，本试作不计分。</li>
             <li><b>边界：</b>二十四山各家断语不同，本试作只做合/破判定与宫位提示，不逐山抄录经文原文；宅体类型目前仅作记录标签，同一总则不另造阴阳宅差异。请勿拿它代替专业勘测或现实安全判断。</li>
           </ul>
@@ -4571,7 +4587,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20270101a"></script>
+<script src="js/patch-lunar-umd.js?v=20270101b"></script>
 
 
 
@@ -4618,28 +4634,28 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20270101a"></script>
-<script src="js/bazi-core.js?v=20270101a"></script>
-<script src="js/bazi-children-v3.js?v=20270101a"></script><script src="js/bazi-time-dimension.js?v=20270101a"></script>
+      <script src="js/archive-store.js?v=20270101b"></script>
+<script src="js/bazi-core.js?v=20270101b"></script>
+<script src="js/bazi-children-v3.js?v=20270101b"></script><script src="js/bazi-time-dimension.js?v=20270101b"></script>
 
-<script src="js/bazi-init.js?v=20270101a"></script>
+<script src="js/bazi-init.js?v=20270101b"></script>
 
-<script src="js/bazi-shehui.js?v=20270101a"></script>
-
-
+<script src="js/bazi-shehui.js?v=20270101b"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20270101a"></script>
-<script src="js/app-init.js?v=20270101a"></script>
-<script src="js/ziwei-engine.js?v=20270101a"></script>
-<script src="js/iztro-2.5.0.min.js?v=20270101a"></script>
-<script src="js/ziwei-life-db.js?v=20270101a"></script>
-<script src="js/ziwei-ui.js?v=20270101a"></script>
-<script src="js/jiaoyang-reader.js?v=20270101a"></script>
-<script src="js/yiduan-data.js?v=20270101a"></script>
-<script src="js/yiduan.js?v=20270101a"></script>
-<script src="js/jinsuo.js?v=20270101a"></script>
+
+
+<script src="js/bazi-analysis.js?v=20270101b"></script>
+<script src="js/app-init.js?v=20270101b"></script>
+<script src="js/ziwei-engine.js?v=20270101b"></script>
+<script src="js/iztro-2.5.0.min.js?v=20270101b"></script>
+<script src="js/ziwei-life-db.js?v=20270101b"></script>
+<script src="js/ziwei-ui.js?v=20270101b"></script>
+<script src="js/jiaoyang-reader.js?v=20270101b"></script>
+<script src="js/yiduan-data.js?v=20270101b"></script>
+<script src="js/yiduan.js?v=20270101b"></script>
+<script src="js/jinsuo.js?v=20270101b"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
