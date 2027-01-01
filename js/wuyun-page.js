@@ -14,7 +14,20 @@
   var EL_ORGANS = { 木: '肝、胆', 火: '心、小肠', 土: '脾、胃', 金: '肺、大肠', 水: '肾、膀胱' };
   var EL_TONE = { 木: '角（jué）', 火: '徵（zhǐ）', 土: '宫（gōng）', 金: '商（shāng）', 水: '羽（yǔ）' };
   var EL_TASTE = { 木: '酸', 火: '苦', 土: '甘', 金: '辛', 水: '咸' };
-  var EL_HERB = { 木: '乌梅', 火: '黄连', 土: '甘草', 金: '生姜', 水: '牡蛎' };
+  var EL_HERB = {
+    木: ['乌梅', '白芍', '山茱萸', '酸枣仁'],
+    火: ['黄连', '栀子', '莲子心'],
+    土: ['甘草', '白术', '茯苓', '山药'],
+    金: ['生姜', '紫苏叶', '陈皮', '桔梗'],
+    水: ['牡蛎', '海藻', '肉苁蓉', '昆布']
+  };
+  var EL_FOOD = {
+    木: ['山楂', '青梅', '菠菜', '芹菜'],
+    火: ['苦瓜', '绿豆', '莲子', '西瓜'],
+    土: ['薏米', '芡实', '山药', '小米', '南瓜'],
+    金: ['白萝卜', '百合', '银耳', '梨'],
+    水: ['黑豆', '黑芝麻', '核桃', '海带']
+  };
   var QI_CLIMATE = {
     厥阴风木: '风气偏动、气温渐升，常联想到多风与生发',
     少阴君火: '温热偏显，常联想到温暖、阳气升发',
@@ -87,7 +100,7 @@
   function barRows(vals) {
     var bars = '';
     ELEMENTS.forEach(function (el, i) {
-      bars += '<div class="wy-en-row" title="' + el + '：' + EL_ORGANS[el] + ' · 五音 ' + EL_TONE[el] + ' · 五味 ' + EL_TASTE[el] + ' · 代表药材 ' + EL_HERB[el] + '"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '<small>' + EL_ORGANS[el] + '</small></span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + vals[i] + '%"></i></div><b class="wy-en-value">' + vals[i] + '</b></div>';
+      bars += '<div class="wy-en-row" title="' + el + '：' + EL_ORGANS[el] + ' · 五音 ' + EL_TONE[el] + ' · 五味 ' + EL_TASTE[el] + ' · 药材举例 ' + EL_HERB[el].join('、') + ' · 食物举例 ' + EL_FOOD[el].join('、') + '"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '<small>' + EL_ORGANS[el] + '</small></span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + vals[i] + '%"></i></div><b class="wy-en-value">' + vals[i] + '</b></div>';
     });
     return bars;
   }
@@ -95,9 +108,9 @@
   function elementKeyHtml() {
     var rows = '';
     ELEMENTS.forEach(function (el) {
-      rows += '<div class="wy-elkey-row"><b class="wy-elkey-el el-' + EL_CLASS[el] + '">' + el + '</b><span>' + EL_ORGANS[el] + '</span><span>' + EL_TONE[el] + '</span><span>' + EL_TASTE[el] + '</span><span class="wy-elkey-herb">' + EL_HERB[el] + '</span></div>';
+      rows += '<div class="wy-elkey-row"><b class="wy-elkey-el el-' + EL_CLASS[el] + '">' + el + '</b><span class="wy-elkey-organ">' + EL_ORGANS[el] + '</span><span class="wy-elkey-tone">' + EL_TONE[el] + '</span><span class="wy-elkey-taste">' + EL_TASTE[el] + '</span><span class="wy-elkey-herb">' + EL_HERB[el].join('、') + '</span><span class="wy-elkey-food">' + EL_FOOD[el].join('、') + '</span></div>';
     });
-    return '<div class="wy-elkey"><div class="wy-elkey-head"><b>五行藏象速查</b><span>五音 · 五味 · 代表药材</span></div><div class="wy-elkey-row wy-elkey-cols"><span>五行</span><span>脏腑</span><span>五音</span><span>五味</span><span>代表药材</span></div>' + rows + '<div class="wy-elkey-note">五音、五味为传统五行配属；药材仅按性味归经举例，不是处方，不建议自行服用。用药需辨证与医师指导。</div></div>';
+    return '<div class="wy-elkey"><div class="wy-elkey-head"><b>五行藏象速查</b><span>五音 · 五味 · 药材 · 食物</span></div><div class="wy-elkey-row wy-elkey-cols"><span>五行</span><span>脏腑</span><span>五音</span><span>五味</span><span>药材举例</span><span>食物举例</span></div>' + rows + '<div class="wy-elkey-note">五音、五味为传统五行配属；药材与食物为传统性味归经/食养举例，不是处方，不建议自行服用。‘同气相求’是传统解释，不是现代药理的同频共振；海藻、昆布含碘较高，甲状腺疾病及孕期、慢病、正在用药者请先咨询医师或药师。</div></div>';
   }
 
   function energyHtml(w, step) {

@@ -463,3 +463,17 @@
  .wy-elkey-el{font-size:12px;}
  .wy-elkey-note{font-size:9px;line-height:1.6;padding:4px 6px;}
 }
+
+/* 五行藏象速查扩展：多药材 + 食物列 */
+.wy-elkey-row{grid-template-columns:28px 80px .9fr .5fr 2.05fr 2.05fr;gap:5px;}
+.wy-elkey-herb{font-weight:600;color:#6D4226;}
+.wy-elkey-food{color:#5F5C46;}
+@media(max-width:700px){
+ .wy-elkey-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;padding:5px 6px;font-size:10px;line-height:1.7;}
+ .wy-elkey-cols{display:none;}
+ .wy-elkey-el{font-size:14px;}
+ .wy-elkey-tone,.wy-elkey-taste{white-space:nowrap;}
+ .wy-elkey-herb::before{content:"药材 ";font:400 9px system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#9A836B;}
+ .wy-elkey-food::before{content:"食物 ";font:400 9px system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#9A836B;}
+ .wy-elkey-herb,.wy-elkey-food{font-weight:400;white-space:normal;}
+}
