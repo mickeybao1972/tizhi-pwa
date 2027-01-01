@@ -12,6 +12,9 @@
   var ELEMENTS = ['木', '火', '土', '金', '水'];
   var EL_CLASS = { 木: 'mu', 火: 'huo', 土: 'tu', 金: 'jin', 水: 'shui' };
   var EL_ORGANS = { 木: '肝、胆', 火: '心、小肠', 土: '脾、胃', 金: '肺、大肠', 水: '肾、膀胱' };
+  var EL_TONE = { 木: '角（jué）', 火: '徵（zhǐ）', 土: '宫（gōng）', 金: '商（shāng）', 水: '羽（yǔ）' };
+  var EL_TASTE = { 木: '酸', 火: '苦', 土: '甘', 金: '辛', 水: '咸' };
+  var EL_HERB = { 木: '乌梅', 火: '黄连', 土: '甘草', 金: '生姜', 水: '牡蛎' };
   var QI_CLIMATE = {
     厥阴风木: '风气偏动、气温渐升，常联想到多风与生发',
     少阴君火: '温热偏显，常联想到温暖、阳气升发',
@@ -84,9 +87,17 @@
   function barRows(vals) {
     var bars = '';
     ELEMENTS.forEach(function (el, i) {
-      bars += '<div class="wy-en-row"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '<small>' + EL_ORGANS[el] + '</small></span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + vals[i] + '%"></i></div><b class="wy-en-value">' + vals[i] + '</b></div>';
+      bars += '<div class="wy-en-row" title="' + el + '：' + EL_ORGANS[el] + ' · 五音 ' + EL_TONE[el] + ' · 五味 ' + EL_TASTE[el] + ' · 代表药材 ' + EL_HERB[el] + '"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '<small>' + EL_ORGANS[el] + '</small></span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + vals[i] + '%"></i></div><b class="wy-en-value">' + vals[i] + '</b></div>';
     });
     return bars;
+  }
+
+  function elementKeyHtml() {
+    var rows = '';
+    ELEMENTS.forEach(function (el) {
+      rows += '<div class="wy-elkey-row"><b class="wy-elkey-el el-' + EL_CLASS[el] + '">' + el + '</b><span>' + EL_ORGANS[el] + '</span><span>' + EL_TONE[el] + '</span><span>' + EL_TASTE[el] + '</span><span class="wy-elkey-herb">' + EL_HERB[el] + '</span></div>';
+    });
+    return '<div class="wy-elkey"><div class="wy-elkey-head"><b>五行藏象速查</b><span>五音 · 五味 · 代表药材</span></div><div class="wy-elkey-row wy-elkey-cols"><span>五行</span><span>脏腑</span><span>五音</span><span>五味</span><span>代表药材</span></div>' + rows + '<div class="wy-elkey-note">五音、五味为传统五行配属；药材仅按性味归经举例，不是处方，不建议自行服用。用药需辨证与医师指导。</div></div>';
   }
 
   function energyHtml(w, step) {
@@ -95,9 +106,9 @@
       parts += '<span class="wy-en-part"><b>' + p.source + '</b>' + p.detail + ' → <em>' + (Math.round(p.score * 10) / 10) + '</em></span>';
     });
     var label = ELEMENTS.map(function (el, i) { return el + en.pct[i] + '（' + EL_ORGANS[el] + '）'; }).join(' ');
-    return '<div class="wy-energy" role="img" aria-label="五行能量示意：' + label + '"><div class="wy-energy-head"><b>五行能量示意（0–100）</b><span>四因素加权 · 合计100</span></div>' + bars +
+    return '<div class="wy-energy" role="group" aria-label="五行能量示意：' + label + '"><div class="wy-energy-head"><b>五行能量示意（0–100）</b><span>四因素加权 · 合计100</span></div>' + bars +
       '<div class="wy-energy-parts">' + parts + '</div>' +
-      '<div class="wy-en-note">自定义示意权重：岁运40%（太过×1.2；不及×0.6）· 当前半年司天/在泉25% · 客气20% · 主气15%；归一化为0–100。它不是实测能量，也不是健康或命运分数。</div></div>';
+      '<div class="wy-en-note">自定义示意权重：岁运40%（太过×1.2；不及×0.6）· 当前半年司天/在泉25% · 客气20% · 主气15%；归一化为0–100。它不是实测能量，也不是健康或命运分数。</div>' + elementKeyHtml() + '</div>';
   }
 
   var SHI_NAMES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
