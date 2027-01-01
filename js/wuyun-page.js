@@ -80,11 +80,16 @@
     return { parts: parts, total: total, pct: pct, raw: raw, totals: totals };
   }
 
-  function energyHtml(w, step) {
-    var en = energyFor(w, step), bars = '', parts = '';
+  function barRows(vals) {
+    var bars = '';
     ELEMENTS.forEach(function (el, i) {
-      bars += '<div class="wy-en-row"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '</span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + en.pct[i] + '%"></i></div><b class="wy-en-value">' + en.pct[i] + '</b></div>';
+      bars += '<div class="wy-en-row"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '</span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + vals[i] + '%"></i></div><b class="wy-en-value">' + vals[i] + '</b></div>';
     });
+    return bars;
+  }
+
+  function energyHtml(w, step) {
+    var en = energyFor(w, step), bars = barRows(en.pct), parts = '';
     en.parts.forEach(function (p) {
       parts += '<span class="wy-en-part"><b>' + p.source + '</b>' + p.detail + ' → <em>' + (Math.round(p.score * 10) / 10) + '</em></span>';
     });
@@ -126,9 +131,12 @@
       tiles += '<button type="button" class="wy-shi' + (on ? ' active' : '') + '" aria-pressed="' + on + '" onclick="wySetShi(' + i + ')"><span class="wy-shi-top"><b>' + s.name + '</b><em>' + s.range + '</em></span><span class="wy-shi-jing">' + s.jing + '</span><span class="wy-shi-meta"><i class="el-' + EL_CLASS[s.el] + '">' + s.el + '</i> · 当令合参 <b>' + value + '</b></span></button>';
     });
     var a = shi[activeShi], mix = hourlyMix(en.pct, a.el);
-    var mixText = ELEMENTS.map(function (el, i) { return el + ' ' + mix[i]; }).join(' · ');
+    var mixText = ELEMENTS.map(function (el, i) { return el + ' ' + mix[i]; }).join(' ');
+    var mixBars = barRows(mix);
     return '<div class="wy-hours"><div class="wy-hours-head"><b>十二时辰合参 · 子午流注</b><span>日级运气五行70% + 当令经络五行30% · 点时辰切换</span></div><div class="wy-shi-grid">' + tiles + '</div>' +
-      '<div class="wy-shi-detail"><b>' + a.name + ' ' + a.range + ' · ' + a.jing + '（' + a.organ + '，' + a.el + '）当令</b><span>合参后五行：' + mixText + '</span></div>' +
+      '<div class="wy-shi-detail"><b>' + a.name + ' ' + a.range + ' · ' + a.jing + '（' + a.organ + '，' + a.el + '）当令</b><span>日级五行70% + 当令经络五行30%</span></div>' +
+      '<div class="wy-energy wy-energy-hour" role="img" aria-label="' + a.name + '时辰合参五行（0–100）：' + mixText + '"><div class="wy-energy-head"><b>时辰合参五行（0–100）</b><span>' + a.name + ' · ' + a.el + '当令 · 合计100</span></div>' + mixBars +
+      '<div class="wy-en-note">已把日级运气五行与该时辰当令经络的五行按七三开合成，再归一化为0–100的相对示意值；不是实测能量。</div></div>' +
       '<div class="wy-hours-foot">“当令合参”= 当天日级五行分数×70% + 当令经络所属五行×30%，归一化成合计100的示意值。子午流注按设备当前时辰先选，点其他时辰可切换；不是实时气血监测，也不是器官“苏醒”或疾病诊断，更不能单凭这个值决定治疗时机。</div></div>';
   }
 
