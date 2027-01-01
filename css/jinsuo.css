@@ -13,7 +13,7 @@
 .js-panel p{font-size:12.5px;line-height:1.8;color:#625648;}
 .js-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:12px;color:#5F4C3A;}
 .js-toolbar label{font-weight:700;color:#57422C;}
-#js-house{border:1px solid rgba(140,112,76,.25);border-radius:9px;background:rgba(255,255,255,.76);font:inherit;padding:5px 8px;color:#4E3C2B;margin-left:6px;}
+#js-house,#js-year{border:1px solid rgba(140,112,76,.25);border-radius:9px;background:rgba(255,255,255,.76);font:inherit;padding:5px 8px;color:#4E3C2B;margin-left:6px;}
 .js-sel-count{font-size:11.5px;color:#8A7459;}
 .js-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
 .js-group{border:1px solid rgba(140,112,76,.17);border-radius:14px;background:rgba(255,255,255,.48);padding:10px 11px;min-width:0;}
@@ -167,3 +167,30 @@
 .js-rhint b{font-weight:700;color:#7E5A2F;}
 
 .hm-tag-jinsuo{background:#efe3c9;color:#76501F;}
+
+/* 人物、对宫、流年应期、经文摘句 */
+.js-subhead-tight{margin-top:14px!important;}
+.js-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
+.js-pair{border:1px solid rgba(140,112,76,.19);border-radius:11px;background:rgba(255,255,255,.5);padding:8px 10px;min-width:0;}
+.js-pair.match{border-color:rgba(85,130,82,.48);background:rgba(235,246,231,.64);}
+.js-pair.break{border-color:rgba(176,90,62,.46);background:rgba(251,236,226,.7);}
+.js-pair.mixed{border-color:rgba(174,138,76,.48);background:rgba(255,247,221,.68);}
+.js-pair-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px;}
+.js-pair-head b{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:13.5px;color:#5A351F;}
+.js-pair-head span{font-size:10.5px;font-weight:700;color:#7D5D36;}
+.js-pair-people{font-size:10.5px;color:#8B775E;margin:3px 0 2px;}
+.js-pair p{font-size:11.5px;line-height:1.7;color:#6D5C48;margin:2px 0 0!important;}
+.js-flow{border:1px solid rgba(180,136,77,.3);border-left:4px solid #B4884D;border-radius:11px;padding:9px 12px;background:rgba(255,248,229,.78);margin:8px 0 13px;}
+.js-flow-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px;margin-bottom:3px;}
+.js-flow-title b{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;color:#5A351F;}
+.js-flow-title span{font-size:11px;color:#967148;}
+.js-flow p{font-size:11.7px;line-height:1.8;color:#655440;margin:4px 0!important;}
+.js-flow-ref{font-size:10.5px;color:#8A775E;line-height:1.65;margin-top:3px;}
+.js-rperiod{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;line-height:1.6;color:#725B43;margin:4px 0 5px;}
+.js-rperiod b{font-size:10px;color:#9A6C34;margin-right:3px;font-weight:700;}
+.js-yuanwen{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:12px;line-height:1.8;color:#63472C;border-top:1px dashed rgba(140,112,76,.2);border-bottom:1px dashed rgba(140,112,76,.2);padding:5px 1px;margin:5px 0;}
+.js-yuanwen b{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:10px;color:#A27032;letter-spacing:.5px;margin-right:5px;}
+@media(max-width:700px){
+ .js-pairs{grid-template-columns:1fr;}
+ .js-rperiod{gap:3px 8px;}
+}

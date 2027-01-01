@@ -18,7 +18,21 @@
   ];
   var KEY = 'jinsuo_inputs_v1';
   var DEG = { 子: 0, 癸: 15, 丑: 30, 艮: 45, 寅: 60, 甲: 75, 卯: 90, 乙: 105, 辰: 120, 巽: 135, 巳: 150, 丙: 165, 午: 180, 丁: 195, 未: 210, 坤: 225, 申: 240, 庚: 255, 酉: 270, 辛: 285, 戌: 300, 乾: 315, 亥: 330, 壬: 345 };
-  var state = { house: '阳宅', brush: 'sand', picks: {} };
+  var PEOPLE = { 1: '中男', 2: '老母（女主人）', 3: '长男', 4: '长女', 6: '老父（男主人）', 7: '少女（三女）', 8: '少男', 9: '中女（次女）' };
+  var QUOTES = {
+    1: '壬砂发武贵，秀峰高大位；子砂定发富，家有金钱库；癸砂女当家，发在上元花。',
+    2: '坤砂叠叠起，真是上元花；申砂女儿美，圆面与长腿。',
+    3: '卯砂能致富，血财发无涯；乙砂发文章，几个读书郎。',
+    4: '辰砂虽发富，匪人其家住；巽砂女主家，村邻赞许她；巳砂文书发，中子称美豪。',
+    6: '乾水长，最为良，老父兴家寿而康；单戌水，土豪家；亥水塘，方团汪。',
+    7: '单庚水，武爵封，庚子庚孙在其中；酉水来，一线收；辛水秀，文人夸，澄清形正美女娃。',
+    8: '丑水好，发田庄；艮水高，儿郎多，身骑竹马弟与哥；单寅水，心巧玲。',
+    9: '丙水汪，上中良，无论宽大发儿郎；午水来，光不开；丁水流，有良田。'
+  };
+  var STEMS = '甲乙丙丁戊己庚辛壬癸'.split('');
+  var BRANCHES = '子丑寅卯辰巳午未申酉戌亥'.split('');
+  var CLASH = { 子: '午', 丑: '未', 寅: '申', 卯: '酉', 辰: '戌', 巳: '亥', 午: '子', 未: '丑', 申: '寅', 酉: '卯', 戌: '辰', 亥: '巳' };
+  var state = { house: '阳宅', brush: 'sand', year: new Date().getFullYear(), picks: {} };
   PALACES.forEach(function (p) { p.mountains.forEach(function (m) { state.picks[m] = 'flat'; }); });
 
   function $(id) { return document.getElementById(id); }
@@ -30,12 +44,23 @@
   function resultOf(v, p) { if (v === 'flat') return 'flat'; return v === p.pref ? 'match' : 'break'; }
   function resultLabel(r) { return ({ match: '合局', break: '破局', flat: '平' })[r] || '平'; }
 
+  function yearGZ(y) { var i = ((y - 4) % 10 + 10) % 10, j = ((y - 4) % 12 + 12) % 12; return { text: STEMS[i] + BRANCHES[j], branch: BRANCHES[j], stem: STEMS[i] }; }
+  function palaceOfBranch(b) { for (var i = 0; i < PALACES.length; i++) if (PALACES[i].mountains.indexOf(b) >= 0) return PALACES[i]; return null; }
+  function yearBranches(p) { return p.mountains.filter(function (m) { return BRANCHES.indexOf(m) >= 0; }).join('、'); }
+  function getPer(res, num) { for (var i = 0; i < res.per.length; i++) if (res.per[i].p.num === num) return res.per[i]; return null; }
+  function populateYears() {
+    var sel = $('js-year'); if (!sel) return;
+    var max = new Date().getFullYear() + 12, min = Math.min(2024, max - 12);
+    var h = ''; for (var y = min; y <= max; y++) { var gz = yearGZ(y); h += '<option value="' + y + '">' + y + ' ' + gz.text + '</option>'; }
+    sel.innerHTML = h; if (state.year < min || state.year > max) state.year = new Date().getFullYear(); sel.value = String(state.year);
+  }
   function loadState() {
     try {
       var o = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (o && o.picks) {
         if (o.house === '阴宅' || o.house === '阳宅') state.house = o.house;
         if (o.brush === 'sand' || o.brush === 'water' || o.brush === 'flat') state.brush = o.brush;
+        if (typeof o.year === 'number' && o.year >= 1900 && o.year <= 2100) state.year = o.year;
         PALACES.forEach(function (p) { p.mountains.forEach(function (m) { var v = o.picks[m]; if (v === 'sand' || v === 'water' || v === 'flat') state.picks[m] = v; }); });
       }
     } catch (e) {}
@@ -84,7 +109,7 @@
     box.innerHTML = html;
   }
   function renderForm() {
-    loadHouseUI();
+    loadHouseUI(); populateYears();
     updateBrushUI();
     renderDial();
     renderBoard();
@@ -148,13 +173,43 @@
     return '<div class="js-map-cell ' + cls + '"><div class="js-map-head"><b>' + LABEL[p.num] + ' · ' + p.gua + p.num + '</b><span>' + p.dir + ' · ' + prefLabel(p) + '</span></div><div class="js-map-mounts">' + chips + '</div><div class="js-map-count">合 ' + c.match + ' · 破 ' + c.break + ' · 平 ' + c.flat + '</div></div>';
   }
   function readingCard(item) {
-    var p = item.p, c = item.c;
+    var p = item.p, c = item.c, op = pByNum(10 - p.num);
     var rows = '';
     p.mountains.forEach(function (m) {
       var v = state.picks[m] || 'flat', r = resultOf(v, p);
       rows += '<div class="js-rrow ' + r + '"><span class="js-rname">' + m + '山</span><span class="js-rstate">' + stateLabel(v) + '</span><span class="js-rout">' + resultLabel(r) + '</span><span class="js-rdef">' + (r === 'match' ? (p.pref === 'sand' ? '宜砂得砂' : '宜水得水') : (r === 'break' ? (p.pref === 'sand' ? '宜砂见水' : '宜水见砂') : '不作合破论')) + '</span></div>';
     });
-    return '<div class="js-reading-card"><div class="js-rhead"><b>' + LABEL[p.num] + ' · ' + p.gua + '宫</b><span>' + p.dir + ' · ' + prefLabel(p) + '不宜' + opposite(p) + '</span></div><div class="js-koujue-line"><b>口诀</b>' + (p.pref === 'sand' ? '一二三四要砂' : '六七八九要水') + ' · ' + LABEL[p.num] + p.gua + '宫' + prefLabel(p) + '</div><div class="js-rrows">' + rows + '</div><p class="js-rhint"><b>断语摘要：</b>' + p.hint + '</p></div>';
+    return '<div class="js-reading-card"><div class="js-rhead"><b>' + LABEL[p.num] + ' · ' + p.gua + '宫</b><span>' + p.dir + ' · ' + prefLabel(p) + '不宜' + opposite(p) + '</span></div>' +
+      '<div class="js-koujue-line"><b>口诀</b>' + (p.pref === 'sand' ? '一二三四要砂' : '六七八九要水') + ' · ' + LABEL[p.num] + p.gua + '宫' + prefLabel(p) + '</div>' +
+      '<div class="js-rperiod"><span><b>对应人</b>' + PEOPLE[p.num] + '</span><span><b>对宫</b>' + op.gua + '宫（' + PEOPLE[op.num] + '）</span><span><b>流年应期</b>' + yearBranches(p) + '年</span></div>' +
+      '<div class="js-rrows">' + rows + '</div>' +
+      '<div class="js-yuanwen"><b>经文摘句</b>“' + esc(QUOTES[p.num] || '') + '”</div>' +
+      '<p class="js-rhint"><b>断语摘要：</b>' + p.hint + ' 若本宫破局，传统认为所主之人更易受牵动；合局则称为得力。</p></div>';
+  }
+  function pairCards(res) {
+    var pairs = [[1, 9], [2, 8], [3, 7], [4, 6]], out = '';
+    pairs.forEach(function (pr) {
+      var a = getPer(res, pr[0]), b = getPer(res, pr[1]);
+      var sm = a.c.match + b.c.match, sb = a.c.break + b.c.break, sf = a.c.flat + b.c.flat, label, cls, text;
+      if (!sm && !sb) { label = '两宫皆平'; cls = 'flat'; text = '还没有可对读的砂水判定。'; }
+      else if (sf) { label = '尚未判完'; cls = 'mixed'; text = '已判：合 ' + sm + '、破 ' + sb + '、平 ' + sf + '。先把“平”的宫看清楚，再作对宫比较。'; }
+      else if (!sb) { label = '对宫双合'; cls = 'match'; text = '两宫都得位，传统称这条对宫轴线互相呼应、较顺。'; }
+      else if (!sm) { label = '对宫俱破'; cls = 'break'; text = '两宫都失位；传统认为这条轴线宜先复核实际砂水。'; }
+      else { label = '一合一破'; cls = 'mixed'; text = '一边得位、一边失位；要分宫看，也要看流年临哪一边。'; }
+      out += '<div class="js-pair ' + cls + '"><div class="js-pair-head"><b>' + LABEL[a.p.num] + a.p.gua + ' ⇄ ' + LABEL[b.p.num] + b.p.gua + '</b><span>' + label + '</span></div><div class="js-pair-people">' + a.p.gua + '：' + PEOPLE[a.p.num] + ' ⇄ ' + b.p.gua + '：' + PEOPLE[b.p.num] + '</div><p>' + text + '</p></div>';
+    });
+    return out;
+  }
+  function flowBlock(res) {
+    var y = state.year, gz = yearGZ(y), b = gz.branch, cb = CLASH[b];
+    var d = palaceOfBranch(b), o = palaceOfBranch(cb);
+    var di = getPer(res, d.num), oi = getPer(res, o.num);
+    var brk = di.c.break + oi.c.break, match = di.c.match + oi.c.match, flat = di.c.flat + oi.c.flat, tail;
+    if (!match && !brk) tail = '这两宫目前没有已判砂水，应期信息不足，请先完成实际观察。';
+    else if (brk) tail = '这两宫合计有 ' + brk + ' 处破局。按传统应期观，逢此年支，先看这些破局与所主之人；平山未判，不能当作吉断。';
+    else if (flat) tail = '两宫仍有平未判；若已判均为合局，传统上多作平顺看。';
+    else tail = '两宫均已判为合局，未见破局；传统上多作平顺看，但这不是保证。';
+    return '<div class="js-flow"><div class="js-flow-title"><b>流年应期 · ' + y + ' ' + gz.text + '</b><span>年支“' + b + '”</span></div><p><b>值宫：</b>' + b + '年临' + d.gua + '宫（' + PEOPLE[d.num] + '，' + d.dir + '）。 <b>六冲：</b>' + cb + '冲' + o.gua + '宫（' + PEOPLE[o.num] + '，' + o.dir + '）。</p><p>' + tail + '</p><div class="js-flow-ref">传统应期先看“年支值宫”与“对宫六冲”；本工具只作提醒，流月、择日、元运等不展开。</div></div>';
   }
 
   window.jsEvaluate = function () {
@@ -178,24 +233,30 @@
       var item = null; for (var k = 0; k < res.per.length; k++) if (res.per[k].p.num === n) item = res.per[k];
       mapHtml += mapCell(item.p, item.c);
     });
-    var breakNames = [];
-    res.per.forEach(function (it) { it.p.mountains.forEach(function (m) { if (resultOf(state.picks[m] || 'flat', it.p) === 'break') breakNames.push(LABEL[it.p.num].substr(0, 1) + it.p.gua + '·' + m); }); });
+    var breakNames = [], breakPalaces = [];
+    res.per.forEach(function (it) { it.p.mountains.forEach(function (m) { if (resultOf(state.picks[m] || 'flat', it.p) === 'break') breakNames.push(LABEL[it.p.num].substr(0, 1) + it.p.gua + '·' + m); }); if (it.c.break > 0) breakPalaces.push(it.p.gua + '宫（' + PEOPLE[it.p.num] + '）'); });
     var readHtml = '';
     sorted.forEach(function (p) { var it = null; for (var k = 0; k < res.per.length; k++) if (res.per[k].p.num === p.num) it = res.per[k]; readHtml += readingCard(it); });
     var flatNote = c.flat ? '仍有 ' + c.flat + ' 山为“平”，没有计入合破；先把它们观察清楚，再谈比例。' : '二十四山均已判定为砂或水。';
     box.innerHTML = '<div class="js-result-head"><div><div class="js-kick">本次自检 · ' + esc(state.house) + '</div><h2>' + level + '</h2></div><div class="js-score"><b>' + ratio + '<small>%</small></b><span>合局比 · 合局 ÷（合局＋破局）</span></div></div>' +
       '<p class="js-advice">' + advice + '</p>' +
       '<div class="js-counts"><span class="match">合局 <b>' + c.match + '</b></span><span class="break">破局 <b>' + c.break + '</b></span><span class="flat">平 <b>' + c.flat + '</b></span></div>' +
+      '<h3 class="js-subhead js-subhead-tight">对宫互参</h3><div class="js-pairs">' + pairCards(res) + '</div>' + flowBlock(res) +
       '<div class="js-compass-label">九宫罗盘 · 上南下北 · 左东右西</div><div class="js-compass-grid">' + mapHtml + '</div>' +
       '<div class="js-legend"><span><i class="js-leg-dot sand"></i>砂</span><span><i class="js-leg-dot water"></i>水</span><span><i class="js-leg-dot flat"></i>平</span><span>宫格颜色按合局、破局、混合、全平区分</span></div>' +
       '<div class="js-result-note">' + flatNote + ' 本比例只是按已判山数作的规则统计，不是“能量值”，也不代表现实吉凶必然如此。</div>' +
       '<h3 class="js-subhead">逐宫口诀 · 断语与合破</h3><div class="js-readings">' + readHtml + '</div>' +
-      (breakNames.length ? '<div class="js-priority"><b>可先复核的破局山：</b>' + esc(breakNames.join('、')) + '。先看这些方位的实际环境，再考虑调整；不要用摆件代替消防、采光、通风和结构安全。</div>' : '<div class="js-priority"><b>没有破局山。</b>仍要记住：这只是按一套传统规则做的文化练习，不是对现实的保证。</div>') +
+      (breakNames.length ? '<div class="js-priority"><b>可先复核的破局山：</b>' + esc(breakNames.join('、')) + '。涉及宫位与所主：' + esc(breakPalaces.join('、')) + '。先看这些方位的实际环境，再考虑调整；不要用摆件代替消防、采光、通风和结构安全。</div>' : '<div class="js-priority"><b>没有破局山。</b>仍要记住：这只是按一套传统规则做的文化练习，不是对现实的保证。</div>') +
       '<div class="js-result-actions"><button type="button" class="js-btn" onclick="jsEvaluate()">重新断验</button><button type="button" class="js-btn ghost" onclick="jsBackDao()">返回道教·相宅</button><button type="button" class="js-btn ghost" onclick="jsResetAll()">全部归平</button></div>';
     box.hidden = false;
     setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   };
 
+  window.jsSetYear = function (y) {
+    y = +y; if (!(y >= 1900 && y <= 2100)) return;
+    state.year = y; saveState();
+    var box = $('js-result'); if (box && !box.hidden) jsEvaluate();
+  };
   window.jsBackDao = function () {
     showModule('jy');
     if (typeof window.jyShowPalace === 'function') setTimeout(function () { window.jyShowPalace('jy-north'); }, 50);
@@ -206,7 +267,7 @@
 
   function init() {
     if (!$('p-jinsuo')) return;
-    loadState(); renderForm();
+    loadState(); populateYears(); renderForm();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -565,8 +565,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <meta name="theme-color" content="#4A7C59">
 
-  <link rel="stylesheet" href="css/yiduan.css?v=20270101d">
-  <link rel="stylesheet" href="css/jinsuo.css?v=20270101d">
+  <link rel="stylesheet" href="css/yiduan.css?v=20270101e">
+  <link rel="stylesheet" href="css/jinsuo.css?v=20270101e">
 </head>
 
 <body>
@@ -675,7 +675,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20270101d"></script>
+<script src="js/i18n.js?v=20270101e"></script>
 
 
 
@@ -863,7 +863,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20270101d"></script>
+<script src="js/app-core.js?v=20270101e"></script>
 
 
 
@@ -1217,7 +1217,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20270101d"></script>
+<script src="js/app-disc.js?v=20270101e"></script>
 
 
 
@@ -1681,6 +1681,9 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
                 <option value="阴宅">阴宅</option>
               </select>
             </label>
+            <label for="js-year">流年
+              <select id="js-year" onchange="jsSetYear(+this.value)"></select>
+            </label>
             <div class="js-brushes" id="js-brushes" role="group" aria-label="选择设置砂水的画笔">
               <span class="js-brushes-label">画笔</span>
               <button type="button" class="js-brush sand active" data-brush="sand" aria-pressed="true" onclick="jsSetBrush('sand')">砂</button>
@@ -1715,11 +1718,12 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
             <li><b>再看砂水：</b>砂取“高、实、静、挡”，水取“低、空、动、通透”。室内外不必机械等同：灶、家电、家具、高楼、山丘、桥、堤等可作“砂”；门窗、卫生间、水龙头、鱼缸、河湖、低洼地、城市道路等可作“水”。</li>
             <li><b>在分度盘上标记：</b>先选画笔，再点山位；一白坎（壬子癸）、二黑坤（未坤申）、三碧震（甲卯乙）、四绿巽（辰巽巳）以砂为合、以水为破；六白乾（戌乾亥）、七赤兑（庚酉辛）、八白艮（丑艮寅）、九紫离（丙午丁）以水为合、以砂为破。无明显砂水选“平”，不计入合破。右侧九宫方位总览每点一下按“砂 → 水 → 平”轮换；左侧分度盘仍按当前画笔设置。</li>
             <li><b>比例怎么算：</b>合局比 = 合局山数 ÷（合局山数＋破局山数），向下取整到百分比；“平”另列。中宫五黄不在二十四山内，本试作不计分。</li>
-            <li><b>边界：</b>二十四山各家断语不同，本试作只做合/破判定与宫位提示，不逐山抄录经文原文；宅体类型目前仅作记录标签，同一总则不另造阴阳宅差异。请勿拿它代替专业勘测或现实安全判断。</li>
+            <li><b>对应人／对宫／流年：</b>乾老父、坤老母、震长男、巽长女、坎中男、离中女（次女）、艮少男、兑少女（三女）。对宫：坎↔离、坤↔艮、震↔兑、巽↔乾。流年按“年支值宫”和“六冲”提示：如 2027 丁未年，未到坤宫，未冲丑到艮宫；可切换年份看应期。只作传统提醒，不作确定预测。</li>
+            <li><b>边界：</b>二十四山各家断语不同；本试作的合/破判定与宫位提示只按通行总纲。经文仅摘录八宫宜方数句，有删节、有版本异文，不是全本逐字校勘；宅体类型仅作记录标签。请勿拿它代替专业勘测或现实安全判断。</li>
           </ul>
         </section>
 
-        <p class="js-footer-note">参考 <a href="https://huanyuzhoutian.com/article/17e5807d458cfca6/" target="_blank" rel="noopener">寰宇周天 · 金锁玉关系统教程</a> 的输入项与流程，独立实现；规则核对用 <a href="https://daizhige.org/%e9%81%93%e8%97%8f/%e8%97%8f%e5%a4%96/%e9%87%91%e9%94%81%e7%8e%89%e5%85%b3.html" target="_blank" rel="noopener">殆知阁《金锁玉关》</a> 与 <a href="https://pypi.org/project/fatebridge/" target="_blank" rel="noopener">FateBridge</a>（Apache-2.0）。选择会保存在这台设备的浏览器里；本页不是寰宇周天官方产品。</p>
+        <p class="js-footer-note">参考 <a href="https://huanyuzhoutian.com/article/17e5807d458cfca6/" target="_blank" rel="noopener">寰宇周天 · 金锁玉关系统教程</a> 的输入项与流程，独立实现；规则核对用 <a href="https://daizhige.org/%e9%81%93%e8%97%8f/%e8%97%8f%e5%a4%96/%e9%87%91%e9%94%81%e7%8e%89%e5%85%b3.html" target="_blank" rel="noopener">殆知阁《金锁玉关》</a> 与 <a href="https://pypi.org/project/fatebridge/" target="_blank" rel="noopener">FateBridge</a>（Apache-2.0）。选择会保存在这台设备的浏览器里；本页不是寰宇周天官方产品。经文摘句为公开通行本摘录，断语为摘要，不是全本逐字校勘。</p>
       </div>
     </div>
 
@@ -4598,7 +4602,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20270101d"></script>
+<script src="js/patch-lunar-umd.js?v=20270101e"></script>
 
 
 
@@ -4645,28 +4649,28 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20270101d"></script>
-<script src="js/bazi-core.js?v=20270101d"></script>
-<script src="js/bazi-children-v3.js?v=20270101d"></script><script src="js/bazi-time-dimension.js?v=20270101d"></script>
+      <script src="js/archive-store.js?v=20270101e"></script>
+<script src="js/bazi-core.js?v=20270101e"></script>
+<script src="js/bazi-children-v3.js?v=20270101e"></script><script src="js/bazi-time-dimension.js?v=20270101e"></script>
 
-<script src="js/bazi-init.js?v=20270101d"></script>
+<script src="js/bazi-init.js?v=20270101e"></script>
 
-<script src="js/bazi-shehui.js?v=20270101d"></script>
-
-
+<script src="js/bazi-shehui.js?v=20270101e"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20270101d"></script>
-<script src="js/app-init.js?v=20270101d"></script>
-<script src="js/ziwei-engine.js?v=20270101d"></script>
-<script src="js/iztro-2.5.0.min.js?v=20270101d"></script>
-<script src="js/ziwei-life-db.js?v=20270101d"></script>
-<script src="js/ziwei-ui.js?v=20270101d"></script>
-<script src="js/jiaoyang-reader.js?v=20270101d"></script>
-<script src="js/yiduan-data.js?v=20270101d"></script>
-<script src="js/yiduan.js?v=20270101d"></script>
-<script src="js/jinsuo.js?v=20270101d"></script>
+
+
+<script src="js/bazi-analysis.js?v=20270101e"></script>
+<script src="js/app-init.js?v=20270101e"></script>
+<script src="js/ziwei-engine.js?v=20270101e"></script>
+<script src="js/iztro-2.5.0.min.js?v=20270101e"></script>
+<script src="js/ziwei-life-db.js?v=20270101e"></script>
+<script src="js/ziwei-ui.js?v=20270101e"></script>
+<script src="js/jiaoyang-reader.js?v=20270101e"></script>
+<script src="js/yiduan-data.js?v=20270101e"></script>
+<script src="js/yiduan.js?v=20270101e"></script>
+<script src="js/jinsuo.js?v=20270101e"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
