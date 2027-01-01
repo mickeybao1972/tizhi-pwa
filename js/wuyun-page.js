@@ -9,6 +9,22 @@
   var MIN = 2024, MAX = 2039, DAY = 86400000;
   var SHENG = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' };
   var KE = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' };
+  var QI_CLIMATE = {
+    厥阴风木: '风气偏动、气温渐升，常联想到多风与生发',
+    少阴君火: '温热偏显，常联想到温暖、阳气升发',
+    太阴湿土: '湿气偏重，常联想到闷湿、多云雨',
+    少阳相火: '暑热偏盛，常联想到炎热、热势偏急',
+    阳明燥金: '凉燥偏重，常联想到干爽、收敛与干燥',
+    太阳寒水: '寒气偏盛，常联想到寒冷、水湿凝结'
+  };
+  var QI_CARE = {
+    厥阴风木: '肝胆、筋、目与情绪疏泄',
+    少阴君火: '心、小肠、血脉与睡眠神志',
+    太阴湿土: '脾、胃、消化与四肢困重',
+    少阳相火: '心包、三焦、暑热与烦躁',
+    阳明燥金: '肺、大肠、皮毛与口鼻干燥',
+    太阳寒水: '肾、膀胱、腰膝与寒湿水液'
+  };
   var lastDate = '';
   var drag = null;
 
@@ -112,15 +128,30 @@
     var zhuOrg = window.Wuyun.organs[zhu], keOrg = window.Wuyun.organs[ke];
     var rel = relationOf(ke, zhu);
     var half = step < 3 ? '上半年 · 司天' : '下半年 · 在泉';
+    var halfQ = step < 3 ? w.sit : w.zai;
     var termFrom = window.Wuyun.terms[ctx.term], termTo = window.Wuyun.terms[(ctx.term + 1) % 24];
     var weekday = ['日', '一', '二', '三', '四', '五', '六'][date.getDay()];
-    var text = '此日落在<b>' + window.Wuyun.steps[step] + '</b>（' + window.Wuyun.periods[step] + '；' + half + '）：主气<b>' + zhu + '</b>，客气<b>' + ke + '</b>，' + rel +
-      ' 客气对应<b>' + keOrg + '</b>，主气对应<b>' + zhuOrg + '</b>。全年岁运为<b>' + w.el + '运' + w.yun + '（' + w.tone + '）</b>，岁运应脏<b>' + window.Wuyun.yunOrgan[w.el] + '</b>；司天<b>' + w.sit + '</b>，在泉<b>' + w.zai + '</b>。';
-    read.innerHTML = '<div class="wy-readout-top"><div><span class="wy-readout-k">指针所指</span><b class="wy-readout-date">' + fmtDate(date) + '</b><em>周' + weekday + ' · 北京时间</em></div>' +
-      '<div class="wy-readout-stepbox"><span class="wy-readout-k">所在六步</span><b>' + window.Wuyun.steps[step] + '</b><span>主气 ' + zhu + ' / 客气 ' + ke + '</span></div></div>' +
-      '<div class="wy-readout-facts"><span>运气年 <b>' + w.year + ' ' + w.gz.text + '</b></span><span>岁运 <b>' + w.el + '运' + w.yun + '（' + w.tone + '）</b></span><span>司天 <b>' + w.sit + '</b></span><span>在泉 <b>' + w.zai + '</b></span><span>位置 <b>' + termFrom + '→' + termTo + '</b></span></div>' +
-      '<p class="wy-readout-text"><b>指针解读：</b>' + text + '</p>' +
-      '<div class="wy-readout-foot">六气配脏腑与岁运应脏是传统时令—人体象意，只作文化参考，不是个人疾病预测或诊断。</div>';
+    var climate = '主气' + zhu + '（' + QI_CLIMATE[zhu] + '）是这个时段的常令底色；客气' + ke + '（' + QI_CLIMATE[ke] + '）是今年加临的气。' +
+      (ke === zhu ? '主客同气，两个描述叠加，时令象意更集中。' : '主客不同，传统要把两者叠加看。') +
+      ' 再看半年层：' + (step < 3 ? w.sit + '司天主上半年' : w.zai + '在泉主下半年') + '；全年岁运为' + w.el + '运' + w.yun + '（' + w.tone + '）。';
+    var health = '传统把客气' + ke + '配' + keOrg + '，主气' + zhu + '配' + zhuOrg + '（客气偏' + QI_CARE[ke] + '；主气偏' + QI_CARE[zhu] + '）；岁运' + w.el + w.yun + '应脏' + window.Wuyun.yunOrgan[w.el] + '。' +
+      (ke === zhu ? '本步主客同气，脏腑侧重都落在' + keOrg + '，同类象意叠加。' : '主客脏腑侧重不同，传统主张按“客气为加临、主气为常令、岁运为底色”合看。') +
+      ' 主客相生可看作两气相接，相克则提示偏气；要结合胜复与整体，不宜只凭一项下结论。';
+    read.innerHTML = '<div class="wy-readout-top"><div><span class="wy-readout-k">指针所指</span><b class="wy-readout-date">' + fmtDate(date) + '</b><em>周' + weekday + ' · 北京时间 · 位置 ' + termFrom + '→' + termTo + '</em></div>' +
+      '<div class="wy-readout-stepbox"><span class="wy-readout-k">所在六步</span><b>' + window.Wuyun.steps[step] + '</b><span>' + window.Wuyun.periods[step] + ' · ' + half + '</span></div></div>' +
+      '<div class="wy-overview-title">当前运气概况</div>' +
+      '<div class="wy-overview-grid">' +
+        '<div class="wy-ov"><span>岁运 · 全年（' + w.year + ' ' + w.gz.text + '）</span><b>' + w.el + '运' + w.yun + '（' + w.tone + '）</b><em>应脏 ' + window.Wuyun.yunOrgan[w.el] + '</em></div>' +
+        '<div class="wy-ov"><span>主气 · 常令</span><b>' + zhu + '</b><em>' + zhuOrg + '</em></div>' +
+        '<div class="wy-ov"><span>客气 · 今年加临</span><b>' + ke + '</b><em>' + keOrg + '</em></div>' +
+        '<div class="wy-ov"><span>司天 / 在泉 · 半年</span><b>' + w.sit + ' / ' + w.zai + '</b><em>' + halfQ + '主令（' + (step < 3 ? '上半年 · 司天' : '下半年 · 在泉') + '）</em></div>' +
+      '</div>' +
+      '<p class="wy-readout-text"><b>合参：</b>当前是' + half + '，由' + halfQ + (step < 3 ? '司天' : '在泉') + '主令；主气' + zhu + '，客气' + ke + '，' + rel + '</p>' +
+      '<div class="wy-impact-grid">' +
+        '<section class="wy-impact"><h4>气候影响（传统）</h4><p>' + climate + '</p></section>' +
+        '<section class="wy-impact"><h4>脏腑与健康关注（传统）</h4><p>' + health + '</p></section>' +
+      '</div>' +
+      '<div class="wy-readout-foot">气候、脏腑与健康文字都是传统时令—人体象意，只作文化参考，不是天气预报、个人疾病预测或诊断。身体不适请找正规医疗。</div>';
   }
 
   function addPointer(ctx) {
