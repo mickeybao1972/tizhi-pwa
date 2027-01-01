@@ -34,6 +34,14 @@
   var STEMS = '甲乙丙丁戊己庚辛壬癸'.split('');
   var BRANCHES = '子丑寅卯辰巳午未申酉戌亥'.split('');
   var CLASH = { 子: '午', 丑: '未', 寅: '申', 卯: '酉', 辰: '戌', 巳: '亥', 午: '子', 未: '丑', 申: '寅', 酉: '卯', 戌: '辰', 亥: '巳' };
+  var YUN_STEM = { 甲: '土', 己: '土', 乙: '金', 庚: '金', 丙: '水', 辛: '水', 壬: '木', 丁: '木', 戊: '火', 癸: '火' };
+  var YUN_TONE = { 木: '角', 火: '徵', 土: '宫', 金: '商', 水: '羽' };
+  var YANG_STEMS = '甲丙戊庚壬';
+  var QI_ORDER = ['厥阴风木', '少阴君火', '太阴湿土', '少阳相火', '阳明燥金', '太阳寒水'];
+  var QI_STEPS = ['初之气', '二之气', '三之气', '四之气', '五之气', '终之气'];
+  var QI_PERIODS = ['大寒—春分', '春分—小满', '小满—大暑', '大暑—秋分', '秋分—小雪', '小雪—大寒'];
+  var QI_ZHU = ['厥阴风木', '少阴君火', '少阳相火', '太阴湿土', '阳明燥金', '太阳寒水'];
+  var SITIAN = { 子午: ['少阴君火', '阳明燥金'], 丑未: ['太阴湿土', '太阳寒水'], 寅申: ['少阳相火', '厥阴风木'], 卯酉: ['阳明燥金', '少阴君火'], 辰戌: ['太阳寒水', '太阴湿土'], 巳亥: ['厥阴风木', '少阳相火'] };
   var state = { house: '阳宅', brush: 'sand', year: new Date().getFullYear(), picks: {} };
   PALACES.forEach(function (p) { p.mountains.forEach(function (m) { state.picks[m] = 'flat'; }); });
 
@@ -50,6 +58,29 @@
   function palaceOfBranch(b) { for (var i = 0; i < PALACES.length; i++) if (PALACES[i].mountains.indexOf(b) >= 0) return PALACES[i]; return null; }
   function yearBranches(p) { return p.mountains.filter(function (m) { return BRANCHES.indexOf(m) >= 0; }).join('、'); }
   function getPer(res, num) { for (var i = 0; i < res.per.length; i++) if (res.per[i].p.num === num) return res.per[i]; return null; }
+  function wuyunInfo(year) {
+    var gz = yearGZ(year), el = YUN_STEM[gz.stem], yang = YANG_STEMS.indexOf(gz.stem) >= 0;
+    var pair = null; for (var k in SITIAN) if (k.indexOf(gz.branch) >= 0) pair = SITIAN[k];
+    var si = QI_ORDER.indexOf(pair[0]), start = (si - 2 + 6) % 6, ke = [];
+    for (var i = 0; i < 6; i++) ke.push(QI_ORDER[(start + i) % 6]);
+    return { year: year, gz: gz, el: el, yun: yang ? '太过' : '不及', tone: (yang ? '太' : '少') + YUN_TONE[el], sit: pair[0], zai: pair[1], ke: ke, zhu: QI_ZHU };
+  }
+  function updateWuyunMini() {
+    var box = $('js-wuyun-mini'); if (!box) return;
+    var w = wuyunInfo(state.year);
+    box.innerHTML = '<b>' + w.year + ' ' + w.gz.text + '</b><span>岁运：' + w.el + '运' + w.yun + '（' + w.tone + '）</span><span>' + w.sit + '司天</span><span>' + w.zai + '在泉</span>';
+  }
+  function wuyunBlock(year) {
+    var w = wuyunInfo(year), rows = '';
+    for (var i = 0; i < 6; i++) rows += '<div class="js-qi-row"><b>' + QI_STEPS[i] + '</b><span class="js-qi-ke">' + w.ke[i] + '</span><span class="js-qi-zhu">主气 ' + w.zhu[i] + '</span><span class="js-qi-time">' + QI_PERIODS[i] + '</span></div>';
+    var elcare = ({ '木': '肝胆、筋、目、情志疏泄', '火': '心、小肠、血脉与神志', '土': '脾、胃、肌肉与运化', '金': '肺、大肠、皮毛与呼吸', '水': '肾、膀胱、腰骨与水液' })[w.el];
+    var quote = w.el === '木' && w.yun === '不及' ? '《素问·气交变大论》有“岁木不及，燥乃大行”。' : '';
+    return '<div class="js-wuyun"><div class="js-wuyun-head"><b>五运六气 · ' + w.year + ' ' + w.gz.text + '</b><span>岁运 ' + w.el + '运' + w.yun + '（' + w.tone + '） · ' + w.sit + '司天 · ' + w.zai + '在泉</span></div>' +
+      '<p><b>岁运：</b>' + w.el + '运' + w.yun + '（' + w.tone + '）。' + quote + '传统会关注' + elcare + '；这是时令—脏腑象意，不能把“' + w.el + '运' + w.yun + '”直接等同于某脏器虚或病。</p>' +
+      '<div class="js-qi-title"><b>客气六步</b><span>上半年看司天 · 下半年看在泉</span></div><div class="js-qi-grid">' + rows + '</div>' +
+      '<p><b>司天／在泉：</b>上半年' + w.sit + '主令，下半年' + w.zai + '主令。客气三之气为司天，终之气为在泉；传统还讲胜复、郁发、客主加临，需合看，不能仅凭一句下断。</p>' +
+      '<div class="js-wuyun-ref">五运六气是传统气候—人体关联模型，不是现代天气预报或医学诊断；不能替代正规体检与治疗。</div></div>';
+  }
   function populateYears() {
     var sel = $('js-year'); if (!sel) return;
     var max = new Date().getFullYear() + 12, min = Math.min(2024, max - 12);
@@ -111,7 +142,7 @@
     box.innerHTML = html;
   }
   function renderForm() {
-    loadHouseUI(); populateYears();
+    loadHouseUI(); populateYears(); updateWuyunMini();
     updateBrushUI();
     renderDial();
     renderBoard();
@@ -254,7 +285,7 @@
     box.innerHTML = '<div class="js-result-head"><div><div class="js-kick">本次自检 · ' + esc(state.house) + '</div><h2>' + level + '</h2></div><div class="js-score"><b>' + ratio + '<small>%</small></b><span>合局比 · 合局 ÷（合局＋破局）</span></div></div>' +
       '<p class="js-advice">' + advice + '</p>' +
       '<div class="js-counts"><span class="match">合局 <b>' + c.match + '</b></span><span class="break">破局 <b>' + c.break + '</b></span><span class="flat">平 <b>' + c.flat + '</b></span></div>' +
-      '<h3 class="js-subhead js-subhead-tight">对宫互参</h3><div class="js-pairs">' + pairCards(res) + '</div>' + flowBlock(res) +
+      '<h3 class="js-subhead js-subhead-tight">对宫互参</h3><div class="js-pairs">' + pairCards(res) + '</div>' + flowBlock(res) + wuyunBlock(state.year) +
       '<div class="js-compass-label">九宫罗盘 · 上南下北 · 左东右西</div><div class="js-compass-grid">' + mapHtml + '</div>' +
       '<div class="js-legend"><span><i class="js-leg-dot sand"></i>砂</span><span><i class="js-leg-dot water"></i>水</span><span><i class="js-leg-dot flat"></i>平</span><span>宫位底色：全合绿 · 全破红 · 全平黄 · 斜纹混合</span></div>' +
       '<div class="js-result-note">' + flatNote + ' 本比例只是按已判山数作的规则统计，不是“能量值”，也不代表现实吉凶必然如此。</div>' +
@@ -268,7 +299,7 @@
 
   window.jsSetYear = function (y) {
     y = +y; if (!(y >= 1900 && y <= 2100)) return;
-    state.year = y; saveState(); renderBoard();
+    state.year = y; saveState(); updateWuyunMini(); renderBoard();
     var box = $('js-result'); if (box && !box.hidden) jsEvaluate();
   };
   window.jsBackDao = function () {

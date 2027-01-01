@@ -217,3 +217,24 @@
 .js-bgkey{display:inline-block;width:10px;height:10px;border-radius:2px;border:1px solid rgba(140,112,76,.2);vertical-align:-1px;margin-right:2px;}
 .js-bgkey.match{background:#DFF1D9}.js-bgkey.break{background:#FBE4DD}.js-bgkey.flat{background:#FFF1BD}.js-bgkey.mixed{background:repeating-linear-gradient(135deg,#DFF1D9 0 4px,#FBE4DD 4px 8px,#FFF1BD 8px 12px);}
 @media(max-width:700px){.js-map-year{font-size:9px;}.js-map-year em{font-size:8.5px;}}
+
+/* 五运六气 */
+.js-wuyun-mini{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:7px 10px;margin:6px 0 10px;border:1px dashed rgba(154,111,55,.38);border-radius:10px;background:rgba(255,248,229,.62);font-size:11px;color:#6B563F;line-height:1.65;}
+.js-wuyun-mini b{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:13px;color:#5A3B20;}
+.js-wuyun-mini span{white-space:nowrap;}
+.js-wuyun{border:1px solid rgba(108,134,155,.36);border-left:4px solid #7B9CB2;border-radius:11px;background:rgba(241,249,253,.74);padding:10px 12px;margin:10px 0 13px;}
+.js-wuyun-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:4px;}
+.js-wuyun-head b{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;color:#3E5365;}
+.js-wuyun-head span{font-size:10.5px;color:#5C7282;font-weight:600;}
+.js-wuyun p{font-size:11.5px!important;line-height:1.8!important;color:#536471!important;margin:4px 0!important;}
+.js-qi-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin:8px 0 4px;}
+.js-qi-title b{font-size:12px;color:#456177;}
+.js-qi-title span{font-size:10px;color:#7D8C94;}
+.js-qi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 9px;}
+.js-qi-row{display:grid;grid-template-columns:44px 1.05fr 1.1fr auto;align-items:baseline;gap:4px;border-bottom:1px dashed rgba(108,134,155,.18);padding:3px 0;font-size:10.5px;color:#5C6D77;min-width:0;}
+.js-qi-row b{font-weight:700;color:#476276;}
+.js-qi-ke{font-weight:700;color:#345365;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:12px;white-space:nowrap;}
+.js-qi-zhu{font-size:9.5px;color:#80919B;white-space:nowrap;}
+.js-qi-time{font-size:9px;color:#8796A0;white-space:nowrap;}
+.js-wuyun-ref{font-size:10.5px;line-height:1.7;color:#7C8B95;margin-top:5px;}
+@media(max-width:700px){.js-qi-grid{grid-template-columns:1fr;}.js-qi-time{display:none;}.js-wuyun-mini{font-size:10px;}}
