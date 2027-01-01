@@ -76,7 +76,7 @@
         if (name === '冬至') solar = table.DONG_ZHI || table[name];
         else if (name === '小寒') solar = table.XIAO_HAN || table[name];
         else solar = table[name];
-        if (solar) out[name] = solar.getMonth() + '月' + solar.getDay() + '日';
+        if (solar) out[name] = (solar.getYear() !== year ? '次年' : '') + solar.getMonth() + '月' + solar.getDay() + '日';
       }
     } catch (e) {}
     return out;
@@ -120,6 +120,7 @@
     var elcare = ({ '木': '肝胆、筋、目、情志疏泄', '火': '心、小肠、血脉与神志', '土': '脾、胃、肌肉与运化', '金': '肺、大肠、皮毛与呼吸', '水': '肾、膀胱、腰骨与水液' })[w.el];
     var quote = w.el === '木' && w.yun === '不及' ? '《素问·气交变大论》有“岁木不及，燥乃大行”。' : '';
     return '<div class="js-wuyun"><div class="js-wuyun-head"><b>五运六气 · ' + w.year + ' ' + w.gz.text + '</b><span>岁运 ' + w.el + '运' + w.yun + '（' + w.tone + '） · ' + w.sit + '司天 · ' + w.zai + '在泉</span></div>' +
+      '<p class="js-wuyun-startnote"><b>运气年：</b>' + w.year + ' 年大寒起 → ' + (w.year + 1) + ' 年大寒止。本盘是“' + w.year + ' 运气年”，不是公历 ' + w.year + ' 年1月1日起；盘末的“小寒（次年1月）”仍属本盘终之气。</p>' +
       wuyunWheel(year) +
       '<p><b>岁运：</b>' + w.el + '运' + w.yun + '（' + w.tone + '），岁运应脏为' + YUN_ORGAN[w.el] + '。' + quote + '传统会关注' + elcare + '；这是时令—脏腑象意，不能把“' + w.el + '运' + w.yun + '”直接等同于某脏器虚或病。</p>' +
       '<div class="js-qi-title"><b>客气六步</b><span>上半年看司天 · 下半年看在泉</span></div><div class="js-qi-grid">' + rows + '</div>' +
