@@ -238,3 +238,29 @@
 .js-qi-time{font-size:9px;color:#8796A0;white-space:nowrap;}
 .js-wuyun-ref{font-size:10.5px;line-height:1.7;color:#7C8B95;margin-top:5px;}
 @media(max-width:700px){.js-qi-grid{grid-template-columns:1fr;}.js-qi-time{display:none;}.js-wuyun-mini{font-size:10px;}}
+
+/* 五运六气 · 一年节气圆盘 */
+.js-lq-svg{display:block;width:100%;max-width:760px;height:auto;margin:8px auto 2px;}
+.js-lq-bg{fill:rgba(255,252,245,.45);stroke:rgba(108,134,155,.18);stroke-width:1.2;}
+.js-lq-sector{stroke:#FFFBF3;stroke-width:1.6;}
+.js-lq-main{fill-opacity:.94;}
+.js-lq-guest{fill-opacity:1;}
+.js-lq-line{fill:none;stroke:rgba(82,108,126,.35);stroke-width:1.2;}
+.js-lq-div{stroke:rgba(82,108,126,.24);stroke-width:1;}
+.js-lq-term{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px;font-weight:700;fill:#3C5668;text-anchor:middle;dominant-baseline:middle;}
+.js-lq-step{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:12px;fill:#617682;text-anchor:middle;dominant-baseline:middle;letter-spacing:.3px;}
+.js-lq-qi{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px;font-weight:700;fill:#2E4758;text-anchor:middle;dominant-baseline:middle;}
+.js-lq-qi-guest{font-size:19.5px;}
+.js-lq-year{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:25px;font-weight:700;fill:#3B5566;text-anchor:middle;}
+.js-lq-csmall{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:13.5px;fill:#526F7F;text-anchor:middle;}
+.js-lq-cmain{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px;font-weight:700;fill:#3B5566;text-anchor:middle;}
+.js-lq-caption{text-align:center;font-size:10.5px;line-height:1.7;color:#7D8B94;margin:0 0 8px;}
+@media(max-width:700px){
+ .js-lq-term{font-size:23px;}
+ .js-lq-step{font-size:15.5px;}
+ .js-lq-qi{font-size:24px;}
+ .js-lq-year{font-size:28px;}
+ .js-lq-csmall{font-size:17px;}
+ .js-lq-cmain{font-size:23px;}
+ .js-lq-caption{font-size:9.5px;}
+}
