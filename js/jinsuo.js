@@ -67,6 +67,20 @@
     var p0 = lqPolar(ro, a0), p1 = lqPolar(ro, a1), p2 = lqPolar(ri, a1), p3 = lqPolar(ri, a0);
     return 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A ' + ro + ' ' + ro + ' 0 0 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' L ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' A ' + ri + ' ' + ri + ' 0 0 0 ' + p3[0].toFixed(1) + ' ' + p3[1].toFixed(1) + ' Z';
   }
+  function jieqiDateMap(year) {
+    var out = {};
+    try {
+      var table = Lunar.fromYmd(year, 1, 1).getJieQiTable();
+      for (var i = 0; i < JIEQI.length; i++) {
+        var name = JIEQI[i], solar = null;
+        if (name === '冬至') solar = table.DONG_ZHI || table[name];
+        else if (name === '小寒') solar = table.XIAO_HAN || table[name];
+        else solar = table[name];
+        if (solar) out[name] = solar.getMonth() + '月' + solar.getDay() + '日';
+      }
+    } catch (e) {}
+    return out;
+  }
   function wuyunWheel(year) {
     var w = wuyunInfo(year), s = '<svg class="js-lq-svg" viewBox="0 0 820 820" role="img" aria-label="' + w.year + ' ' + w.gz.text + ' 五运六气节气图"><title>' + w.year + ' ' + w.gz.text + ' 五运六气：岁运' + w.el + '运' + w.yun + '，' + w.sit + '司天，' + w.zai + '在泉</title>';
     s += '<circle class="js-lq-bg" cx="410" cy="410" r="399"></circle>';
@@ -79,11 +93,12 @@
       var p3 = lqPolar(176, mid);
       s += '<text class="js-lq-step" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] - 13).toFixed(1) + '">客气 · ' + QI_STEPS[i] + '</text><text class="js-lq-qi js-lq-qi-guest" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] + 5).toFixed(1) + '">' + w.ke[i] + '</text><text class="js-lq-organ js-lq-organ-guest" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] + 21).toFixed(1) + '">' + QI_ORGANS[w.ke[i]] + '</text>';
     }
-    for (var j = 0; j < 24; j++) { var q = lqPolar(367, j * 15 + 7.5); s += '<text class="js-lq-term" x="' + q[0].toFixed(1) + '" y="' + q[1].toFixed(1) + '">' + JIEQI[j] + '</text>'; }
+    var dates = jieqiDateMap(year);
+    for (var j = 0; j < 24; j++) { var q = lqPolar(365, j * 15 + 7.5); s += '<text class="js-lq-term" x="' + q[0].toFixed(1) + '" y="' + (q[1] - 6).toFixed(1) + '">' + JIEQI[j] + '</text><text class="js-lq-date" x="' + q[0].toFixed(1) + '" y="' + (q[1] + 11).toFixed(1) + '">' + (dates[JIEQI[j]] || '') + '</text>'; }
     for (var k = 0; k < 6; k++) { var l0 = lqPolar(335, k * 60), l1 = lqPolar(399, k * 60); s += '<line class="js-lq-div" x1="' + l0[0].toFixed(1) + '" y1="' + l0[1].toFixed(1) + '" x2="' + l1[0].toFixed(1) + '" y2="' + l1[1].toFixed(1) + '"></line>'; }
     s += '<circle class="js-lq-line" cx="410" cy="410" r="135"></circle><circle class="js-lq-line" cx="410" cy="410" r="225"></circle><circle class="js-lq-line" cx="410" cy="410" r="335"></circle>';
     s += '<text class="js-lq-year" x="410" y="361">' + w.year + ' ' + w.gz.text + '</text><text class="js-lq-csmall" x="410" y="389">岁运</text><text class="js-lq-cmain" x="410" y="415">' + w.el + '运' + w.yun + ' · ' + w.tone + '</text><text class="js-lq-csmall" x="410" y="442">' + w.sit + '司天</text><text class="js-lq-csmall" x="410" y="464">' + w.zai + '在泉</text><text class="js-lq-csmall js-lq-yorgan" x="410" y="487">岁运应脏：' + YUN_ORGAN[w.el] + '</text>';
-    return s + '</svg><div class="js-lq-caption">外圈：24节气（大寒起，顺时针）　中环：主气六步（每年相同）　内环：客气六步（随年支）　中心：岁运／司天／在泉</div>';
+    return s + '</svg><div class="js-lq-caption">外圈：24节气（大寒起，顺时针；日期按所选年份，北京时间）　中环：主气六步（每年相同）　内环：客气六步（随年支）　中心：岁运／司天／在泉</div>';
   }
   function wuyunInfo(year) {
     var gz = yearGZ(year), el = YUN_STEM[gz.stem], yang = YANG_STEMS.indexOf(gz.stem) >= 0;
