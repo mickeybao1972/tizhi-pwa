@@ -23,7 +23,7 @@
   };
   var EL_COLOR = { 木: '青', 火: '赤', 土: '黄', 金: '白', 水: '黑' };
   var EL_COLOR_HEX = { 木: '#4C9B68', 火: '#D4553C', 土: '#C79A32', 金: '#F5F0E4', 水: '#3D6B89' };
-  var EL_PATENT = { 木: '小柴胡颗粒', 火: '炙甘草合剂', 土: '理中丸', 金: '小青龙颗粒、麻杏石甘口服液', 水: '五苓胶囊' };
+  var EL_PATENT = { 木: '小柴胡颗粒', 火: '炙甘草合剂（心，兼中焦）', 土: '理中丸、小建中丸、平胃丸（《局方》，非经方）', 金: '小青龙颗粒、麻杏石甘口服液', 水: '五苓胶囊' };
   var EL_FOOD = {
     木: ['山楂', '青梅', '菠菜', '芹菜'],
     火: ['苦瓜', '绿豆', '莲子', '西瓜'],
@@ -113,7 +113,7 @@
     ELEMENTS.forEach(function (el) {
       rows += '<div class="wy-elkey-row"><b class="wy-elkey-el el-' + EL_CLASS[el] + '">' + el + '</b><span class="wy-elkey-organ">' + EL_ORGANS[el] + '</span><span class="wy-elkey-color"><i style="background:' + EL_COLOR_HEX[el] + '"></i>' + EL_COLOR[el] + '</span><span class="wy-elkey-tone">' + EL_TONE[el] + '</span><span class="wy-elkey-taste">' + EL_TASTE[el] + '</span><span class="wy-elkey-herb">' + EL_HERB[el].join('、') + '</span><span class="wy-elkey-food">' + EL_FOOD[el].join('、') + '</span><span class="wy-elkey-patent">' + EL_PATENT[el] + '</span></div>';
     });
-    return '<div class="wy-elkey"><div class="wy-elkey-head"><b>五行藏象速查</b><span>五色 · 五音 · 五味 · 药材 · 食物 · 经方中成药</span></div><div class="wy-elkey-row wy-elkey-cols"><span>五行</span><span>脏腑</span><span>五色</span><span>五音</span><span>五味</span><span>药材举例</span><span>食物举例</span><span>经方中成药</span></div>' + rows + '<div class="wy-elkey-note">五音、五味、五色为传统五行配属；药材与食物为传统性味归经/食养举例，不是处方。经方中成药仅列常见市售剂型名，不含品牌；厂家、地区与OTC/处方身份不同，须经中医师辨证，勿据表自行购药。‘同气相求’是传统解释，不是现代药理的同频共振；含麻黄、细辛、附子等成分的制剂及海藻、昆布含碘较高者，孕期、慢病、正在用药或甲状腺疾病人群请先咨询医师或药师。</div></div>';
+    return '<div class="wy-elkey"><div class="wy-elkey-head"><b>五行藏象速查</b><span>五色 · 五音 · 五味 · 药材 · 食物 · 经方/经典方中成药</span></div><div class="wy-elkey-row wy-elkey-cols"><span>五行</span><span>脏腑</span><span>五色</span><span>五音</span><span>五味</span><span>药材举例</span><span>食物举例</span><span>经方/经典方中成药</span></div>' + rows + '<div class="wy-elkey-note">五音、五味、五色为传统五行配属；药材与食物为传统性味归经/食养举例，不是处方。经方/经典方中成药仅列常见市售方名，不含品牌；厂家、地区与OTC/处方身份不同，须经中医师辨证，勿据表自行购药。炙甘草合剂以炙甘草汤（《伤寒论》）为底，经典主治为心动悸、脉结代，心为主、兼调中焦；平胃丸出自《太平惠民和剂局方》，属经典方而非张仲景经方。‘同气相求’是传统解释，不是现代药理的同频共振；含麻黄、细辛、附子等成分的制剂及海藻、昆布含碘较高者，孕期、慢病、正在用药或甲状腺疾病人群请先咨询医师或药师。</div></div>';
   }
 
   function energyHtml(w, step) {
