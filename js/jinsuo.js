@@ -61,8 +61,8 @@
   var JIEQI = ['大寒', '立春', '雨水', '惊蛰', '春分', '清明', '谷雨', '立夏', '小满', '芒种', '夏至', '小暑', '大暑', '立秋', '处暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至', '小寒'];
   var LQ_FILL = { 厥阴风木: '#E1F2D9', 少阴君火: '#F8DCD8', 太阴湿土: '#F3E4B3', 少阳相火: '#F8D9B3', 阳明燥金: '#ECE3CE', 太阳寒水: '#D5E7F3' };
   var QI_ORGANS = { 厥阴风木: '肝、胆', 少阴君火: '心、小肠', 太阴湿土: '脾、胃', 少阳相火: '心包、三焦', 阳明燥金: '肺、大肠', 太阳寒水: '肾、膀胱' };
-  var YUN_ORGAN = { 木: '肝、胆', 火: '心、小肠', 土: '脾、胃', 金: '肺、大肠', 水: '肾、膀胱' };
-  function lqPolar(r, deg) { var a = (deg - 90) * Math.PI / 180; return [410 + r * Math.cos(a), 410 + r * Math.sin(a)]; }
+  var YUN_ORGAN = { 木: '肝（胆为表里）', 火: '心（小肠为表里）', 土: '脾（胃为表里）', 金: '肺（大肠为表里）', 水: '肾（膀胱为表里）' };
+  function lqPolar(r, deg) { var a = (deg - 180) * Math.PI / 180; return [410 + r * Math.cos(a), 410 + r * Math.sin(a)]; }
   function lqSector(ri, ro, a0, a1) {
     var p0 = lqPolar(ro, a0), p1 = lqPolar(ro, a1), p2 = lqPolar(ri, a1), p3 = lqPolar(ri, a0);
     return 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A ' + ro + ' ' + ro + ' 0 0 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' L ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' A ' + ri + ' ' + ri + ' 0 0 0 ' + p3[0].toFixed(1) + ' ' + p3[1].toFixed(1) + ' Z';
@@ -94,11 +94,13 @@
       s += '<text class="js-lq-step" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] - 13).toFixed(1) + '">客气 · ' + QI_STEPS[i] + '</text><text class="js-lq-qi js-lq-qi-guest" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] + 5).toFixed(1) + '">' + w.ke[i] + '</text><text class="js-lq-organ js-lq-organ-guest" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] + 21).toFixed(1) + '">' + QI_ORGANS[w.ke[i]] + '</text>';
     }
     var dates = jieqiDateMap(year);
-    for (var j = 0; j < 24; j++) { var q = lqPolar(365, j * 15 + 7.5); s += '<text class="js-lq-term" x="' + q[0].toFixed(1) + '" y="' + (q[1] - 6).toFixed(1) + '">' + JIEQI[j] + '</text><text class="js-lq-date" x="' + q[0].toFixed(1) + '" y="' + (q[1] + 11).toFixed(1) + '">' + (dates[JIEQI[j]] || '') + '</text>'; }
+    for (var j = 0; j < 24; j++) { var q = lqPolar(365, j * 15); s += '<text class="js-lq-term" x="' + q[0].toFixed(1) + '" y="' + (q[1] - 6).toFixed(1) + '">' + JIEQI[j] + '</text><text class="js-lq-date" x="' + q[0].toFixed(1) + '" y="' + (q[1] + 11).toFixed(1) + '">' + (dates[JIEQI[j]] || '') + '</text>'; }
     for (var k = 0; k < 6; k++) { var l0 = lqPolar(335, k * 60), l1 = lqPolar(399, k * 60); s += '<line class="js-lq-div" x1="' + l0[0].toFixed(1) + '" y1="' + l0[1].toFixed(1) + '" x2="' + l1[0].toFixed(1) + '" y2="' + l1[1].toFixed(1) + '"></line>'; }
     s += '<circle class="js-lq-line" cx="410" cy="410" r="135"></circle><circle class="js-lq-line" cx="410" cy="410" r="225"></circle><circle class="js-lq-line" cx="410" cy="410" r="335"></circle>';
+    s += '<line class="js-lq-halfsplit" x1="75" y1="410" x2="275" y2="410"></line><line class="js-lq-halfsplit" x1="545" y1="410" x2="745" y2="410"></line>';
+    s += '<text class="js-lq-half js-lq-half-top" x="410" y="20">上半年 · ' + w.sit + '司天</text><text class="js-lq-half js-lq-half-bottom" x="410" y="808">下半年 · ' + w.zai + '在泉</text>';
     s += '<text class="js-lq-year" x="410" y="361">' + w.year + ' ' + w.gz.text + '</text><text class="js-lq-csmall" x="410" y="389">岁运</text><text class="js-lq-cmain" x="410" y="415">' + w.el + '运' + w.yun + ' · ' + w.tone + '</text><text class="js-lq-csmall" x="410" y="442">' + w.sit + '司天</text><text class="js-lq-csmall" x="410" y="464">' + w.zai + '在泉</text><text class="js-lq-csmall js-lq-yorgan" x="410" y="487">岁运应脏：' + YUN_ORGAN[w.el] + '</text>';
-    return s + '</svg><div class="js-lq-caption">外圈：24节气（大寒起，顺时针；日期按所选年份，北京时间）　中环：主气六步（每年相同）　内环：客气六步（随年支）　中心：岁运／司天／在泉</div>';
+    return s + '</svg><div class="js-lq-caption">24节气从左侧大寒起，顺时针；日期按所选年份（北京时间）　中环：主气六步　内环：客气六步　上半圈=上半年（司天）· 下半圈=下半年（在泉）</div>';
   }
   function wuyunInfo(year) {
     var gz = yearGZ(year), el = YUN_STEM[gz.stem], yang = YANG_STEMS.indexOf(gz.stem) >= 0;

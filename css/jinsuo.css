@@ -272,3 +272,13 @@
 
 .js-lq-date{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:11px;fill:#78909C;text-anchor:middle;dominant-baseline:middle;}
 @media(max-width:700px){.js-lq-date{font-size:14px;}}
+
+/* 上半年/下半年分界与标签 */
+.js-lq-halfsplit{stroke:#9B5E2F;stroke-width:3.2;stroke-dasharray:9 7;stroke-linecap:round;opacity:.86;}
+.js-lq-half{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;font-weight:700;letter-spacing:.8px;text-anchor:middle;}
+.js-lq-half-top{fill:#7B4D22;}
+.js-lq-half-bottom{fill:#2F6078;}
+.js-lq-yorgan{font-size:12.5px!important;}
+@media(max-width:700px){.js-lq-half{font-size:20px;}.js-lq-yorgan{font-size:15px!important;}}
+
+.js-lq-term,.js-lq-date{paint-order:stroke;stroke:#FFFCF5;stroke-width:3.5px;stroke-linejoin:round;}
