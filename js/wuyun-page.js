@@ -9,6 +9,8 @@
   var MIN = 2024, MAX = 2039, DAY = 86400000;
   var SHENG = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' };
   var KE = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' };
+  var ELEMENTS = ['木', '火', '土', '金', '水'];
+  var EL_CLASS = { 木: 'mu', 火: 'huo', 土: 'tu', 金: 'jin', 水: 'shui' };
   var QI_CLIMATE = {
     厥阴风木: '风气偏动、气温渐升，常联想到多风与生发',
     少阴君火: '温热偏显，常联想到温暖、阳气升发',
@@ -56,6 +58,39 @@
     if (KE[a] === b) return '客气克主气（' + a + '克' + b + '），传统会留意偏气。';
     if (KE[b] === a) return '主气克客气（' + b + '克' + a + '）。';
     return '主客异气，需合看岁运与司天在泉。';
+  }
+
+  function energyFor(w, step) {
+    var halfName = step < 3 ? '司天' : '在泉';
+    var halfQi = step < 3 ? w.sit : w.zai;
+    var yunMul = w.yun === '太过' ? 1.2 : (w.yun === '不及' ? 0.6 : 1.0);
+    var parts = [
+      { source: '岁运', el: w.el, score: 40 * yunMul, detail: w.el + '运' + w.yun + '（' + w.tone + '）×' + yunMul },
+      { source: halfName, el: halfQi.slice(-1), score: 25, detail: halfQi },
+      { source: '客气', el: w.ke[step].slice(-1), score: 20, detail: w.ke[step] },
+      { source: '主气', el: w.zhu[step].slice(-1), score: 15, detail: w.zhu[step] }
+    ];
+    var totals = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 }, total = 0;
+    parts.forEach(function (p) { totals[p.el] += p.score; total += p.score; });
+    var raw = ELEMENTS.map(function (el) { return total ? totals[el] / total * 100 : 0; });
+    var pct = raw.map(Math.floor), rem = 100 - pct.reduce(function (a, b) { return a + b; }, 0);
+    var order = raw.map(function (v, i) { return i; }).sort(function (a, b) { return (raw[b] - pct[b]) - (raw[a] - pct[a]); });
+    for (var i = 0; i < rem; i++) pct[order[i % 5]]++;
+    return { parts: parts, total: total, pct: pct, raw: raw, totals: totals };
+  }
+
+  function energyHtml(w, step) {
+    var en = energyFor(w, step), bars = '', parts = '';
+    ELEMENTS.forEach(function (el, i) {
+      bars += '<div class="wy-en-row"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '</span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + en.pct[i] + '%"></i></div><b class="wy-en-value">' + en.pct[i] + '</b></div>';
+    });
+    en.parts.forEach(function (p) {
+      parts += '<span class="wy-en-part"><b>' + p.source + '</b>' + p.detail + ' → <em>' + (Math.round(p.score * 10) / 10) + '</em></span>';
+    });
+    var label = ELEMENTS.map(function (el, i) { return el + en.pct[i]; }).join(' ');
+    return '<div class="wy-energy" role="img" aria-label="五行能量示意：' + label + '"><div class="wy-energy-head"><b>五行能量示意（0–100）</b><span>四因素加权 · 合计100</span></div>' + bars +
+      '<div class="wy-energy-parts">' + parts + '</div>' +
+      '<div class="wy-en-note">自定义示意权重：岁运40%（太过×1.2；不及×0.6）· 当前半年司天/在泉25% · 客气20% · 主气15%；归一化为0–100。它不是实测能量，也不是健康或命运分数。</div></div>';
   }
 
   function contextFor(year, date) {
@@ -146,12 +181,13 @@
         '<div class="wy-ov"><span>客气 · 今年加临</span><b>' + ke + '</b><em>' + keOrg + '</em></div>' +
         '<div class="wy-ov"><span>司天 / 在泉 · 半年</span><b>' + w.sit + ' / ' + w.zai + '</b><em>' + halfQ + '主令（' + (step < 3 ? '上半年 · 司天' : '下半年 · 在泉') + '）</em></div>' +
       '</div>' +
+      energyHtml(w, step) +
       '<p class="wy-readout-text"><b>合参：</b>当前是' + half + '，由' + halfQ + (step < 3 ? '司天' : '在泉') + '主令；主气' + zhu + '，客气' + ke + '，' + rel + '</p>' +
       '<div class="wy-impact-grid">' +
         '<section class="wy-impact"><h4>气候影响（传统）</h4><p>' + climate + '</p></section>' +
         '<section class="wy-impact"><h4>脏腑与健康关注（传统）</h4><p>' + health + '</p></section>' +
       '</div>' +
-      '<div class="wy-readout-foot">气候、脏腑与健康文字都是传统时令—人体象意，只作文化参考，不是天气预报、个人疾病预测或诊断。身体不适请找正规医疗。</div>';
+      '<div class="wy-readout-foot">五行能量是本页按上述规则算出的相对示意值；气候、脏腑与健康文字都是传统时令—人体象意，只作文化参考，不是天气预报、个人疾病预测或诊断。身体不适请找正规医疗。</div>';
   }
 
   function addPointer(ctx) {

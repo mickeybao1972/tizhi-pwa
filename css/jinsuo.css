@@ -358,3 +358,33 @@
  .wy-overview-grid{grid-template-columns:1fr 1fr;}
  .wy-impact-grid{grid-template-columns:1fr;}
 }
+
+/* 五行能量示意（自定义加权换算） */
+.wy-energy{margin:8px 0 6px;padding:8px 10px;border:1px dashed rgba(160,118,68,.35);border-radius:9px;background:rgba(255,252,241,.72);}
+.wy-energy-head{display:flex;justify-content:space-between;align-items:baseline;gap:5px 10px;flex-wrap:wrap;margin-bottom:4px;}
+.wy-energy-head b{font-size:12px;color:#6A4E32;letter-spacing:1px;}
+.wy-energy-head span{font-size:10px;color:#8C7B68;}
+.wy-en-row{display:grid;grid-template-columns:22px minmax(0,1fr) 30px;align-items:center;gap:6px;margin:3px 0;}
+.wy-en-el{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:14px;font-weight:700;line-height:1.4;}
+.wy-en-track{height:10px;border-radius:999px;background:rgba(120,96,67,.1);overflow:hidden;}
+.wy-en-track i{display:block;height:100%;border-radius:999px;}
+.wy-en-value{font-size:10.5px;text-align:right;color:#5E4B38;font-variant-numeric:tabular-nums;}
+.wy-en-el.el-mu{color:#397B51;}
+.wy-en-track i.el-mu{background:linear-gradient(90deg,#B6D8AF,#4D9665);}
+.wy-en-el.el-huo{color:#B34E36;}
+.wy-en-track i.el-huo{background:linear-gradient(90deg,#F3B6A6,#D86148);}
+.wy-en-el.el-tu{color:#8C6A27;}
+.wy-en-track i.el-tu{background:linear-gradient(90deg,#E9D08D,#C49A43);}
+.wy-en-el.el-jin{color:#76695A;}
+.wy-en-track i.el-jin{background:linear-gradient(90deg,#DCD1BE,#A6977D);}
+.wy-en-el.el-shui{color:#3C6D91;}
+.wy-en-track i.el-shui{background:linear-gradient(90deg,#B5D4E9,#4F8FB9);}
+.wy-energy-parts{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:6px;font-size:9.5px;line-height:1.55;color:#7B6A55;}
+.wy-en-part{white-space:nowrap;background:rgba(255,255,255,.52);border:1px solid rgba(150,117,77,.16);border-radius:5px;padding:1px 5px;}
+.wy-en-part b{color:#8A5A2F;margin-right:3px;}
+.wy-en-part em{font-style:normal;font-weight:700;color:#5B3E28;margin-left:3px;}
+.wy-en-note{font-size:9.5px;line-height:1.65;color:#8B7B68;margin-top:4px;}
+@media(max-width:700px){
+ .wy-en-row{grid-template-columns:20px minmax(0,1fr) 28px;}
+ .wy-energy-parts{font-size:9px;}
+}
