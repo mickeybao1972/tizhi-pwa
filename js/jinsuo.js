@@ -29,6 +29,8 @@
     8: '丑水好，发田庄；艮水高，儿郎多，身骑竹马弟与哥；单寅水，心巧玲。',
     9: '丙水汪，上中良，无论宽大发儿郎；午水来，光不开；丁水流，有良田。'
   };
+  var ORGANS = { 1: '肾、膀胱', 2: '脾、胃', 3: '肝、胆', 4: '肝、胆', 6: '肺、大肠', 7: '肺、大肠', 8: '脾、胃', 9: '心、小肠' };
+  var BODY = { 1: '耳、腰、泌尿生殖', 2: '腹、肌肉', 3: '足、筋、目', 4: '股、风、神经', 6: '头、骨、皮毛', 7: '口、齿、舌', 8: '手、鼻、背', 9: '心、血、神、目' };
   var STEMS = '甲乙丙丁戊己庚辛壬癸'.split('');
   var BRANCHES = '子丑寅卯辰巳午未申酉戌亥'.split('');
   var CLASH = { 子: '午', 丑: '未', 寅: '申', 卯: '酉', 辰: '戌', 巳: '亥', 午: '子', 未: '丑', 申: '寅', 酉: '卯', 戌: '辰', 亥: '巳' };
@@ -182,9 +184,10 @@
     return '<div class="js-reading-card"><div class="js-rhead"><b>' + LABEL[p.num] + ' · ' + p.gua + '宫</b><span>' + p.dir + ' · ' + prefLabel(p) + '不宜' + opposite(p) + '</span></div>' +
       '<div class="js-koujue-line"><b>口诀</b>' + (p.pref === 'sand' ? '一二三四要砂' : '六七八九要水') + ' · ' + LABEL[p.num] + p.gua + '宫' + prefLabel(p) + '</div>' +
       '<div class="js-rperiod"><span><b>对应人</b>' + PEOPLE[p.num] + '</span><span><b>对宫</b>' + op.gua + '宫（' + PEOPLE[op.num] + '）</span><span><b>流年应期</b>' + yearBranches(p) + '年</span></div>' +
+      '<div class="js-organ-line"><b>脏腑配属</b>' + ORGANS[p.num] + '<i>｜</i><b>身体象</b>' + BODY[p.num] + '<small>传统配属，非诊断</small></div>' +
       '<div class="js-rrows">' + rows + '</div>' +
       '<div class="js-yuanwen"><b>经文摘句</b>“' + esc(QUOTES[p.num] || '') + '”</div>' +
-      '<p class="js-rhint"><b>断语摘要：</b>' + p.hint + ' 若本宫破局，传统认为所主之人更易受牵动；合局则称为得力。</p></div>';
+      '<p class="js-rhint"><b>断语摘要：</b>' + p.hint + ' 若本宫破局，传统认为所主之人与对应脏腑更易受牵动；合局则称为得力；这只是传统象意，不是医学诊断。</p></div>';
   }
   function pairCards(res) {
     var pairs = [[1, 9], [2, 8], [3, 7], [4, 6]], out = '';
@@ -206,10 +209,17 @@
     var di = getPer(res, d.num), oi = getPer(res, o.num);
     var brk = di.c.break + oi.c.break, match = di.c.match + oi.c.match, flat = di.c.flat + oi.c.flat, tail;
     if (!match && !brk) tail = '这两宫目前没有已判砂水，应期信息不足，请先完成实际观察。';
-    else if (brk) tail = '这两宫合计有 ' + brk + ' 处破局。按传统应期观，逢此年支，先看这些破局与所主之人；平山未判，不能当作吉断。';
+    else if (brk) tail = '这两宫合计有 ' + brk + ' 处破局。按传统应期观，逢此年支，先看这些破局与所主之人；对应脏腑配属为' + ORGANS[d.num] + '／' + ORGANS[o.num] + '（只作传统提醒，不是诊断）。平山未判，不能当作吉断。';
     else if (flat) tail = '两宫仍有平未判；若已判均为合局，传统上多作平顺看。';
     else tail = '两宫均已判为合局，未见破局；传统上多作平顺看，但这不是保证。';
     return '<div class="js-flow"><div class="js-flow-title"><b>流年应期 · ' + y + ' ' + gz.text + '</b><span>年支“' + b + '”</span></div><p><b>值宫：</b>' + b + '年临' + d.gua + '宫（' + PEOPLE[d.num] + '，' + d.dir + '）。 <b>六冲：</b>' + cb + '冲' + o.gua + '宫（' + PEOPLE[o.num] + '，' + o.dir + '）。</p><p>' + tail + '</p><div class="js-flow-ref">传统应期先看“年支值宫”与“对宫六冲”；本工具只作提醒，流月、择日、元运等不展开。</div></div>';
+  }
+
+  function healthBlock(res) {
+    var bad = [];
+    res.per.forEach(function (it) { if (it.c.break > 0) bad.push(it.p.gua + '宫（' + PEOPLE[it.p.num] + '；' + ORGANS[it.p.num] + '）'); });
+    var s = '<div class="js-health"><b>健康配属提示（传统）</b><p>' + (bad.length ? '破局涉及的宫位与脏腑：' + esc(bad.join('、')) + '。传统会把这些宫看作所主之人与相应脏腑的提醒点，但这不是“有病”的判定，更不能用来代替体检、诊断或治疗。' : '当前没有破局宫；这并不说明身体健康，也不能用风水判断健康。') + '</p><small>五脏六腑的八卦配属有不同流派；本页用常见五行配属，另有心包、三焦等配属异说未展开。若有不适、慢病或急症，请找正规医疗。</small></div>';
+    return s;
   }
 
   window.jsEvaluate = function () {
@@ -247,6 +257,7 @@
       '<div class="js-result-note">' + flatNote + ' 本比例只是按已判山数作的规则统计，不是“能量值”，也不代表现实吉凶必然如此。</div>' +
       '<h3 class="js-subhead">逐宫口诀 · 断语与合破</h3><div class="js-readings">' + readHtml + '</div>' +
       (breakNames.length ? '<div class="js-priority"><b>可先复核的破局山：</b>' + esc(breakNames.join('、')) + '。涉及宫位与所主：' + esc(breakPalaces.join('、')) + '。先看这些方位的实际环境，再考虑调整；不要用摆件代替消防、采光、通风和结构安全。</div>' : '<div class="js-priority"><b>没有破局山。</b>仍要记住：这只是按一套传统规则做的文化练习，不是对现实的保证。</div>') +
+      healthBlock(res) +
       '<div class="js-result-actions"><button type="button" class="js-btn" onclick="jsEvaluate()">重新断验</button><button type="button" class="js-btn ghost" onclick="jsBackDao()">返回道教·相宅</button><button type="button" class="js-btn ghost" onclick="jsResetAll()">全部归平</button></div>';
     box.hidden = false;
     setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
