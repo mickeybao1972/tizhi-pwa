@@ -172,7 +172,10 @@
       else chips += '<span class="js-chip ' + v + ' ' + r + '" title="' + title + '">' + m + '<small>' + stateLabel(v) + '</small></span>';
     });
     var cls = c.flat === 3 ? 'flat' : (c.break === 0 ? 'match' : (c.match === 0 ? 'break' : 'mixed'));
-    return '<div class="js-map-cell ' + cls + '"><div class="js-map-head"><b>' + LABEL[p.num] + ' · ' + p.gua + p.num + '</b><span>' + p.dir + ' · ' + prefLabel(p) + '</span></div><div class="js-map-mounts">' + chips + '</div><div class="js-map-count">合 ' + c.match + ' · 破 ' + c.break + ' · 平 ' + c.flat + '</div></div>';
+    var yb = yearGZ(state.year).branch, cb = CLASH[yb];
+    var hit = p.mountains.indexOf(yb) >= 0 ? '值' : (p.mountains.indexOf(cb) >= 0 ? '冲' : '');
+    var yearBadge = '<div class="js-map-year"><b>流年应期</b>' + yearBranches(p) + '年' + (hit ? '<em>' + state.year + '·' + hit + '</em>' : '') + '</div>';
+    return '<div class="js-map-cell ' + cls + '"><div class="js-map-head"><b>' + LABEL[p.num] + ' · ' + p.gua + p.num + '</b><span>' + p.dir + ' · ' + prefLabel(p) + '</span></div>' + yearBadge + '<div class="js-map-mounts">' + chips + '</div><div class="js-map-count">合 ' + c.match + ' · 破 ' + c.break + ' · 平 ' + c.flat + '</div></div>';
   }
   function readingCard(item) {
     var p = item.p, c = item.c, op = pByNum(10 - p.num);
@@ -253,7 +256,7 @@
       '<div class="js-counts"><span class="match">合局 <b>' + c.match + '</b></span><span class="break">破局 <b>' + c.break + '</b></span><span class="flat">平 <b>' + c.flat + '</b></span></div>' +
       '<h3 class="js-subhead js-subhead-tight">对宫互参</h3><div class="js-pairs">' + pairCards(res) + '</div>' + flowBlock(res) +
       '<div class="js-compass-label">九宫罗盘 · 上南下北 · 左东右西</div><div class="js-compass-grid">' + mapHtml + '</div>' +
-      '<div class="js-legend"><span><i class="js-leg-dot sand"></i>砂</span><span><i class="js-leg-dot water"></i>水</span><span><i class="js-leg-dot flat"></i>平</span><span>宫格颜色按合局、破局、混合、全平区分</span></div>' +
+      '<div class="js-legend"><span><i class="js-leg-dot sand"></i>砂</span><span><i class="js-leg-dot water"></i>水</span><span><i class="js-leg-dot flat"></i>平</span><span>宫位底色：全合绿 · 全破红 · 全平黄 · 斜纹混合</span></div>' +
       '<div class="js-result-note">' + flatNote + ' 本比例只是按已判山数作的规则统计，不是“能量值”，也不代表现实吉凶必然如此。</div>' +
       '<h3 class="js-subhead">逐宫口诀 · 断语与合破</h3><div class="js-readings">' + readHtml + '</div>' +
       (breakNames.length ? '<div class="js-priority"><b>可先复核的破局山：</b>' + esc(breakNames.join('、')) + '。涉及宫位与所主：' + esc(breakPalaces.join('、')) + '。先看这些方位的实际环境，再考虑调整；不要用摆件代替消防、采光、通风和结构安全。</div>' : '<div class="js-priority"><b>没有破局山。</b>仍要记住：这只是按一套传统规则做的文化练习，不是对现实的保证。</div>') +
@@ -265,7 +268,7 @@
 
   window.jsSetYear = function (y) {
     y = +y; if (!(y >= 1900 && y <= 2100)) return;
-    state.year = y; saveState();
+    state.year = y; saveState(); renderBoard();
     var box = $('js-result'); if (box && !box.hidden) jsEvaluate();
   };
   window.jsBackDao = function () {
