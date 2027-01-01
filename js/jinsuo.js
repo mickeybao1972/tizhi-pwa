@@ -82,7 +82,7 @@
     return out;
   }
   function wuyunWheel(year) {
-    var w = wuyunInfo(year), s = '<svg class="js-lq-svg" viewBox="0 0 820 820" role="img" aria-label="' + w.year + ' ' + w.gz.text + ' 五运六气节气图"><title>' + w.year + ' ' + w.gz.text + ' 五运六气：岁运' + w.el + '运' + w.yun + '，' + w.sit + '司天，' + w.zai + '在泉</title>';
+    var w = wuyunInfo(year), s = '<svg class="js-lq-svg" viewBox="0 -36 820 892" role="img" aria-label="' + w.year + ' ' + w.gz.text + ' 五运六气节气图"><title>' + w.year + ' ' + w.gz.text + ' 五运六气：岁运' + w.el + '运' + w.yun + '，' + w.sit + '司天，' + w.zai + '在泉</title>';
     s += '<circle class="js-lq-bg" cx="410" cy="410" r="399"></circle>';
     for (var i = 0; i < 6; i++) {
       var a0 = i * 60, mid = a0 + 30;
@@ -98,7 +98,7 @@
     for (var k = 0; k < 6; k++) { var l0 = lqPolar(335, k * 60), l1 = lqPolar(399, k * 60); s += '<line class="js-lq-div" x1="' + l0[0].toFixed(1) + '" y1="' + l0[1].toFixed(1) + '" x2="' + l1[0].toFixed(1) + '" y2="' + l1[1].toFixed(1) + '"></line>'; }
     s += '<circle class="js-lq-line" cx="410" cy="410" r="135"></circle><circle class="js-lq-line" cx="410" cy="410" r="225"></circle><circle class="js-lq-line" cx="410" cy="410" r="335"></circle>';
     s += '<line class="js-lq-halfsplit" x1="75" y1="410" x2="275" y2="410"></line><line class="js-lq-halfsplit" x1="545" y1="410" x2="745" y2="410"></line>';
-    s += '<text class="js-lq-half js-lq-half-top" x="410" y="20">上半年 · ' + w.sit + '司天</text><text class="js-lq-half js-lq-half-bottom" x="410" y="808">下半年 · ' + w.zai + '在泉</text>';
+    s += '<text class="js-lq-half js-lq-half-top" x="410" y="-8">上半年 · ' + w.sit + '司天</text><text class="js-lq-half js-lq-half-bottom" x="410" y="835">下半年 · ' + w.zai + '在泉</text>';
     s += '<text class="js-lq-year" x="410" y="361">' + w.year + ' ' + w.gz.text + '</text><text class="js-lq-csmall" x="410" y="389">岁运</text><text class="js-lq-cmain" x="410" y="415">' + w.el + '运' + w.yun + ' · ' + w.tone + '</text><text class="js-lq-csmall" x="410" y="442">' + w.sit + '司天</text><text class="js-lq-csmall" x="410" y="464">' + w.zai + '在泉</text><text class="js-lq-csmall js-lq-yorgan" x="410" y="487">岁运应脏：' + YUN_ORGAN[w.el] + '</text>';
     return s + '</svg><div class="js-lq-caption">24节气从左侧大寒起，顺时针；日期按所选年份（北京时间）　中环：主气六步　内环：客气六步　上半圈=上半年（司天）· 下半圈=下半年（在泉）</div>';
   }
