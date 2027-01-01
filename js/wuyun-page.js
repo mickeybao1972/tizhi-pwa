@@ -197,7 +197,16 @@
     var g = document.createElementNS(NS, 'g');
     g.setAttribute('class', 'js-lq-pointer');
     g.setAttribute('transform', 'rotate(' + ctx.angle.toFixed(2) + ' 410 410)');
-    g.innerHTML = '<line class="js-lq-hand-halo" x1="270" y1="410" x2="78" y2="410"></line><line class="js-lq-hand" x1="272" y1="410" x2="80" y2="410"></line><polygon class="js-lq-handhead" points="64,410 86,401 86,419"></polygon><circle class="js-lq-pivot" cx="270" cy="410" r="5"></circle>';
+    g.innerHTML = '<g class="js-lq-hand-art">' +
+      '<path class="js-lq-hand-tail" d="M278 406 L290 410 L278 414 L281 410 Z"></path>' +
+      '<path class="js-lq-hand-stem" d="M270 405.5 L127 404.5 Q117 405.5 114 410 Q117 414.5 127 415.5 L270 414.5 Z"></path>' +
+      '<path class="js-lq-hand-gold" d="M264 410 L128 410" fill="none"></path>' +
+      '<circle class="js-lq-hand-ring" cx="110" cy="410" r="10"></circle>' +
+      '<circle class="js-lq-hand-ringhole" cx="110" cy="410" r="4.3"></circle>' +
+      '<path class="js-lq-hand-tip" d="M110 403.5 L62 410 L110 416.5 Q117 410 110 403.5 Z"></path>' +
+      '<circle class="js-lq-hand-boss" cx="270" cy="410" r="8.2"></circle>' +
+      '<circle class="js-lq-hand-bossdot" cx="270" cy="410" r="3.2"></circle>' +
+      '</g>';
     svg.appendChild(g);
     var mains = svg.querySelectorAll('.js-lq-main'), guests = svg.querySelectorAll('.js-lq-guest');
     if (mains[ctx.step]) mains[ctx.step].classList.add('js-lq-now');

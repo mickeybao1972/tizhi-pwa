@@ -388,3 +388,12 @@
  .wy-en-row{grid-template-columns:20px minmax(0,1fr) 28px;}
  .wy-energy-parts{font-size:9px;}
 }
+
+/* 传统钟表花针（宝玑式） */
+.js-lq-pointer{filter:drop-shadow(0 1.4px 1.8px rgba(73,42,24,.36));}
+.js-lq-hand-stem,.js-lq-hand-tip,.js-lq-hand-tail{fill:#70422B;}
+.js-lq-hand-ring{fill:#FBF1DC;stroke:#70422B;stroke-width:3.2;}
+.js-lq-hand-ringhole{fill:#F6E8CB;stroke:#C59C5D;stroke-width:1.1;}
+.js-lq-hand-boss{fill:#70422B;stroke:#F5E2BC;stroke-width:1.6;}
+.js-lq-hand-bossdot{fill:#E8C889;}
+.js-lq-hand-gold{stroke:#D5AE70;stroke-width:1.3;stroke-linecap:round;opacity:.9;}
