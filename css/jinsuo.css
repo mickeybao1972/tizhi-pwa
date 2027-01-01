@@ -264,3 +264,8 @@
  .js-lq-cmain{font-size:23px;}
  .js-lq-caption{font-size:9.5px;}
 }
+
+.js-lq-organ{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:12px;font-weight:700;fill:#41645B;text-anchor:middle;dominant-baseline:middle;letter-spacing:.5px;}
+.js-lq-organ-guest{fill:#3B5869;font-size:11.5px;}
+.js-qi-ke small{font-size:9px;font-weight:400;color:#7A8E9A;white-space:nowrap;margin-left:2px;}
+@media(max-width:700px){.js-lq-organ{font-size:15px;}.js-lq-organ-guest{font-size:14.5px;}}

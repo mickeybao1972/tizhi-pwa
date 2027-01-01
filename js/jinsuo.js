@@ -60,6 +60,8 @@
   function getPer(res, num) { for (var i = 0; i < res.per.length; i++) if (res.per[i].p.num === num) return res.per[i]; return null; }
   var JIEQI = ['大寒', '立春', '雨水', '惊蛰', '春分', '清明', '谷雨', '立夏', '小满', '芒种', '夏至', '小暑', '大暑', '立秋', '处暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至', '小寒'];
   var LQ_FILL = { 厥阴风木: '#E1F2D9', 少阴君火: '#F8DCD8', 太阴湿土: '#F3E4B3', 少阳相火: '#F8D9B3', 阳明燥金: '#ECE3CE', 太阳寒水: '#D5E7F3' };
+  var QI_ORGANS = { 厥阴风木: '肝、胆', 少阴君火: '心、小肠', 太阴湿土: '脾、胃', 少阳相火: '心包、三焦', 阳明燥金: '肺、大肠', 太阳寒水: '肾、膀胱' };
+  var YUN_ORGAN = { 木: '肝、胆', 火: '心、小肠', 土: '脾、胃', 金: '肺、大肠', 水: '肾、膀胱' };
   function lqPolar(r, deg) { var a = (deg - 90) * Math.PI / 180; return [410 + r * Math.cos(a), 410 + r * Math.sin(a)]; }
   function lqSector(ri, ro, a0, a1) {
     var p0 = lqPolar(ro, a0), p1 = lqPolar(ro, a1), p2 = lqPolar(ri, a1), p3 = lqPolar(ri, a0);
@@ -72,15 +74,15 @@
       var a0 = i * 60, mid = a0 + 30;
       s += '<path class="js-lq-sector js-lq-main" d="' + lqSector(225, 335, a0, a0 + 60) + '" fill="' + LQ_FILL[w.zhu[i]] + '"></path>';
       var p1 = lqPolar(280, mid);
-      s += '<text class="js-lq-step" x="' + p1[0].toFixed(1) + '" y="' + (p1[1] - 10).toFixed(1) + '">主气 · ' + QI_STEPS[i] + '</text><text class="js-lq-qi" x="' + p1[0].toFixed(1) + '" y="' + (p1[1] + 12).toFixed(1) + '">' + w.zhu[i] + '</text>';
+      s += '<text class="js-lq-step" x="' + p1[0].toFixed(1) + '" y="' + (p1[1] - 14).toFixed(1) + '">主气 · ' + QI_STEPS[i] + '</text><text class="js-lq-qi" x="' + p1[0].toFixed(1) + '" y="' + (p1[1] + 5).toFixed(1) + '">' + w.zhu[i] + '</text><text class="js-lq-organ" x="' + p1[0].toFixed(1) + '" y="' + (p1[1] + 24).toFixed(1) + '">' + QI_ORGANS[w.zhu[i]] + '</text>';
       s += '<path class="js-lq-sector js-lq-guest" d="' + lqSector(136, 217, a0, a0 + 60) + '" fill="' + LQ_FILL[w.ke[i]] + '"></path>';
       var p3 = lqPolar(176, mid);
-      s += '<text class="js-lq-step" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] - 10).toFixed(1) + '">客气 · ' + QI_STEPS[i] + '</text><text class="js-lq-qi js-lq-qi-guest" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] + 12).toFixed(1) + '">' + w.ke[i] + '</text>';
+      s += '<text class="js-lq-step" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] - 13).toFixed(1) + '">客气 · ' + QI_STEPS[i] + '</text><text class="js-lq-qi js-lq-qi-guest" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] + 5).toFixed(1) + '">' + w.ke[i] + '</text><text class="js-lq-organ js-lq-organ-guest" x="' + p3[0].toFixed(1) + '" y="' + (p3[1] + 21).toFixed(1) + '">' + QI_ORGANS[w.ke[i]] + '</text>';
     }
     for (var j = 0; j < 24; j++) { var q = lqPolar(367, j * 15 + 7.5); s += '<text class="js-lq-term" x="' + q[0].toFixed(1) + '" y="' + q[1].toFixed(1) + '">' + JIEQI[j] + '</text>'; }
     for (var k = 0; k < 6; k++) { var l0 = lqPolar(335, k * 60), l1 = lqPolar(399, k * 60); s += '<line class="js-lq-div" x1="' + l0[0].toFixed(1) + '" y1="' + l0[1].toFixed(1) + '" x2="' + l1[0].toFixed(1) + '" y2="' + l1[1].toFixed(1) + '"></line>'; }
     s += '<circle class="js-lq-line" cx="410" cy="410" r="135"></circle><circle class="js-lq-line" cx="410" cy="410" r="225"></circle><circle class="js-lq-line" cx="410" cy="410" r="335"></circle>';
-    s += '<text class="js-lq-year" x="410" y="361">' + w.year + ' ' + w.gz.text + '</text><text class="js-lq-csmall" x="410" y="389">岁运</text><text class="js-lq-cmain" x="410" y="415">' + w.el + '运' + w.yun + ' · ' + w.tone + '</text><text class="js-lq-csmall" x="410" y="442">' + w.sit + '司天</text><text class="js-lq-csmall" x="410" y="464">' + w.zai + '在泉</text>';
+    s += '<text class="js-lq-year" x="410" y="361">' + w.year + ' ' + w.gz.text + '</text><text class="js-lq-csmall" x="410" y="389">岁运</text><text class="js-lq-cmain" x="410" y="415">' + w.el + '运' + w.yun + ' · ' + w.tone + '</text><text class="js-lq-csmall" x="410" y="442">' + w.sit + '司天</text><text class="js-lq-csmall" x="410" y="464">' + w.zai + '在泉</text><text class="js-lq-csmall js-lq-yorgan" x="410" y="487">岁运应脏：' + YUN_ORGAN[w.el] + '</text>';
     return s + '</svg><div class="js-lq-caption">外圈：24节气（大寒起，顺时针）　中环：主气六步（每年相同）　内环：客气六步（随年支）　中心：岁运／司天／在泉</div>';
   }
   function wuyunInfo(year) {
@@ -97,12 +99,12 @@
   }
   function wuyunBlock(year) {
     var w = wuyunInfo(year), rows = '';
-    for (var i = 0; i < 6; i++) rows += '<div class="js-qi-row"><b>' + QI_STEPS[i] + '</b><span class="js-qi-ke">' + w.ke[i] + '</span><span class="js-qi-zhu">主气 ' + w.zhu[i] + '</span><span class="js-qi-time">' + QI_PERIODS[i] + '</span></div>';
+    for (var i = 0; i < 6; i++) rows += '<div class="js-qi-row"><b>' + QI_STEPS[i] + '</b><span class="js-qi-ke">' + w.ke[i] + ' <small>' + QI_ORGANS[w.ke[i]] + '</small></span><span class="js-qi-zhu">主气 ' + w.zhu[i] + '</span><span class="js-qi-time">' + QI_PERIODS[i] + '</span></div>';
     var elcare = ({ '木': '肝胆、筋、目、情志疏泄', '火': '心、小肠、血脉与神志', '土': '脾、胃、肌肉与运化', '金': '肺、大肠、皮毛与呼吸', '水': '肾、膀胱、腰骨与水液' })[w.el];
     var quote = w.el === '木' && w.yun === '不及' ? '《素问·气交变大论》有“岁木不及，燥乃大行”。' : '';
     return '<div class="js-wuyun"><div class="js-wuyun-head"><b>五运六气 · ' + w.year + ' ' + w.gz.text + '</b><span>岁运 ' + w.el + '运' + w.yun + '（' + w.tone + '） · ' + w.sit + '司天 · ' + w.zai + '在泉</span></div>' +
       wuyunWheel(year) +
-      '<p><b>岁运：</b>' + w.el + '运' + w.yun + '（' + w.tone + '）。' + quote + '传统会关注' + elcare + '；这是时令—脏腑象意，不能把“' + w.el + '运' + w.yun + '”直接等同于某脏器虚或病。</p>' +
+      '<p><b>岁运：</b>' + w.el + '运' + w.yun + '（' + w.tone + '），岁运应脏为' + YUN_ORGAN[w.el] + '。' + quote + '传统会关注' + elcare + '；这是时令—脏腑象意，不能把“' + w.el + '运' + w.yun + '”直接等同于某脏器虚或病。</p>' +
       '<div class="js-qi-title"><b>客气六步</b><span>上半年看司天 · 下半年看在泉</span></div><div class="js-qi-grid">' + rows + '</div>' +
       '<p><b>司天／在泉：</b>上半年' + w.sit + '主令，下半年' + w.zai + '主令。客气三之气为司天，终之气为在泉；传统还讲胜复、郁发、客主加临，需合看，不能仅凭一句下断。</p>' +
       '<div class="js-wuyun-ref">五运六气是传统气候—人体关联模型，不是现代天气预报或医学诊断；不能替代正规体检与治疗。</div></div>';
