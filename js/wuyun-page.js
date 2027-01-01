@@ -10,6 +10,7 @@
   var SHENG = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' };
   var KE = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' };
   var lastDate = '';
+  var drag = null;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -56,6 +57,53 @@
     if (frac > 1) frac = 1;
     var deg = j * 15 + frac * 15;
     return { angle: deg, step: Math.min(5, Math.floor(deg / 60)), term: j };
+  }
+
+  function pointerDeg(svg, ev) {
+    var pt = svg.createSVGPoint();
+    pt.x = ev.clientX; pt.y = ev.clientY;
+    var m = svg.getScreenCTM();
+    if (!m) return null;
+    var p = pt.matrixTransform(m.inverse());
+    var dx = p.x - 410, dy = p.y - 410;
+    if (Math.abs(dx) + Math.abs(dy) < 0.01) return null;
+    return (Math.atan2(dy, dx) * 180 / Math.PI + 180 + 360) % 360;
+  }
+
+  function dateForDeg(year, deg) {
+    var m = window.Wuyun.moments(year), next = window.Wuyun.moments(year + 1);
+    if (!m || m.length !== 24 || !next || !next[0]) return null;
+    var all = m.concat([next[0]]);
+    var dg = ((deg % 360) + 360) % 360;
+    var j = Math.min(23, Math.floor(dg / 15));
+    var frac = (dg - j * 15) / 15;
+    var ms = all[j] + (all[j + 1] - all[j]) * frac;
+    var ds = isoDate(new Date(ms));
+    var d = parseDate(ds);
+    if (window.Wuyun.luckYearOfDate(d) !== year) {
+      var dNext = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 12);
+      var dPrev = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12);
+      if (window.Wuyun.luckYearOfDate(dNext) === year) ds = isoDate(dNext);
+      else if (window.Wuyun.luckYearOfDate(dPrev) === year) ds = isoDate(dPrev);
+      else return null;
+    }
+    return ds;
+  }
+
+  function dragUpdate(ev) {
+    if (!drag || ev.pointerId !== drag.pointerId) return;
+    var svg = box.querySelector('.js-lq-svg');
+    if (!svg) return;
+    var deg = pointerDeg(svg, ev);
+    if (deg === null) return;
+    var ds = dateForDeg(drag.year, deg);
+    if (ds && ds !== lastDate) renderFor(ds);
+  }
+
+  function endDrag(ev) {
+    if (!drag || ev.pointerId !== drag.pointerId) return;
+    drag = null;
+    document.documentElement.classList.remove('wy-dragging');
   }
 
   function renderReadout(year, date, ctx) {
@@ -139,6 +187,18 @@
   window.wySetDate = function (v) {
     if (!renderFor(v)) dateEl.value = lastDate || isoDate(new Date());
   };
+
+  box.addEventListener('pointerdown', function (ev) {
+    if (!ev.target || !ev.target.closest || !ev.target.closest('.js-lq-svg')) return;
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    ev.preventDefault();
+    drag = { pointerId: ev.pointerId, year: +sel.value };
+    document.documentElement.classList.add('wy-dragging');
+    dragUpdate(ev);
+  });
+  window.addEventListener('pointermove', dragUpdate);
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
 
   init();
 })();

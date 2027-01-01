@@ -337,3 +337,8 @@
  .js-qi-when{grid-column:2;text-align:left;white-space:normal;font-size:9.5px;line-height:1.65;}
  .js-qi-when i{margin-right:4px;}
 }
+
+/* 圆盘指针可拖动 */
+.js-lq-svg{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;}
+.wy-dragging .js-lq-svg{cursor:grabbing;}
+.wy-dragging{user-select:none;-webkit-user-select:none;}
