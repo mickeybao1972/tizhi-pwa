@@ -565,7 +565,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <meta name="theme-color" content="#4A7C59">
 
-  <link rel="stylesheet" href="css/yiduan.css?v=20261231c">
+  <link rel="stylesheet" href="css/yiduan.css?v=20270101a">
+  <link rel="stylesheet" href="css/jinsuo.css?v=20270101a">
 </head>
 
 <body>
@@ -664,7 +665,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20261231c"></script>
+<script src="js/i18n.js?v=20270101a"></script>
 
 
 
@@ -852,7 +853,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20261231c"></script>
+<script src="js/app-core.js?v=20270101a"></script>
 
 
 
@@ -1206,7 +1207,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20261231c"></script>
+<script src="js/app-disc.js?v=20270101a"></script>
 
 
 
@@ -1639,6 +1640,59 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         </section>
 
         <p class="yd-footer-note">卦爻辞与白话“卦意参考”来自开源卦库 <a href="https://github.com/freeyeahman-ai/gaodao-iching" target="_blank" rel="noopener">freeyeahman-ai/gaodao-iching</a>（MIT），请见 <a href="js/yiduan-data-LICENSE.txt" target="_blank" rel="noopener">许可</a>。本程序没有收录《高岛易断》原书占例；“略筮法”由随机数模拟，非真实蓍草。占卜结果仅供参考，决定仍要由证据、责任与你自己的价值观承担。</p>
+      </div>
+    </div>
+
+        <!-- ═══ 金锁玉关 · 九宫砂水自检盘（道教 · 相宅） ═══ -->
+    <div id="p-jinsuo" class="page" style="padding:16px 12px 104px">
+      <div class="js-wrap">
+        <div class="backbar">
+          <div class="topnav" role="navigation" aria-label="总菜单"><button class="nav-btn" data-navmod="home" onclick="showModule('home')" title="首页"><span class="nv-ic">🏠</span>首页</button><button class="nav-btn" data-navmod="th" onclick="showModule('th')" title="身体"><span class="nv-ic">🌿</span>身体</button><button class="nav-btn" data-navmod="di" onclick="showModule('di')" title="性格"><span class="nv-ic">🐯</span>性格</button><button class="nav-btn" data-navmod="bz" onclick="showModule('bz')" title="命理"><span class="nv-ic">🔮</span>命理</button><button class="nav-btn" data-navmod="zw" onclick="showModule('zw')" title="紫微"><span class="nv-ic">🔯</span>紫微</button><button class="nav-btn" data-navmod="yd" onclick="showModule('yd')" title="高岛易断"><span class="nv-ic">☯</span>易断</button><button class="nav-btn" data-navmod="jy" onclick="showModule('jy')" title="教养"><span class="nv-ic">📖</span>教养</button><button class="nav-btn" data-navmod="ar" onclick="showModule('ar')" title="档案"><span class="nv-ic">📋</span>档案</button></div>
+          <span class="arch-chip" data-arch-chip onclick="openPersonPicker()">👤 当前档案</span>
+        </div>
+
+        <div class="js-hero">
+          <div class="js-seal" aria-hidden="true">金</div>
+          <div class="js-kicker">教养 → 坎1 · 道教 → 相宅</div>
+          <h1>金锁玉关 · 九宫砂水盘</h1>
+          <p>二十四山 · 砂 / 水 / 平 · 合局与破局自检</p>
+        </div>
+
+        <div class="js-caution"><b>传统术数文化自检，不是科学测量。</b> 本工具按常见总纲“一二三四要砂，六七八九要水”做规则练习；不构成置业、医疗、法律或投资建议。现实中的采光、通风、消防、结构、积水、漏电与噪音永远优先。</div>
+
+        <section class="js-panel" aria-labelledby="js-input-title">
+          <h2 id="js-input-title">二十四山砂水形态</h2>
+          <div class="js-toolbar">
+            <label for="js-house">宅体类型
+              <select id="js-house" onchange="jsSetHouse(this.value)">
+                <option value="阳宅">阳宅</option>
+                <option value="阴宅">阴宅</option>
+              </select>
+            </label>
+            <span id="js-sel-count" class="js-sel-count"></span>
+          </div>
+          <div id="js-mounts" class="js-mounts"></div>
+          <div class="js-actions">
+            <button type="button" class="js-btn" onclick="jsEvaluate()">开始断验</button>
+            <button type="button" class="js-btn ghost" onclick="jsResetAll()">全部归平</button>
+            <button type="button" class="js-btn ghost" onclick="jsBackDao()">← 返回道教 · 相宅</button>
+          </div>
+        </section>
+
+        <section id="js-result" class="js-result" hidden aria-live="polite"></section>
+
+        <section class="js-panel js-explain" aria-labelledby="js-how-title">
+          <h2 id="js-how-title">怎么用 · 规则说明</h2>
+          <ul>
+            <li><b>先立极：</b>站在宅体中心（阳宅常用客厅或院心），确定八方。罗盘上南下北、左东右西；方位拿不准时先别硬填。</li>
+            <li><b>再看砂水：</b>砂取“高、实、静、挡”，水取“低、空、动、通透”。室内外不必机械等同：灶、家电、家具、高楼、山丘、桥、堤等可作“砂”；门窗、卫生间、水龙头、鱼缸、河湖、低洼地、城市道路等可作“水”。</li>
+            <li><b>逐山标记：</b>一白坎（壬子癸）、二黑坤（未坤申）、三碧震（甲卯乙）、四绿巽（辰巽巳）以砂为合、以水为破；六白乾（戌乾亥）、七赤兑（庚酉辛）、八白艮（丑艮寅）、九紫离（丙午丁）以水为合、以砂为破。无明显砂水选“平”，不计入合破。</li>
+            <li><b>比例怎么算：</b>合局比 = 合局山数 ÷（合局山数＋破局山数），向下取整到百分比；“平”另列。中宫五黄不在二十四山内，本试作不计分。</li>
+            <li><b>边界：</b>二十四山各家断语不同，本试作只做合/破判定与宫位提示，不逐山抄录经文原文；宅体类型目前仅作记录标签，同一总则不另造阴阳宅差异。请勿拿它代替专业勘测或现实安全判断。</li>
+          </ul>
+        </section>
+
+        <p class="js-footer-note">参考 <a href="https://huanyuzhoutian.com/article/17e5807d458cfca6/" target="_blank" rel="noopener">寰宇周天 · 金锁玉关系统教程</a> 的输入项与流程，独立实现；规则核对用 <a href="https://daizhige.org/%e9%81%93%e8%97%8f/%e8%97%8f%e5%a4%96/%e9%87%91%e9%94%81%e7%8e%89%e5%85%b3.html" target="_blank" rel="noopener">殆知阁《金锁玉关》</a> 与 <a href="https://pypi.org/project/fatebridge/" target="_blank" rel="noopener">FateBridge</a>（Apache-2.0）。选择会保存在这台设备的浏览器里；本页不是寰宇周天官方产品。</p>
       </div>
     </div>
 
@@ -2652,7 +2706,9 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
         <div class="jy-five-item"><b>卜</b><span>决策与变化之学；学的是象数与逻辑。</span><div>《周易》<br>《梅花易数》<br>《增删卜易》<br>《高岛易断》<br>《奇门遁甲》<br>《大六壬》</div></div>
       </div>
 
-            <div class="jy-part-head"><span class="jy-part-num">03</span><span class="jy-part-name">卜 · 高岛易断</span><span class="jy-part-note">以《周易》卦爻辞断事的一个入口</span></div>
+            <p><button type="button" class="js-open-btn" onclick="showModule('jinsuo')">打开金锁玉关 · 九宫砂水盘 →</button></p>
+
+      <div class="jy-part-head"><span class="jy-part-num">03</span><span class="jy-part-name">卜 · 高岛易断</span><span class="jy-part-note">以《周易》卦爻辞断事的一个入口</span></div>
       <h3 id="jy-d-takashima">高岛易断 · 从《周易》六爻读变化</h3>
       <p>高岛易断属于易占传统，不是道教的教义经典，也不是现代科学方法。放在“坎1 · 道教”的“山医命相卜—卜”之下，是因为它承接《周易》的卦象、爻位与爻辞，属于传统决疑之学；读它，既要懂一点《周易》的文本，也要知道它在历史里怎样被使用。</p>
       <p><button type="button" class="yd-open-btn" onclick="showModule('yd')">打开高岛易断占卜主程序 →</button></p>
@@ -4515,7 +4571,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20261231c"></script>
+<script src="js/patch-lunar-umd.js?v=20270101a"></script>
 
 
 
@@ -4562,27 +4618,28 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20261231c"></script>
-<script src="js/bazi-core.js?v=20261231c"></script>
-<script src="js/bazi-children-v3.js?v=20261231c"></script><script src="js/bazi-time-dimension.js?v=20261231c"></script>
+      <script src="js/archive-store.js?v=20270101a"></script>
+<script src="js/bazi-core.js?v=20270101a"></script>
+<script src="js/bazi-children-v3.js?v=20270101a"></script><script src="js/bazi-time-dimension.js?v=20270101a"></script>
 
-<script src="js/bazi-init.js?v=20261231c"></script>
+<script src="js/bazi-init.js?v=20270101a"></script>
 
-<script src="js/bazi-shehui.js?v=20261231c"></script>
-
-
+<script src="js/bazi-shehui.js?v=20270101a"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20261231c"></script>
-<script src="js/app-init.js?v=20261231c"></script>
-<script src="js/ziwei-engine.js?v=20261231c"></script>
-<script src="js/iztro-2.5.0.min.js?v=20261231c"></script>
-<script src="js/ziwei-life-db.js?v=20261231c"></script>
-<script src="js/ziwei-ui.js?v=20261231c"></script>
-<script src="js/jiaoyang-reader.js?v=20261231c"></script>
-<script src="js/yiduan-data.js?v=20261231c"></script>
-<script src="js/yiduan.js?v=20261231c"></script>
+
+
+<script src="js/bazi-analysis.js?v=20270101a"></script>
+<script src="js/app-init.js?v=20270101a"></script>
+<script src="js/ziwei-engine.js?v=20270101a"></script>
+<script src="js/iztro-2.5.0.min.js?v=20270101a"></script>
+<script src="js/ziwei-life-db.js?v=20270101a"></script>
+<script src="js/ziwei-ui.js?v=20270101a"></script>
+<script src="js/jiaoyang-reader.js?v=20270101a"></script>
+<script src="js/yiduan-data.js?v=20270101a"></script>
+<script src="js/yiduan.js?v=20270101a"></script>
+<script src="js/jinsuo.js?v=20270101a"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">

@@ -1791,6 +1791,8 @@ function handleHash() {
 
   else if (h === '#p-yiduan') { showModule('yd'); }
 
+  else if (h === '#p-jinsuo') { showModule('jinsuo'); }
+
   else if (h === '#pDISC') { document.getElementById('pDISC').classList.add('active'); }
 
   else { showModule('home'); }
@@ -1804,7 +1806,7 @@ function showModule(mod){
   _currentModule=mod;
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');p.style.display='none'});
   document.querySelectorAll('.nav-btn[data-navmod]').forEach(function(b){b.classList.remove('active')})
-  var pageMap={th:'p0',di:'pDISC',bz:'p-bazi',zw:'p-ziwei',yd:'p-yiduan',jy:'p-jiaoyang',ar:'p-history'};
+  var pageMap={th:'p0',di:'pDISC',bz:'p-bazi',zw:'p-ziwei',yd:'p-yiduan',jinsuo:'p-jinsuo',jy:'p-jiaoyang',ar:'p-history'};
   var navMap={th:'nav-th',di:'nav-di',bz:'nav-bz',ar:'nav-ar',home:'nav-home'};
   if(mod==='home'){
     var hp=document.getElementById('home-page');
@@ -1826,6 +1828,7 @@ function showModule(mod){
     if(mod==='jy' && typeof window.jyShowOverview==='function'){window.jyShowOverview(false)}
   }
   document.querySelectorAll('.nav-btn[data-navmod="' + mod + '"]').forEach(function(b){b.classList.add('active')});
+  if(mod==='jinsuo'){document.querySelectorAll('.nav-btn[data-navmod="jy"]').forEach(function(b){b.classList.add('active')});}
   window.scrollTo({top:0,behavior:'smooth'});
 }
 

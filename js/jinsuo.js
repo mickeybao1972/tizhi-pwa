@@ -1,0 +1,167 @@
+/* 金锁玉关 · 九宫砂水自检盘（试用版）
+ * 规则：常见通行总纲“一二三四要砂，六七八九要水”；八九宫按后天八卦与二十四山分组。
+ * 参考：寰宇周天金锁玉关教程（字段与流程参考）、殆知阁《金锁玉关》与 FateBridge（规则核对）。
+ * 本页只作传统文化自检，不是科学测量，也不构成置业、医疗、法律或投资建议。
+ */
+(function () {
+  'use strict';
+  var LABEL = { 1: '一白', 2: '二黑', 3: '三碧', 4: '四绿', 6: '六白', 7: '七赤', 8: '八白', 9: '九紫' };
+  var PALACES = [
+    { num: 1, gua: '坎', dir: '正北', short: '北', pref: 'sand', mountains: ['壬', '子', '癸'], hint: '传统以坎宫宜砂：主根基、男丁与文武；若见水，称“破局”，主耗散、孤寒。' },
+    { num: 2, gua: '坤', dir: '西南', short: '西南', pref: 'sand', mountains: ['未', '坤', '申'], hint: '传统以坤宫宜砂：主田产、持家与财物；若见水，称“破局”，主妻财、腹部不宁。' },
+    { num: 3, gua: '震', dir: '正东', short: '东', pref: 'sand', mountains: ['甲', '卯', '乙'], hint: '传统以震宫宜砂：主长房、名声、文武；若见水，称“破局”，主财散、长子不兴。' },
+    { num: 4, gua: '巽', dir: '东南', short: '东南', pref: 'sand', mountains: ['辰', '巽', '巳'], hint: '传统以巽宫宜砂：主文教、名望、长女；若见水，称“破局”，主财来财去、风疾。' },
+    { num: 6, gua: '乾', dir: '西北', short: '西北', pref: 'water', mountains: ['戌', '乾', '亥'], hint: '传统以乾宫宜水：主老父、寿元、官贵；若见砂，称“破局”，主长辈、官非、头面。' },
+    { num: 7, gua: '兑', dir: '正西', short: '西', pref: 'water', mountains: ['庚', '酉', '辛'], hint: '传统以兑宫宜水：主财源、少女；若见砂，称“破局”，主口舌、官非、肺疾。' },
+    { num: 8, gua: '艮', dir: '东北', short: '东北', pref: 'water', mountains: ['丑', '艮', '寅'], hint: '传统以艮宫宜水：主少男、田庄、子孙；若见砂，称“破局”，主胎产、少男、家宅不和。' },
+    { num: 9, gua: '离', dir: '正南', short: '南', pref: 'water', mountains: ['丙', '午', '丁'], hint: '传统以离宫宜水：主名声、中女、财；若见砂，称“破局”，主目疾、心血、官非火患。' }
+  ];
+  var ORDER = [4, 9, 2, 3, 7, 8, 1, 6]; // 罗盘图：上南下北，左东右西（中心单独放五行，见下）
+  var KEY = 'jinsuo_inputs_v1';
+  var state = { house: '阳宅', picks: {} };
+  PALACES.forEach(function (p) { p.mountains.forEach(function (m) { state.picks[m] = 'flat'; }); });
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function pByNum(num) { for (var i = 0; i < PALACES.length; i++) if (PALACES[i].num === num) return PALACES[i]; return null; }
+  function prefLabel(p) { return p.pref === 'sand' ? '宜砂' : '宜水'; }
+  function opposite(p) { return p.pref === 'sand' ? '水' : '砂'; }
+  function stateLabel(v) { return ({ sand: '砂', water: '水', flat: '平' })[v] || '平'; }
+  function resultOf(v, p) { if (v === 'flat') return 'flat'; return v === p.pref ? 'match' : 'break'; }
+  function resultLabel(r) { return ({ match: '合局', break: '破局', flat: '平' })[r] || '平'; }
+
+  function loadState() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.picks) {
+        if (o.house === '阴宅' || o.house === '阳宅') state.house = o.house;
+        PALACES.forEach(function (p) { p.mountains.forEach(function (m) { var v = o.picks[m]; if (v === 'sand' || v === 'water' || v === 'flat') state.picks[m] = v; }); });
+      }
+    } catch (e) {}
+  }
+  function saveState() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function renderForm() {
+    loadHouseUI();
+    var wrap = $('js-mounts'); if (!wrap) return;
+    var sel = 0;
+    var html = '<div class="js-groups">';
+    PALACES.forEach(function (p) {
+      html += '<div class="js-group"><div class="js-ghead"><div><b>' + LABEL[p.num] + ' · ' + p.gua + '宫</b><span>' + p.dir + '</span></div><span class="js-pref ' + p.pref + '">' + prefLabel(p) + '</span></div>';
+      p.mountains.forEach(function (m) {
+        var v = state.picks[m]; if (v !== 'flat') sel++;
+        html += '<div class="js-mrow"><span class="js-mname">' + m + '山</span><div class="js-seg" role="group" aria-label="' + m + '山形态">';
+        [['sand', '砂'], ['water', '水'], ['flat', '平']].forEach(function (x) {
+          html += '<button type="button" class="js-opt ' + x[0] + (v === x[0] ? ' active' : '') + '" aria-pressed="' + (v === x[0] ? 'true' : 'false') + '" onclick="jsSetMountain(\'' + m + '\',\'' + x[0] + '\')">' + x[1] + '</button>';
+        });
+        html += '</div></div>';
+      });
+      html += '</div>';
+    });
+    html += '</div>';
+    wrap.innerHTML = html;
+    $('js-sel-count').textContent = sel ? ('已设 ' + sel + ' / 24 山') : '24 山皆平 · 先逐山选择实际形态';
+  }
+  function loadHouseUI() {
+    var h = $('js-house'); if (h) h.value = state.house;
+  }
+
+  window.jsSetHouse = function (v) { state.house = v === '阴宅' ? '阴宅' : '阳宅'; saveState(); hideResult(); };
+  window.jsSetMountain = function (m, v) {
+    if (!('sand' === v || 'water' === v || 'flat' === v)) return;
+    state.picks[m] = v; saveState(); hideResult(); renderForm();
+  };
+  function hideResult() { var el = $('js-result'); if (el) { el.hidden = true; el.innerHTML = ''; } }
+
+  window.jsResetAll = function () {
+    PALACES.forEach(function (p) { p.mountains.forEach(function (m) { state.picks[m] = 'flat'; }); });
+    saveState(); hideResult(); renderForm();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  function evaluate() {
+    var counts = { match: 0, break: 0, flat: 0 };
+    var per = [];
+    PALACES.forEach(function (p) {
+      var c = { match: 0, break: 0, flat: 0 };
+      p.mountains.forEach(function (m) {
+        var v = state.picks[m] || 'flat', r = resultOf(v, p);
+        c[r]++; counts[r]++;
+      });
+      per.push({ p: p, c: c });
+    });
+    return { counts: counts, per: per };
+  }
+
+  function mapCell(p, c) {
+    var chips = '';
+    p.mountains.forEach(function (m) {
+      var v = state.picks[m] || 'flat', r = resultOf(v, p);
+      chips += '<span class="js-chip ' + v + ' ' + r + '" title="' + m + '山：' + stateLabel(v) + ' · ' + resultLabel(r) + '">' + m + '<small>' + stateLabel(v) + '</small></span>';
+    });
+    var cls = c.flat === 3 ? 'flat' : (c.break === 0 ? 'match' : (c.match === 0 ? 'break' : 'mixed'));
+    return '<div class="js-map-cell ' + cls + '"><div class="js-map-head"><b>' + LABEL[p.num] + ' · ' + p.gua + p.num + '</b><span>' + p.dir + ' · ' + prefLabel(p) + '</span></div><div class="js-map-mounts">' + chips + '</div><div class="js-map-count">合 ' + c.match + ' · 破 ' + c.break + ' · 平 ' + c.flat + '</div></div>';
+  }
+  function readingCard(item) {
+    var p = item.p, c = item.c;
+    var rows = '';
+    p.mountains.forEach(function (m) {
+      var v = state.picks[m] || 'flat', r = resultOf(v, p);
+      rows += '<div class="js-rrow ' + r + '"><span class="js-rname">' + m + '山</span><span class="js-rstate">' + stateLabel(v) + '</span><span class="js-rout">' + resultLabel(r) + '</span><span class="js-rdef">' + (r === 'match' ? (p.pref === 'sand' ? '宜砂得砂' : '宜水得水') : (r === 'break' ? (p.pref === 'sand' ? '宜砂见水' : '宜水见砂') : '不作合破论')) + '</span></div>';
+    });
+    return '<div class="js-reading-card"><div class="js-rhead"><b>' + LABEL[p.num] + ' · ' + p.gua + '宫</b><span>' + p.dir + ' · ' + prefLabel(p) + '不宜' + opposite(p) + '</span></div><div class="js-rrows">' + rows + '</div><p class="js-rhint">' + p.hint + '</p></div>';
+  }
+
+  window.jsEvaluate = function () {
+    var res = evaluate(), c = res.counts;
+    var denom = c.match + c.break;
+    var box = $('js-result'); if (!box) return;
+    if (!denom) {
+      box.innerHTML = '<div class="js-noresult">二十四山都还是“平”，没有可判断的砂水。请先按实际环境把至少一个山设为“砂”或“水”。</div>';
+      box.hidden = false; return;
+    }
+    var ratio = Math.floor(c.match * 100 / denom);
+    var level, advice;
+    if (c.match > c.break) { level = '偏合局'; advice = '合局多于破局：按传统总则，主体可取；破局之宫宜先复核，再谈调整。'; }
+    else if (c.match < c.break) { level = '偏破局'; advice = '破局多于合局：先不要急着“化煞”，先复核立极点、朝向、实际高低和内外局是否看反。'; }
+    else { level = '合破相当'; advice = '合局与破局相当：不要只看总分，逐宫看哪一宫与你的实际情况最相关。'; }
+    var sorted = PALACES.slice().sort(function (a, b) { return a.num - b.num; });
+    var mapHtml = '';
+    var positions = [4, 9, 2, 3, 0, 7, 8, 1, 6];
+    positions.forEach(function (n) {
+      if (!n) { mapHtml += '<div class="js-compass-center"><b>五黄</b><span>中宫</span><small>不列入二十四山<br>本试作不计分</small></div>'; return; }
+      var item = null; for (var k = 0; k < res.per.length; k++) if (res.per[k].p.num === n) item = res.per[k];
+      mapHtml += mapCell(item.p, item.c);
+    });
+    var breakNames = [];
+    res.per.forEach(function (it) { it.p.mountains.forEach(function (m) { if (resultOf(state.picks[m] || 'flat', it.p) === 'break') breakNames.push(LABEL[it.p.num].substr(0, 1) + it.p.gua + '·' + m); }); });
+    var readHtml = '';
+    sorted.forEach(function (p) { var it = null; for (var k = 0; k < res.per.length; k++) if (res.per[k].p.num === p.num) it = res.per[k]; readHtml += readingCard(it); });
+    var flatNote = c.flat ? '仍有 ' + c.flat + ' 山为“平”，没有计入合破；先把它们观察清楚，再谈比例。' : '二十四山均已判定为砂或水。';
+    box.innerHTML = '<div class="js-result-head"><div><div class="js-kick">本次自检 · ' + esc(state.house) + '</div><h2>' + level + '</h2></div><div class="js-score"><b>' + ratio + '<small>%</small></b><span>合局比 · 合局 ÷（合局＋破局）</span></div></div>' +
+      '<p class="js-advice">' + advice + '</p>' +
+      '<div class="js-counts"><span class="match">合局 <b>' + c.match + '</b></span><span class="break">破局 <b>' + c.break + '</b></span><span class="flat">平 <b>' + c.flat + '</b></span></div>' +
+      '<div class="js-compass-label">九宫罗盘 · 上南下北 · 左东右西</div><div class="js-compass-grid">' + mapHtml + '</div>' +
+      '<div class="js-legend"><span><i class="js-leg-dot sand"></i>砂</span><span><i class="js-leg-dot water"></i>水</span><span><i class="js-leg-dot flat"></i>平</span><span>宫格颜色按合局、破局、混合、全平区分</span></div>' +
+      '<div class="js-result-note">' + flatNote + ' 本比例只是按已判山数作的规则统计，不是“能量值”，也不代表现实吉凶必然如此。</div>' +
+      '<h3 class="js-subhead">逐宫断语 · 规则判定</h3><div class="js-readings">' + readHtml + '</div>' +
+      (breakNames.length ? '<div class="js-priority"><b>可先复核的破局山：</b>' + esc(breakNames.join('、')) + '。先看这些方位的实际环境，再考虑调整；不要用摆件代替消防、采光、通风和结构安全。</div>' : '<div class="js-priority"><b>没有破局山。</b>仍要记住：这只是按一套传统规则做的文化练习，不是对现实的保证。</div>') +
+      '<div class="js-result-actions"><button type="button" class="js-btn" onclick="jsEvaluate()">重新断验</button><button type="button" class="js-btn ghost" onclick="jsBackDao()">返回道教·相宅</button><button type="button" class="js-btn ghost" onclick="jsResetAll()">全部归平</button></div>';
+    box.hidden = false;
+    setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  };
+
+  window.jsBackDao = function () {
+    showModule('jy');
+    if (typeof window.jyShowPalace === 'function') setTimeout(function () { window.jyShowPalace('jy-north'); }, 50);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  window.jsState = function () { return JSON.parse(JSON.stringify(state)); };
+  window.JINSUO_PALACES = PALACES;
+
+  function init() {
+    if (!$('p-jinsuo')) return;
+    loadState(); renderForm();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
