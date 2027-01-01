@@ -154,7 +154,7 @@
       var v = state.picks[m] || 'flat', r = resultOf(v, p);
       rows += '<div class="js-rrow ' + r + '"><span class="js-rname">' + m + '山</span><span class="js-rstate">' + stateLabel(v) + '</span><span class="js-rout">' + resultLabel(r) + '</span><span class="js-rdef">' + (r === 'match' ? (p.pref === 'sand' ? '宜砂得砂' : '宜水得水') : (r === 'break' ? (p.pref === 'sand' ? '宜砂见水' : '宜水见砂') : '不作合破论')) + '</span></div>';
     });
-    return '<div class="js-reading-card"><div class="js-rhead"><b>' + LABEL[p.num] + ' · ' + p.gua + '宫</b><span>' + p.dir + ' · ' + prefLabel(p) + '不宜' + opposite(p) + '</span></div><div class="js-rrows">' + rows + '</div><p class="js-rhint">' + p.hint + '</p></div>';
+    return '<div class="js-reading-card"><div class="js-rhead"><b>' + LABEL[p.num] + ' · ' + p.gua + '宫</b><span>' + p.dir + ' · ' + prefLabel(p) + '不宜' + opposite(p) + '</span></div><div class="js-koujue-line"><b>口诀</b>' + (p.pref === 'sand' ? '一二三四要砂' : '六七八九要水') + ' · ' + LABEL[p.num] + p.gua + '宫' + prefLabel(p) + '</div><div class="js-rrows">' + rows + '</div><p class="js-rhint"><b>断语摘要：</b>' + p.hint + '</p></div>';
   }
 
   window.jsEvaluate = function () {
@@ -189,7 +189,7 @@
       '<div class="js-compass-label">九宫罗盘 · 上南下北 · 左东右西</div><div class="js-compass-grid">' + mapHtml + '</div>' +
       '<div class="js-legend"><span><i class="js-leg-dot sand"></i>砂</span><span><i class="js-leg-dot water"></i>水</span><span><i class="js-leg-dot flat"></i>平</span><span>宫格颜色按合局、破局、混合、全平区分</span></div>' +
       '<div class="js-result-note">' + flatNote + ' 本比例只是按已判山数作的规则统计，不是“能量值”，也不代表现实吉凶必然如此。</div>' +
-      '<h3 class="js-subhead">逐宫断语 · 规则判定</h3><div class="js-readings">' + readHtml + '</div>' +
+      '<h3 class="js-subhead">逐宫口诀 · 断语与合破</h3><div class="js-readings">' + readHtml + '</div>' +
       (breakNames.length ? '<div class="js-priority"><b>可先复核的破局山：</b>' + esc(breakNames.join('、')) + '。先看这些方位的实际环境，再考虑调整；不要用摆件代替消防、采光、通风和结构安全。</div>' : '<div class="js-priority"><b>没有破局山。</b>仍要记住：这只是按一套传统规则做的文化练习，不是对现实的保证。</div>') +
       '<div class="js-result-actions"><button type="button" class="js-btn" onclick="jsEvaluate()">重新断验</button><button type="button" class="js-btn ghost" onclick="jsBackDao()">返回道教·相宅</button><button type="button" class="js-btn ghost" onclick="jsResetAll()">全部归平</button></div>';
     box.hidden = false;

@@ -157,3 +157,13 @@
   .js-wedge-sub{font-size:15px;}
   .js-palace-label{font-size:17px;}
 }
+
+.js-koujue{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:8px 0 12px;padding:8px 12px;border:1px solid rgba(180,136,77,.25);border-left:4px solid #B4884D;border-radius:10px;background:rgba(255,248,232,.72);}
+.js-koujue span{font-size:10.5px;font-weight:700;letter-spacing:1px;color:#9A6B32;}
+.js-koujue b{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;color:#5D3A1D;letter-spacing:1px;}
+.js-koujue i{font-style:normal;font-size:10.5px;color:#8A745B;}
+.js-koujue-line{font-size:10.5px;color:#8A612E;background:rgba(245,232,197,.52);border-radius:6px;padding:4px 7px;margin:3px 0 6px;line-height:1.65;}
+.js-koujue-line b{font-size:10px;letter-spacing:1px;color:#9B5F20;margin-right:4px;}
+.js-rhint b{font-weight:700;color:#7E5A2F;}
+
+.hm-tag-jinsuo{background:#efe3c9;color:#76501F;}

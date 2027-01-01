@@ -1828,7 +1828,6 @@ function showModule(mod){
     if(mod==='jy' && typeof window.jyShowOverview==='function'){window.jyShowOverview(false)}
   }
   document.querySelectorAll('.nav-btn[data-navmod="' + mod + '"]').forEach(function(b){b.classList.add('active')});
-  if(mod==='jinsuo'){document.querySelectorAll('.nav-btn[data-navmod="jy"]').forEach(function(b){b.classList.add('active')});}
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
