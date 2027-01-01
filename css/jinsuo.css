@@ -477,3 +477,16 @@
  .wy-elkey-food::before{content:"食物 ";font:400 9px system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#9A836B;}
  .wy-elkey-herb,.wy-elkey-food{font-weight:400;white-space:normal;}
 }
+
+/* 五行藏象速查扩展：五色 + 经方中成药 */
+.wy-elkey-row{grid-template-columns:24px 65px 34px 82px 28px 1.86fr 2.02fr 1.5fr;gap:4px;}
+.wy-elkey-color{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;}
+.wy-elkey-color i{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid rgba(90,70,50,.28);flex:0 0 auto;}
+.wy-elkey-patent{font-weight:600;color:#614A34;font-size:10px;line-height:1.55;}
+@media(max-width:700px){
+ .wy-elkey-tone::before{content:"五音 ";font:400 9px system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#9A836B;}
+ .wy-elkey-taste::before{content:"五味 ";font:400 9px system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#9A836B;}
+ .wy-elkey-color::before{content:"五色 ";font:400 9px system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#9A836B;}
+ .wy-elkey-patent::before{content:"经方中成药 ";font:400 9px system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#9A836B;}
+ .wy-elkey-patent{font-weight:600;line-height:1.7;}
+}
