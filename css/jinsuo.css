@@ -284,3 +284,18 @@
 .js-lq-term,.js-lq-date{paint-order:stroke;stroke:#FFFCF5;stroke-width:3.5px;stroke-linejoin:round;}
 
 .js-wuyun-startnote{font-size:11px!important;color:#856239!important;background:rgba(255,247,225,.7);border-radius:6px;padding:4px 7px;line-height:1.7!important;}
+
+/* 五运六气主程序 */
+.hm-tag-wuyun{background:#dceaf2;color:#2F5D72;}
+.wy-controls{margin-bottom:0;}
+.wy-toolbar{margin-top:8px;}
+.wy-content{width:100%;}
+.wy-content .js-wuyun{margin-top:0;}
+.wy-notes ul{margin:6px 0 0;padding-left:18px;}
+.wy-notes li{font-size:11.5px;line-height:1.9;color:#6D5C48;margin:3px 0;}
+.wy-notes li b{color:#4F4335;}
+#wy-year{border:1px solid rgba(140,112,76,.25);border-radius:9px;background:rgba(255,255,255,.76);font:inherit;padding:5px 8px;color:#4E3C2B;margin-left:6px;}
+@media(max-width:700px){
+  #p-wuyun{padding:12px 8px 96px!important;}
+  .wy-notes li{font-size:11px;}
+}

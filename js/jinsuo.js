@@ -331,14 +331,14 @@
     box.innerHTML = '<div class="js-result-head"><div><div class="js-kick">本次自检 · ' + esc(state.house) + '</div><h2>' + level + '</h2></div><div class="js-score"><b>' + ratio + '<small>%</small></b><span>合局比 · 合局 ÷（合局＋破局）</span></div></div>' +
       '<p class="js-advice">' + advice + '</p>' +
       '<div class="js-counts"><span class="match">合局 <b>' + c.match + '</b></span><span class="break">破局 <b>' + c.break + '</b></span><span class="flat">平 <b>' + c.flat + '</b></span></div>' +
-      '<h3 class="js-subhead js-subhead-tight">对宫互参</h3><div class="js-pairs">' + pairCards(res) + '</div>' + flowBlock(res) + wuyunBlock(state.year) +
+      '<h3 class="js-subhead js-subhead-tight">对宫互参</h3><div class="js-pairs">' + pairCards(res) + '</div>' + flowBlock(res) +
       '<div class="js-compass-label">九宫罗盘 · 上南下北 · 左东右西</div><div class="js-compass-grid">' + mapHtml + '</div>' +
       '<div class="js-legend"><span><i class="js-leg-dot sand"></i>砂</span><span><i class="js-leg-dot water"></i>水</span><span><i class="js-leg-dot flat"></i>平</span><span>宫位底色：全合绿 · 全破红 · 全平黄 · 斜纹混合</span></div>' +
       '<div class="js-result-note">' + flatNote + ' 本比例只是按已判山数作的规则统计，不是“能量值”，也不代表现实吉凶必然如此。</div>' +
       '<h3 class="js-subhead">逐宫口诀 · 断语与合破</h3><div class="js-readings">' + readHtml + '</div>' +
       (breakNames.length ? '<div class="js-priority"><b>可先复核的破局山：</b>' + esc(breakNames.join('、')) + '。涉及宫位与所主：' + esc(breakPalaces.join('、')) + '。先看这些方位的实际环境，再考虑调整；不要用摆件代替消防、采光、通风和结构安全。</div>' : '<div class="js-priority"><b>没有破局山。</b>仍要记住：这只是按一套传统规则做的文化练习，不是对现实的保证。</div>') +
       healthBlock(res) +
-      '<div class="js-result-actions"><button type="button" class="js-btn" onclick="jsEvaluate()">重新断验</button><button type="button" class="js-btn ghost" onclick="jsBackDao()">返回道教·相宅</button><button type="button" class="js-btn ghost" onclick="jsResetAll()">全部归平</button></div>';
+      '<div class="js-result-actions"><button type="button" class="js-btn" onclick="jsEvaluate()">重新断验</button><button type="button" class="js-btn ghost" onclick="jsOpenWuyun()">看五运六气 →</button><button type="button" class="js-btn ghost" onclick="jsBackDao()">返回道教·相宅</button><button type="button" class="js-btn ghost" onclick="jsResetAll()">全部归平</button></div>';
     box.hidden = false;
     setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   };
@@ -354,6 +354,20 @@
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   window.jsState = function () { return JSON.parse(JSON.stringify(state)); };
+  window.jsOpenWuyun = function () { showModule('wuyun'); if (typeof window.wySetYear === 'function') window.wySetYear(state.year); };
+  function luckYearOfDate(d) {
+    var y = d.getFullYear();
+    try {
+      var t = Lunar.fromYmd(y, 1, 1).getJieQiTable(); var big = t['大寒'];
+      if (big) {
+        var parts = big.toYmdHms().split(/[- :]/);
+        var boundary = new Date(+parts[0], +parts[1] - 1, +parts[2], +parts[3], +parts[4], +parts[5]);
+        return d.getTime() >= boundary.getTime() ? y : y - 1;
+      }
+    } catch (e) {}
+    return y;
+  }
+  window.Wuyun = { info: wuyunInfo, wheel: wuyunWheel, block: wuyunBlock, yearGZ: yearGZ, luckYearOfDate: luckYearOfDate };
   window.JINSUO_PALACES = PALACES;
 
   function init() {
