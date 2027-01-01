@@ -29,6 +29,7 @@
   };
   var lastDate = '';
   var drag = null;
+  var activeShi = Math.floor(((new Date().getHours() + 1) % 24) / 2);
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -91,6 +92,44 @@
     return '<div class="wy-energy" role="img" aria-label="五行能量示意：' + label + '"><div class="wy-energy-head"><b>五行能量示意（0–100）</b><span>四因素加权 · 合计100</span></div>' + bars +
       '<div class="wy-energy-parts">' + parts + '</div>' +
       '<div class="wy-en-note">自定义示意权重：岁运40%（太过×1.2；不及×0.6）· 当前半年司天/在泉25% · 客气20% · 主气15%；归一化为0–100。它不是实测能量，也不是健康或命运分数。</div></div>';
+  }
+
+  var SHI_NAMES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var SHI_RANGES = ['23–01', '01–03', '03–05', '05–07', '07–09', '09–11', '11–13', '13–15', '15–17', '17–19', '19–21', '21–23'];
+  var SHI_FALLBACK = [
+    ['足少阳胆经', '胆', '木'], ['足厥阴肝经', '肝', '木'], ['手太阴肺经', '肺', '金'], ['手阳明大肠经', '大肠', '金'],
+    ['足阳明胃经', '胃', '土'], ['足太阴脾经', '脾', '土'], ['手少阴心经', '心', '火'], ['手太阳小肠经', '小肠', '火'],
+    ['足太阳膀胱经', '膀胱', '水'], ['足少阴肾经', '肾', '水'], ['手厥阴心包经', '心包', '火'], ['手少阳三焦经', '三焦', '火']
+  ];
+  function shiTables() {
+    var byZhi = {};
+    try {
+      if (typeof JL_MERIDIANS !== 'undefined') JL_MERIDIANS.forEach(function (m) { byZhi[m.hour.charAt(0)] = m; });
+    } catch (e) {}
+    return SHI_NAMES.map(function (z, i) {
+      var m = byZhi[z];
+      var organ = m ? (m.yang ? m.fu : m.zang) : SHI_FALLBACK[i][1];
+      return { zhi: z, name: z + '时', range: SHI_RANGES[i], jing: m ? m.jing : SHI_FALLBACK[i][0], organ: organ, el: m ? ELEMENTS[m.wx] : SHI_FALLBACK[i][2] };
+    });
+  }
+  function hourlyMix(basePct, el) {
+    var raw = ELEMENTS.map(function (e, i) { return basePct[i] * 0.85 + (e === el ? 15 : 0); });
+    var pct = raw.map(Math.floor), rem = 100 - pct.reduce(function (a, b) { return a + b; }, 0);
+    var order = raw.map(function (v, i) { return i; }).sort(function (a, b) { return (raw[b] - pct[b]) - (raw[a] - pct[a]); });
+    for (var i = 0; i < rem; i++) pct[order[i % 5]]++;
+    return pct;
+  }
+  function hoursHtml(en) {
+    var shi = shiTables(), tiles = '';
+    shi.forEach(function (s, i) {
+      var mix = hourlyMix(en.pct, s.el), value = mix[ELEMENTS.indexOf(s.el)], on = i === activeShi;
+      tiles += '<button type="button" class="wy-shi' + (on ? ' active' : '') + '" aria-pressed="' + on + '" onclick="wySetShi(' + i + ')"><span class="wy-shi-top"><b>' + s.name + '</b><em>' + s.range + '</em></span><span class="wy-shi-jing">' + s.jing + '</span><span class="wy-shi-meta"><i class="el-' + EL_CLASS[s.el] + '">' + s.el + '</i> · 当令合参 <b>' + value + '</b></span></button>';
+    });
+    var a = shi[activeShi], mix = hourlyMix(en.pct, a.el);
+    var mixText = ELEMENTS.map(function (el, i) { return el + ' ' + mix[i]; }).join(' · ');
+    return '<div class="wy-hours"><div class="wy-hours-head"><b>十二时辰合参 · 子午流注</b><span>日级运气五行85% + 当令经络五行15% · 点时辰切换</span></div><div class="wy-shi-grid">' + tiles + '</div>' +
+      '<div class="wy-shi-detail"><b>' + a.name + ' ' + a.range + ' · ' + a.jing + '（' + a.organ + '，' + a.el + '）当令</b><span>合参后五行：' + mixText + '</span></div>' +
+      '<div class="wy-hours-foot">“当令合参”= 当天日级五行分数×85% + 当令经络所属五行×15%，归一化成合计100的示意值。子午流注按设备当前时辰先选，点其他时辰可切换；不是实时气血监测，也不是疾病诊断。</div></div>';
   }
 
   function contextFor(year, date) {
@@ -182,6 +221,7 @@
         '<div class="wy-ov"><span>司天 / 在泉 · 半年</span><b>' + w.sit + ' / ' + w.zai + '</b><em>' + halfQ + '主令（' + (step < 3 ? '上半年 · 司天' : '下半年 · 在泉') + '）</em></div>' +
       '</div>' +
       energyHtml(w, step) +
+      hoursHtml(energyFor(w, step)) +
       '<p class="wy-readout-text"><b>合参：</b>当前是' + half + '，由' + halfQ + (step < 3 ? '司天' : '在泉') + '主令；主气' + zhu + '，客气' + ke + '，' + rel + '</p>' +
       '<div class="wy-impact-grid">' +
         '<section class="wy-impact"><h4>气候影响（传统）</h4><p>' + climate + '</p></section>' +
@@ -258,6 +298,13 @@
     var d = parseDate(dateEl.value);
     if (!d || window.Wuyun.luckYearOfDate(d) !== y) d = parseDate(y + '-06-21');
     if (d) renderFor(isoDate(d));
+  };
+
+  window.wySetShi = function (i) {
+    i = +i; if (!(i >= 0 && i < 12)) return;
+    activeShi = i;
+    var d = parseDate(dateEl.value), y = +sel.value;
+    var ctx = contextFor(y, d); if (ctx) renderReadout(y, d, ctx);
   };
 
   window.wySetDate = function (v) {
