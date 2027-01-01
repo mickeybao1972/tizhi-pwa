@@ -431,3 +431,13 @@
 .wy-energy-hour{margin:5px 0 5px;padding:7px 9px;background:rgba(252,251,236,.62);}
 .wy-energy-hour .wy-energy-head b{font-size:11.5px;}
 .wy-energy-hour .wy-en-note{margin-top:3px;}
+
+/* 五行文字旁标脏腑 */
+.wy-en-row{grid-template-columns:64px minmax(0,1fr) 30px;}
+.wy-en-el{white-space:nowrap;display:flex;align-items:baseline;gap:2px;}
+.wy-en-el small{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:9px;font-weight:400;color:#806D58;letter-spacing:0;margin-left:2px;}
+.wy-shi-meta small{font-size:8.5px;color:#83745F;margin-left:2px;}
+@media(max-width:700px){
+ .wy-en-row{grid-template-columns:61px minmax(0,1fr) 28px;}
+ .wy-en-el small{font-size:8.5px;}
+}

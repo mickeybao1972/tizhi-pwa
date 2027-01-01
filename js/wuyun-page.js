@@ -11,6 +11,7 @@
   var KE = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' };
   var ELEMENTS = ['木', '火', '土', '金', '水'];
   var EL_CLASS = { 木: 'mu', 火: 'huo', 土: 'tu', 金: 'jin', 水: 'shui' };
+  var EL_ORGANS = { 木: '肝、胆', 火: '心、小肠', 土: '脾、胃', 金: '肺、大肠', 水: '肾、膀胱' };
   var QI_CLIMATE = {
     厥阴风木: '风气偏动、气温渐升，常联想到多风与生发',
     少阴君火: '温热偏显，常联想到温暖、阳气升发',
@@ -83,7 +84,7 @@
   function barRows(vals) {
     var bars = '';
     ELEMENTS.forEach(function (el, i) {
-      bars += '<div class="wy-en-row"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '</span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + vals[i] + '%"></i></div><b class="wy-en-value">' + vals[i] + '</b></div>';
+      bars += '<div class="wy-en-row"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '<small>' + EL_ORGANS[el] + '</small></span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + vals[i] + '%"></i></div><b class="wy-en-value">' + vals[i] + '</b></div>';
     });
     return bars;
   }
@@ -93,7 +94,7 @@
     en.parts.forEach(function (p) {
       parts += '<span class="wy-en-part"><b>' + p.source + '</b>' + p.detail + ' → <em>' + (Math.round(p.score * 10) / 10) + '</em></span>';
     });
-    var label = ELEMENTS.map(function (el, i) { return el + en.pct[i]; }).join(' ');
+    var label = ELEMENTS.map(function (el, i) { return el + en.pct[i] + '（' + EL_ORGANS[el] + '）'; }).join(' ');
     return '<div class="wy-energy" role="img" aria-label="五行能量示意：' + label + '"><div class="wy-energy-head"><b>五行能量示意（0–100）</b><span>四因素加权 · 合计100</span></div>' + bars +
       '<div class="wy-energy-parts">' + parts + '</div>' +
       '<div class="wy-en-note">自定义示意权重：岁运40%（太过×1.2；不及×0.6）· 当前半年司天/在泉25% · 客气20% · 主气15%；归一化为0–100。它不是实测能量，也不是健康或命运分数。</div></div>';
@@ -128,10 +129,10 @@
     var shi = shiTables(), tiles = '';
     shi.forEach(function (s, i) {
       var mix = hourlyMix(en.pct, s.el), value = mix[ELEMENTS.indexOf(s.el)], on = i === activeShi;
-      tiles += '<button type="button" class="wy-shi' + (on ? ' active' : '') + '" aria-pressed="' + on + '" onclick="wySetShi(' + i + ')"><span class="wy-shi-top"><b>' + s.name + '</b><em>' + s.range + '</em></span><span class="wy-shi-jing">' + s.jing + '</span><span class="wy-shi-meta"><i class="el-' + EL_CLASS[s.el] + '">' + s.el + '</i> · 当令合参 <b>' + value + '</b></span></button>';
+      tiles += '<button type="button" class="wy-shi' + (on ? ' active' : '') + '" aria-pressed="' + on + '" onclick="wySetShi(' + i + ')"><span class="wy-shi-top"><b>' + s.name + '</b><em>' + s.range + '</em></span><span class="wy-shi-jing">' + s.jing + '</span><span class="wy-shi-meta"><i class="el-' + EL_CLASS[s.el] + '">' + s.el + '</i><small>' + EL_ORGANS[s.el] + '</small> · 当令合参 <b>' + value + '</b></span></button>';
     });
     var a = shi[activeShi], mix = hourlyMix(en.pct, a.el);
-    var mixText = ELEMENTS.map(function (el, i) { return el + ' ' + mix[i]; }).join(' ');
+    var mixText = ELEMENTS.map(function (el, i) { return el + ' ' + mix[i] + '（' + EL_ORGANS[el] + '）'; }).join(' ');
     var mixBars = barRows(mix);
     return '<div class="wy-hours"><div class="wy-hours-head"><b>十二时辰合参 · 子午流注</b><span>日级运气五行70% + 当令经络五行30% · 点时辰切换</span></div><div class="wy-shi-grid">' + tiles + '</div>' +
       '<div class="wy-shi-detail"><b>' + a.name + ' ' + a.range + ' · ' + a.jing + '（' + a.organ + '，' + a.el + '）当令</b><span>日级五行70% + 当令经络五行30%</span></div>' +
