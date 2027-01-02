@@ -191,8 +191,8 @@
     var hourLabel = ELEMENTS.map(function (el, i) { return el + ' ' + mix[i]; }).join(' · ');
     var wrap = document.createElement('div');
     wrap.className = 'wy-wheel-minis';
-    wrap.innerHTML = miniCardHtml('日级五行', '四项加权', en.pct, '日级五行能量：' + dayLabel) +
-      miniCardHtml('合参五行', a.name, mix, a.name + '合参五行：' + hourLabel);
+    wrap.innerHTML = miniCardHtml('运气五行', '四项加权', en.pct, '运气五行能量：' + dayLabel) +
+      miniCardHtml('子午合参五行', a.name, mix, a.name + '子午合参五行：' + hourLabel);
     host.insertBefore(wrap, svg);
   }
 

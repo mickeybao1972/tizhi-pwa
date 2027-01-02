@@ -524,3 +524,16 @@
  .wy-mini-val{font-size:9px;}
  .wy-mini-track{height:6px;}
 }
+
+/* 圆盘小仪表放大版（约1.5倍）与改名 */
+.wy-wheel-mini{width:auto;padding:7px 9px;border-radius:10px;}
+.wy-mini-head{font-size:11px;gap:0 4px;margin-bottom:3px;}
+.wy-mini-head b{font-size:14px;}
+.wy-mini-row{grid-template-columns:14px minmax(0,1fr) 24px;gap:4px;margin:2px 0;line-height:1.4;}
+.wy-mini-el{font-size:14px;}
+.wy-mini-track{height:7px;}
+.wy-mini-val{font-size:11px;}
+@media(min-width:1081px){
+ .wy-content .js-lq-svg{max-width:660px;}
+ .wy-wheel-mini{width:140px;}
+}
