@@ -165,25 +165,38 @@
     if (!m) return '';
     var pts = m.keyPoints || [], cards = '';
     var merCode = JL_ATLAS_MER[m.jing] || '';
+    var firstCode = pts.length ? (JL_ATLAS_POINT[pts[0].n] || '') : '';
+    var firstFoc = firstCode.replace(/\d+$/, '') || merCode;
     pts.forEach(function (p) {
       var fxClean = String(p.fx || '').replace(/[（(].*$/, '');
-      var code = JL_ATLAS_POINT[p.n] || '', foc = code.replace(/\d+$/, '') || merCode;
-      var pName = code ? '<a class="wy-jl-point-name wy-jl-point-link" href="acupoints/index.html?focus=' + foc + '&select=' + code + '&labels=1&zoom=1.6" target="_blank" rel="noopener" title="在经络图谱中查看' + p.n + '">' + p.n + ' ↗</a>' : '<b class="wy-jl-point-name">' + p.n + '</b>';
+      var code = JL_ATLAS_POINT[p.n] || '';
+      var pName = code ? '<button type="button" class="wy-jl-point-name wy-jl-point-link" onclick="wyJLPoint(\'' + code + '\')" title="在下方图谱中选中' + p.n + '">' + p.n + '</button>' : '<b class="wy-jl-point-name">' + p.n + '</b>';
       cards += '<div class="wy-jl-point">' + pName + '<p class="wy-jl-loc">' + p.loc + '</p><p class="wy-jl-fx">传统用于：' + fxClean + '</p></div>';
     });
     var allPts = (m.points || []).join('、');
+    var embedSrc = merCode ? 'acupoints/index.html?embed=1&focus=' + firstFoc + (firstCode ? '&select=' + firstCode : '') + '&labels=1&zoom=1.15' : '';
+    var embed = embedSrc ? '<div class="wy-jl-embed"><iframe id="wy-jl-frame" class="wy-jl-frame" src="' + embedSrc + '" title="经络腧穴图谱（示意定位）：' + m.jing + (pts[0] ? ' · ' + pts[0].n : '') + '"></iframe><div class="wy-jl-embedcap">可直接在图中拖拽平移、滚轮／双指缩放、点击穴位查看；点上方穴名也会切换图中选中的穴位。</div></div>' : '';
     var merHref = merCode ? 'acupoints/index.html?focus=' + merCode + '&labels=1&zoom=1.15' : '';
-    var mapLinks = (merHref ? '<a class="wy-jl-map" href="' + merHref + '" target="_blank" rel="noopener">在经络图谱中看本经（离线SVG）↗</a>' : '') +
+    var mapLinks = (merHref ? '<a class="wy-jl-map" href="' + merHref + '" target="_blank" rel="noopener">新窗口看大图 ↗</a>' : '') +
       '<a class="wy-jl-3d" href="https://elwyn921.github.io/Acu361/zh/" target="_blank" rel="noopener">Acu361 · 3D穴位图（外链）↗</a>';
     var atlasCredit = '图谱：liunian1888/jingluo-tupu（MIT，示意性坐标） · 3D：Acu361（Purdue University / Zenodo；数据 CC BY-SA 4.0）';
     return '<div class="wy-jl"><div class="wy-jl-head"><b>子午流注 · 当令经络与常用穴位</b><span>传统时辰配经参考</span></div>' +
       '<div class="wy-jl-now"><b>' + a.name + ' ' + a.range + '</b><span>' + m.jing + '</span><em>' + EL_ORGANS[a.el] + ' · ' + a.el + '当令</em></div>' +
-      '<p class="wy-jl-lead">按传统子午流注，这个时辰由<b>' + m.jing + '</b>当令。下列为原经络资料里的常用代表穴与定位，只作文化科普；点穴名可打开对应示意图。子午流注是后世针灸时辰配经理论，与五运六气不是同一套推算，本页并列展示，不把两者说成同一种东西。</p>' +
+      '<p class="wy-jl-lead">按传统子午流注，这个时辰由<b>' + m.jing + '</b>当令。下方已嵌入经络图谱，默认聚焦本经常用代表穴；点上面的穴名会切换图中该穴。子午流注是后世针灸时辰配经理论，与五运六气不是同一套推算，本页并列展示，不把两者说成同一种东西。</p>' +
+      embed +
       '<div class="wy-jl-links">' + mapLinks + '</div>' +
       '<div class="wy-jl-points">' + cards + '</div>' +
       '<details class="wy-jl-more"><summary>展开：循行路线 · 本经全部 ' + (m.points || []).length + ' 个穴名</summary><div class="wy-jl-route"><b>循行路线</b><p>' + (m.route || '') + '</p></div><div class="wy-jl-allpts"><b>本经穴名</b><p>' + allPts + '</p></div></details>' +
       '<div class="wy-jl-warn"><b>安全边界：</b>这里是传统时辰—经络对应与穴位资料的科普，不是针灸、艾灸、推拿的操作处方。图上穴位为示意性位置，不能作临床定位依据。取穴、手法、时长、频次与禁忌须由注册中医师／针灸师等专业人员辨证决定；孕期、儿童、皮肤破损或感染、感觉障碍、凝血异常、发热、心脏起搏器等情况先告知医生。不要自行针刺、放血或照表艾灸，不适请及时就医。</div><div class="wy-jl-credit">' + atlasCredit + '</div></div>';
   }
+
+  window.wyJLPoint = function (code) {
+    var fr = document.getElementById('wy-jl-frame');
+    if (!fr || !code) return;
+    var foc = code.replace(/\d+$/, '');
+    fr.src = 'acupoints/index.html?embed=1&focus=' + foc + '&select=' + code + '&labels=1&zoom=1.15';
+    fr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   function hoursHtml(en) {
     var shi = shiTables(), tiles = '';

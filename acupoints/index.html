@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(new URLSearchParams(location.search).get('embed'))document.documentElement.classList.add('embed')}catch(e){}</script>
 <title>经络腧穴图谱 · 学习示意版</title>
 <style>/* ============================================================================
  * app.css —— 经络腧穴图谱样式表
@@ -149,6 +150,19 @@ svg[data-focus="GV"] .pt[data-mer="GV"],svg[data-focus="CV"] .pt[data-mer="CV"]{
  #stagewrap{order:2;height:62vh;min-height:420px;max-height:720px;border-bottom:1px solid var(--line)}
  #panel{order:3;overflow:visible;border-left:0}
  #sresults{width:calc(100% - 28px)}
+}
+
+/* 内嵌模式（?embed=1）：隐藏重复左栏，让主图与穴位资料并排；窄屏上下堆叠 */
+html.embed,html.embed body{height:100%;overflow:hidden;background:#0d1420}
+html.embed #app{display:grid;grid-template-columns:minmax(0,1fr) 300px;height:100vh;min-height:0}
+html.embed #side{display:none}
+html.embed #stagewrap{order:initial;height:auto;min-height:0;max-height:none;border:0;border-right:1px solid var(--line)}
+html.embed #panel{order:initial;overflow:auto;border-left:0;padding:12px}
+html.embed #detail h2{font-size:20px}
+@media(max-width:700px){
+ html.embed #app{display:flex;flex-direction:column;height:auto}
+ html.embed #stagewrap{height:400px;min-height:360px;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+ html.embed #panel{order:3;overflow:visible;border-left:0;padding:12px}
 }
 </style>
 </head>
