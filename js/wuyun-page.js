@@ -152,6 +152,9 @@
     for (var i = 0; i < rem; i++) pct[order[i % 5]]++;
     return pct;
   }
+  var JL_ATLAS_MER = { '手太阴肺经': 'LU', '手阳明大肠经': 'LI', '足阳明胃经': 'ST', '足太阴脾经': 'SP', '手少阴心经': 'HT', '手太阳小肠经': 'SI', '足太阳膀胱经': 'BL', '足少阴肾经': 'KI', '手厥阴心包经': 'PC', '手少阳三焦经': 'TE', '足少阳胆经': 'GB', '足厥阴肝经': 'LR' };
+  var JL_ATLAS_POINT = { '太冲': 'LR3', '期门': 'LR14', '行间': 'LR2', '大敦': 'LR1', '章门': 'LR13', '曲泉': 'LR8', '风池': 'GB20', '阳陵泉': 'GB34', '环跳': 'GB30', '足临泣': 'GB41', '丘墟': 'GB40', '足窍阴': 'GB44', '悬钟(绝骨)': 'GB39', '神门': 'HT7', '少海': 'HT3', '通里': 'HT5', '阴郄': 'HT6', '少冲': 'HT9', '后溪': 'SI3', '听宫': 'SI19', '腕骨': 'SI4', '养老': 'SI6', '少泽': 'SI1', '内关': 'PC6', '劳宫': 'PC8', '中冲': 'PC9', '大陵': 'PC7', '间使': 'PC5', '外关': 'TE5', '支沟': 'TE6', '翳风': 'TE17', '阳池': 'TE4', '丝竹空': 'TE23', '三阴交': 'SP6', '阴陵泉': 'SP9', '血海': 'SP10', '公孙': 'SP4', '太白': 'SP3', '隐白': 'SP1', '足三里': 'ST36', '天枢': 'ST25', '丰隆': 'ST40', '内庭': 'ST44', '厉兑': 'ST45', '颊车': 'ST6', '尺泽': 'LU5', '列缺': 'LU7', '太渊': 'LU9', '鱼际': 'LU10', '少商': 'LU11', '合谷': 'LI4', '曲池': 'LI11', '迎香': 'LI20', '偏历': 'LI6', '阳溪': 'LI5', '商阳': 'LI1', '太溪': 'KI3', '涌泉': 'KI1', '照海': 'KI6', '复溜': 'KI7', '肾俞': 'BL23', '委中': 'BL40', '昆仑': 'BL60', '至阴': 'BL67', '睛明': 'BL1', '肺俞': 'BL13', '承山': 'BL57' };
+
   function meridianHtml(a) {
     var m = null;
     if (typeof JL_MERIDIANS !== 'undefined') {
@@ -161,17 +164,25 @@
     }
     if (!m) return '';
     var pts = m.keyPoints || [], cards = '';
+    var merCode = JL_ATLAS_MER[m.jing] || '';
     pts.forEach(function (p) {
       var fxClean = String(p.fx || '').replace(/[（(].*$/, '');
-      cards += '<div class="wy-jl-point"><b class="wy-jl-point-name">' + p.n + '</b><p class="wy-jl-loc">' + p.loc + '</p><p class="wy-jl-fx">传统用于：' + fxClean + '</p></div>';
+      var code = JL_ATLAS_POINT[p.n] || '', foc = code.replace(/\d+$/, '') || merCode;
+      var pName = code ? '<a class="wy-jl-point-name wy-jl-point-link" href="acupoints/index.html?focus=' + foc + '&select=' + code + '&labels=1&zoom=1.6" target="_blank" rel="noopener" title="在经络图谱中查看' + p.n + '">' + p.n + ' ↗</a>' : '<b class="wy-jl-point-name">' + p.n + '</b>';
+      cards += '<div class="wy-jl-point">' + pName + '<p class="wy-jl-loc">' + p.loc + '</p><p class="wy-jl-fx">传统用于：' + fxClean + '</p></div>';
     });
     var allPts = (m.points || []).join('、');
+    var merHref = merCode ? 'acupoints/index.html?focus=' + merCode + '&labels=1&zoom=1.15' : '';
+    var mapLinks = (merHref ? '<a class="wy-jl-map" href="' + merHref + '" target="_blank" rel="noopener">在经络图谱中看本经（离线SVG）↗</a>' : '') +
+      '<a class="wy-jl-3d" href="https://elwyn921.github.io/Acu361/zh/" target="_blank" rel="noopener">Acu361 · 3D穴位图（外链）↗</a>';
+    var atlasCredit = '图谱：liunian1888/jingluo-tupu（MIT，示意性坐标） · 3D：Acu361（Purdue University / Zenodo；数据 CC BY-SA 4.0）';
     return '<div class="wy-jl"><div class="wy-jl-head"><b>子午流注 · 当令经络与常用穴位</b><span>传统时辰配经参考</span></div>' +
       '<div class="wy-jl-now"><b>' + a.name + ' ' + a.range + '</b><span>' + m.jing + '</span><em>' + EL_ORGANS[a.el] + ' · ' + a.el + '当令</em></div>' +
-      '<p class="wy-jl-lead">按传统子午流注，这个时辰由<b>' + m.jing + '</b>当令。下列为原经络资料里的常用代表穴与定位，只作文化科普。子午流注是后世针灸时辰配经理论，与五运六气不是同一套推算，本页并列展示，不把两者说成同一种东西。</p>' +
+      '<p class="wy-jl-lead">按传统子午流注，这个时辰由<b>' + m.jing + '</b>当令。下列为原经络资料里的常用代表穴与定位，只作文化科普；点穴名可打开对应示意图。子午流注是后世针灸时辰配经理论，与五运六气不是同一套推算，本页并列展示，不把两者说成同一种东西。</p>' +
+      '<div class="wy-jl-links">' + mapLinks + '</div>' +
       '<div class="wy-jl-points">' + cards + '</div>' +
       '<details class="wy-jl-more"><summary>展开：循行路线 · 本经全部 ' + (m.points || []).length + ' 个穴名</summary><div class="wy-jl-route"><b>循行路线</b><p>' + (m.route || '') + '</p></div><div class="wy-jl-allpts"><b>本经穴名</b><p>' + allPts + '</p></div></details>' +
-      '<div class="wy-jl-warn"><b>安全边界：</b>这里是传统时辰—经络对应与穴位资料的科普，不是针灸、艾灸、推拿的操作处方。取穴、手法、时长、频次与禁忌须由注册中医师／针灸师等专业人员辨证决定；孕期、儿童、皮肤破损或感染、感觉障碍、凝血异常、发热、心脏起搏器等情况先告知医生。不要自行针刺、放血或照表艾灸，不适请及时就医。</div></div>';
+      '<div class="wy-jl-warn"><b>安全边界：</b>这里是传统时辰—经络对应与穴位资料的科普，不是针灸、艾灸、推拿的操作处方。图上穴位为示意性位置，不能作临床定位依据。取穴、手法、时长、频次与禁忌须由注册中医师／针灸师等专业人员辨证决定；孕期、儿童、皮肤破损或感染、感觉障碍、凝血异常、发热、心脏起搏器等情况先告知医生。不要自行针刺、放血或照表艾灸，不适请及时就医。</div><div class="wy-jl-credit">' + atlasCredit + '</div></div>';
   }
 
   function hoursHtml(en) {

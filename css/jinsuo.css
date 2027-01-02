@@ -643,3 +643,13 @@
 @media(max-width:700px){.wy-jl{padding:8px 9px;}.wy-jl-points{grid-template-columns:1fr;}}
 
 .wy-jl-points{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+
+/* 当令经络 · 看图链接 */
+.wy-jl-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0 2px;}
+.wy-jl-links a{display:inline-block;text-decoration:none;font-size:11px;line-height:1.6;padding:4px 9px;border-radius:7px;transition:background .15s,transform .15s;}
+.wy-jl-map{color:#45613F;background:rgba(117,145,97,.14);border:1px solid rgba(94,120,75,.36);}
+.wy-jl-3d{color:#765126;background:rgba(196,151,82,.13);border:1px solid rgba(166,127,68,.38);}
+.wy-jl-links a:hover{filter:brightness(1.04);transform:translateY(-1px);}
+.wy-jl-point-name a,p.wy-jl-point-name a{text-decoration:none;color:#6A4F2F;border-bottom:1px dashed rgba(132,103,66,.55);}
+.wy-jl-point-link:hover{color:#315C43!important;border-bottom-color:#315C43!important;}
+.wy-jl-credit{font-size:9.5px;color:#9A8871;line-height:1.6;margin-top:4px;}

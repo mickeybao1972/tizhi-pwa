@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 Klina
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+数据声明 / Data Notice
+
+- 穴位文本主体取自公开针灸数据集 iaees.org/acudata（CC 类开放数据），缺失部分按
+  全国统编《针灸学》教材口径补撰；经脉循行与病候描述引自同一公开来源及奇经八脉页。
+- 人体轮廓、穴位坐标、配色与交互为作者原创绘制，仅供学习参考，不作医疗依据。
+- Acupuncture point text is adapted from the public iaees.org/acudata dataset;
+  missing entries were authored against standard TCM textbooks. The body outline,
+  point coordinates, colors and interactions are original artwork for educational
+  reference only and are not medical advice.
