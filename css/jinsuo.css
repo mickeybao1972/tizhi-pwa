@@ -780,6 +780,8 @@ body.hi-modal-open{overflow:hidden !important;}
 .wy-comp-summary b{color:#3F5634;}
 .wy-comp-missing{margin-top:5px;padding:4px 8px;border-radius:6px;background:#fff1da;border:1px solid #e8ce9f;color:#855B23;font-size:10.5px;line-height:1.7;}
 .wy-comp-missing b{color:#704716;}
+.wy-comp-dynamic-note{margin-top:6px;padding:5px 8px;border-left:3px solid #B7864E;border-radius:4px;background:#fff4e2;font-size:10px;line-height:1.75;color:#75552E;}
+.wy-comp-dynamic-note b{color:#64441D;}
 .wy-comp-note{font-size:9.5px;line-height:1.7;color:#8B947D;margin-top:6px;}
 .wy-comp-note b{color:#6F7B61;font-weight:700;}
 .wy-comp-empty{font-size:11px;line-height:1.7;color:#8A7B63;border:1px dashed #d8c8a7;border-radius:7px;padding:6px 9px;background:rgba(255,253,247,.6);}
@@ -793,6 +795,7 @@ body.hi-modal-open{overflow:hidden !important;}
  .wy-comp-track{height:8px !important;}
  .wy-comp-val{font-size:12px;}
  .wy-comp-summary{font-size:10.5px;}
+ .wy-comp-dynamic-note{font-size:9.5px;line-height:1.7;padding:5px 7px;}
  .wy-comp-chip{font-size:9.5px;padding:1px 6px;}
  .wy-comp-note{font-size:9px;}
  .wy-comp-state{font-size:9.5px;}
