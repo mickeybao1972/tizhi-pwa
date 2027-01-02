@@ -252,6 +252,72 @@
     return { values: vals, raw: raw, name: prof.name };
   }
 
+  // 四源五行综合参考：权重由用户设定（住宅15% / 子午15% / 运气35% / 命理35%）
+  var WY_COMPOSITE_WEIGHTS = [
+    { key: 'house', label: '住宅', weight: 15 },
+    { key: 'ziwu', label: '子午', weight: 15 },
+    { key: 'yunqi', label: '运气', weight: 35 },
+    { key: 'bazi', label: '命理', weight: 35 }
+  ];
+
+  function miniShares(raw) {
+    if (!raw) return null;
+    var vals = [];
+    for (var i = 0; i < ELEMENTS.length; i++) {
+      var x = Array.isArray(raw) ? parseFloat(raw[i]) : parseFloat(raw[ELEMENTS[i]]);
+      vals.push(isFinite(x) && x > 0 ? x : 0);
+    }
+    var total = vals.reduce(function (a, b) { return a + b; }, 0);
+    if (!(total > 0)) return null;
+    return vals.map(function (v) { return v * 100 / total; });
+  }
+
+  function wheelComposite(rawParts) {
+    rawParts = rawParts || {};
+    var acc = [0, 0, 0, 0, 0], used = 0, missing = [];
+    WY_COMPOSITE_WEIGHTS.forEach(function (c) {
+      var sh = miniShares(rawParts[c.key]);
+      if (!sh) { missing.push(c.label); return; }
+      used += c.weight;
+      for (var i = 0; i < ELEMENTS.length; i++) acc[i] += sh[i] * c.weight;
+    });
+    if (!(used > 0)) return null;
+    var exact = acc.map(function (v) { return v / used; });
+    var raw = {};
+    ELEMENTS.forEach(function (el, i) { raw[el] = exact[i]; });
+    var rounded = normMiniWuxing(raw);
+    if (!rounded) return null;
+    return { values: rounded, exact: exact, missing: missing, usedWeight: used, complete: missing.length === 0 };
+  }
+
+  function compositeHtml(c) {
+    var chips = WY_COMPOSITE_WEIGHTS.map(function (w) {
+      var miss = c && c.missing.indexOf(w.label) >= 0;
+      return '<span class="wy-comp-chip' + (miss ? ' is-missing' : '') + '">' + w.label + ' <b>' + w.weight + '%</b>' + (miss ? ' · 未计' : '') + '</span>';
+    }).join('');
+    if (!c) {
+      return '<div class="wy-composite" data-complete="0" data-used-weight="0"><div class="wy-comp-head"><div class="wy-comp-title"><b>综合五行参考</b><span>四源加权汇总</span></div><em class="wy-comp-state is-partial">暂不可算</em></div><div class="wy-comp-chips">' + chips + '</div><div class="wy-comp-empty">还没有足够的量化数据。请先完成住宅盘与命理排盘，再回到本页查看综合参考。</div><div class="wy-comp-note">方法：四源各自先归一成五项占比，再按上述权重加权；不是实测能量，也不是健康、命运或决策结论。</div></div>';
+    }
+    var rows = '', max = -Infinity, min = Infinity;
+    ELEMENTS.forEach(function (el, i) {
+      var v = c.values[i];
+      if (v > max) max = v;
+      if (v < min) min = v;
+      rows += '<div class="wy-comp-row" title="' + el + '：综合加权参考 ' + v + '"><span class="wy-mini-el wy-comp-el el-' + EL_CLASS[el] + '">' + el + '</span><div class="wy-mini-track wy-comp-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + v + '%"></i></div><b class="wy-comp-val">' + v + '</b></div>';
+    });
+    var hi = [], lo = [];
+    ELEMENTS.forEach(function (el, i) { if (c.values[i] === max) hi.push(el); if (c.values[i] === min) lo.push(el); });
+    var state = c.complete ? '四项完整' : '部分参考 · 缺 ' + c.missing.length + ' 项';
+    var missingNote = c.complete ? '' : '<div class="wy-comp-missing"><b>当前未计入：</b>' + c.missing.join('、') + '。已计入权重 ' + c.usedWeight + '%，并按已计入部分重新归一为100；这只是部分参考，不能当作完整四项综合。</div>';
+    return '<div class="wy-composite" data-complete="' + (c.complete ? '1' : '0') + '" data-used-weight="' + c.usedWeight + '" data-values="' + c.values.join(',') + '">' +
+      '<div class="wy-comp-head"><div class="wy-comp-title"><b>综合五行参考</b><span>四源加权 · 合计100 · 传统示意</span></div><em class="wy-comp-state ' + (c.complete ? 'is-full' : 'is-partial') + '">' + state + '</em></div>' +
+      '<div class="wy-comp-chips">' + chips + '</div>' +
+      '<div class="wy-comp-bars" role="img" aria-label="综合五行参考：' + ELEMENTS.map(function (el, i) { return el + c.values[i]; }).join('、') + '">' + rows + '</div>' +
+      '<div class="wy-comp-summary"><b>综合后相对：</b>较高 ' + hi.join('、') + '（' + max + '）；较低 ' + lo.join('、') + '（' + min + '）。这只是加权后的相对占比，不是“缺什么补什么”的处方。</div>' +
+      missingNote +
+      '<div class="wy-comp-note">算法：四源各自先归一为五项占比，再按 <b>住宅15% · 子午15% · 运气35% · 命理35%</b> 加权平均，合计取整为100。住宅小卡原显示“合局率”（不是总和100），这里只按其五项合计换算成占比；未齐时只把已填来源按权重重新归一。五运六气、子午、住宅金锁与八字原局是四套不同的传统模型，本指标是自定义的加权汇总，不是实测能量，不作健康、命运或投资结论。</div></div>';
+  }
+
   function renderWheelMinis(w, step) {
     var host = box.querySelector('.js-wuyun');
     if (!host) return;
@@ -278,6 +344,13 @@
       miniCardHtml('住宅五行', hd && hd.judged ? '合局率' : '未填盘', hvals, '住宅五行（住宅合局率）：' + hLabel) +
       miniCardHtml('命理五行', bz ? '八字原局' : '未排盘', bvals, '命理五行（八字原局归一化）：' + bLabel);
     host.insertBefore(wrap, svg);
+    var oldComp = box.querySelector('.wy-composite');
+    if (oldComp) oldComp.parentNode.removeChild(oldComp);
+    var comp = wheelComposite({ yunqi: en.pct, ziwu: mix, house: hd && hd.judged ? hvals : null, bazi: bz ? bvals : null });
+    var compEl = document.createElement('div');
+    compEl.className = 'wy-composite-host';
+    compEl.innerHTML = compositeHtml(comp);
+    host.parentNode.insertBefore(compEl, host.nextSibling);
   }
 
   function contextFor(year, date) {
