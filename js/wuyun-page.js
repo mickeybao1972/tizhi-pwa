@@ -228,7 +228,7 @@
     wrap.className = 'wy-wheel-minis';
     wrap.innerHTML = miniCardHtml('运气五行量化', '四项', en.pct, '运气五行量化：' + dayLabel) +
       miniCardHtml('子午合参五行', a.name, mix, a.name + '子午合参五行：' + hourLabel) +
-      miniCardHtml('金锁五行', hd && hd.judged ? '合局率' : '未填盘', hvals, '金锁五行（住宅合局率）：' + hLabel) +
+      miniCardHtml('住宅五行', hd && hd.judged ? '合局率' : '未填盘', hvals, '住宅五行（住宅合局率）：' + hLabel) +
       miniCardHtml('命理五行', bz ? '原局' : '未排盘', bvals, '命理五行（原局归一化）：' + bLabel);
     host.insertBefore(wrap, svg);
   }

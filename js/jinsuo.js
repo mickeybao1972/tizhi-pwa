@@ -237,10 +237,10 @@
       var c = d.stats[el], den = c.m + c.b, pct = den ? Math.round(c.m * 100 / den) : null;
       rows += '<div class="wy-en-row" title="' + el + '：合局 ' + c.m + ' · 破局 ' + c.b + ' · 平 ' + c.f + '"><span class="wy-en-el el-' + ({木:'mu',火:'huo',土:'tu',金:'jin',水:'shui'})[el] + '">' + el + '<small>' + ({木:'肝、胆',火:'心、小肠',土:'脾、胃',金:'肺、大肠',水:'肾、膀胱'})[el] + '</small></span><div class="wy-en-track"><i class="el-' + ({木:'mu',火:'huo',土:'tu',金:'jin',水:'shui'})[el] + '" style="width:' + (pct === null ? 0 : pct) + '%"></i></div><b class="wy-en-value">' + (pct === null ? '—' : pct) + '</b></div>';
     });
-    host.innerHTML = '<div class="js-wxcard"><div class="js-wxhead"><b>金锁五行能量量化</b><span>24山合局率 · 0–100</span></div>' + rows +
+    host.innerHTML = '<div class="js-wxcard"><div class="js-wxhead"><b>住宅五行能量量化</b><span>24山合局率 · 0–100</span></div>' + rows +
       (d.judged ? '' : '<p class="js-wxempty">当前档案还没有已判砂水，下面点山位设置砂 / 水 / 平，五行会同步更新。</p>') +
       '<div class="js-wxmeta">当前档案：' + esc(pname) + ' · ' + esc(d.house) + ' · 已判 ' + d.judged + ' / 24 山 · 合局 ' + d.match + ' · 破局 ' + d.brk + ' · 平 ' + d.flat + '</div>' +
-      '<div class="js-wxnote">各五行宫位的合局率 = 合局山数 ÷（合局＋破局）×100；平／未填不计。与运气页左下角“金锁五行”同源，只作传统环境象意，不是实测能量。</div>' +
+      '<div class="js-wxnote">各五行宫位的合局率 = 合局山数 ÷（合局＋破局）×100；平／未填不计。与运气页左下角“住宅五行”同源，只作传统环境象意，不是实测能量。</div>' +
       '<button type="button" class="js-wxarch" onclick="openPersonPicker()">切换／新建档案 →</button></div>';
   }
 
