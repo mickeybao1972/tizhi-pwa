@@ -563,3 +563,21 @@
 .wy-sanyao-verdict.ke{color:#965039;background:rgba(201,133,91,.1);}
 .wy-sanyao-note{font-size:9.5px;color:#9A8871;line-height:1.6;margin-top:4px;}
 @media(max-width:700px){.wy-sanyao-fields{gap:5px 8px;}.wy-sanyao-fields select{max-width:133px;}}
+
+/* 金锁页五行能量量化图（与运气页左下角同源） */
+.js-wuxing{margin:8px 0 10px;}
+.js-wxcard{border:1px solid rgba(111,125,95,.36);border-left:4px solid #8B9C7D;border-radius:11px;background:rgba(245,250,238,.72);padding:8px 10px;}
+.js-wxhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-bottom:3px;}
+.js-wxhead b{font-size:12px;color:#556647;letter-spacing:1px;}
+.js-wxhead span{font-size:9.5px;color:#84917A;}
+.js-wxempty{font-size:11px;line-height:1.7;color:#7D6D59;margin:4px 0!important;}
+.js-wxmeta{font-size:10px;color:#7D8A72;margin-top:4px;line-height:1.5;}
+.js-wxnote{font-size:9.5px;color:#88927D;line-height:1.6;margin-top:3px;}
+.js-wxarch{font:inherit;font-size:10.5px;color:#5A6D4D;background:rgba(255,255,255,.55);border:1px solid rgba(111,125,95,.35);border-radius:6px;padding:3px 9px;cursor:pointer;margin-top:5px;}
+@media(max-width:700px){.js-wxcard{padding:7px 8px;}.js-wxhead b{font-size:11px;}}
+
+/* 圆盘四角小仪表：左上运气、右上合参、左下金锁、右下命理 */
+.wy-wheel-minis{display:grid;grid-template-columns:140px 140px;justify-content:space-between;align-content:space-between;top:68px;height:684px;left:8px;right:8px;pointer-events:none;z-index:2;}
+@media(max-width:1080px){
+ .wy-wheel-minis{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;height:auto;align-content:start;max-width:760px;margin:8px auto 4px;pointer-events:auto;}
+}

@@ -149,18 +149,107 @@
     var h = ''; for (var y = min; y <= max; y++) { var gz = yearGZ(y); h += '<option value="' + y + '">' + y + ' ' + gz.text + '</option>'; }
     sel.innerHTML = h; if (state.year < min || state.year > max) state.year = new Date().getFullYear(); sel.value = String(state.year);
   }
-  function loadState() {
+  var JINSUO_MIGRATED_KEY = 'jinsuo_person_migrated_v1';
+  var JINSUO_WX = ['木', '火', '土', '金', '水'];
+  var JINSUO_GUA_EL = { 1: '水', 2: '土', 3: '木', 4: '木', 6: '金', 7: '金', 8: '土', 9: '火' };
+
+  function currentPerson() {
+    try { return window.ARCH && typeof window.ARCH.current === 'function' ? window.ARCH.current() : null; } catch (e) { return null; }
+  }
+
+  function resetFormState() {
+    state.house = '阳宅'; state.brush = 'sand'; state.year = new Date().getFullYear();
+    PALACES.forEach(function (p) { p.mountains.forEach(function (m) { state.picks[m] = 'flat'; }); });
+  }
+
+  function applySavedState(o) {
+    if (!o || !o.picks) return;
+    if (o.house === '阴宅' || o.house === '阳宅') state.house = o.house;
+    if (o.brush === 'sand' || o.brush === 'water' || o.brush === 'flat') state.brush = o.brush;
+    if (typeof o.year === 'number' && o.year >= 1900 && o.year <= 2100) state.year = o.year;
+    PALACES.forEach(function (p) { p.mountains.forEach(function (m) { var v = o.picks[m]; state.picks[m] = (v === 'sand' || v === 'water' || v === 'flat') ? v : 'flat'; }); });
+  }
+
+  function readLegacyJinsuo() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  function migrateLegacyJinsuo() {
     try {
-      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (o && o.picks) {
-        if (o.house === '阴宅' || o.house === '阳宅') state.house = o.house;
-        if (o.brush === 'sand' || o.brush === 'water' || o.brush === 'flat') state.brush = o.brush;
-        if (typeof o.year === 'number' && o.year >= 1900 && o.year <= 2100) state.year = o.year;
-        PALACES.forEach(function (p) { p.mountains.forEach(function (m) { var v = o.picks[m]; if (v === 'sand' || v === 'water' || v === 'flat') state.picks[m] = v; }); });
+      if (localStorage.getItem(JINSUO_MIGRATED_KEY) === '1') return;
+      var p = currentPerson(); if (!p) return;
+      var legacy = readLegacyJinsuo();
+      if (legacy && !p.jinsuo) {
+        var hasMark = false;
+        PALACES.forEach(function (pl) { pl.mountains.forEach(function (m) { if (legacy.picks && (legacy.picks[m] === 'sand' || legacy.picks[m] === 'water')) hasMark = true; }); });
+        if (hasMark) {
+          p.jinsuo = JSON.parse(JSON.stringify(legacy));
+          p.jinsuo.migrated_at = new Date().toISOString();
+          try { window.ARCH.save(p); } catch (e) {}
+        }
       }
+      localStorage.setItem(JINSUO_MIGRATED_KEY, '1');
     } catch (e) {}
   }
-  function saveState() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function loadState() {
+    resetFormState();
+    var p = currentPerson();
+    if (p) migrateLegacyJinsuo();
+    p = currentPerson();
+    var src = p ? p.jinsuo : readLegacyJinsuo();
+    if (src) applySavedState(src);
+  }
+
+  function saveState() {
+    var p = currentPerson();
+    if (p) {
+      var rec = { house: state.house, brush: state.brush, year: state.year, picks: {} };
+      PALACES.forEach(function (pl) { pl.mountains.forEach(function (m) { rec.picks[m] = state.picks[m] || 'flat'; }); });
+      rec.updated_at = new Date().toISOString();
+      rec.created_at = (p.jinsuo && p.jinsuo.created_at) || rec.updated_at;
+      if (p.jinsuo && p.jinsuo.migrated_at) rec.migrated_at = p.jinsuo.migrated_at;
+      p.jinsuo = rec;
+      try { window.ARCH.save(p); } catch (e) {}
+    } else {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+  }
+
+  function elementEnergyData() {
+    var stats = {};
+    JINSUO_WX.forEach(function (el) { stats[el] = { m: 0, b: 0, f: 0 }; });
+    var res = evaluate();
+    res.per.forEach(function (it) {
+      var el = JINSUO_GUA_EL[it.p.num]; if (!el || !stats[el]) return;
+      stats[el].m += it.c.match; stats[el].b += it.c.break; stats[el].f += it.c.flat;
+    });
+    var judged = 0, match = 0, brk = 0, flat = 0;
+    JINSUO_WX.forEach(function (el) { var c = stats[el]; judged += c.m + c.b; match += c.m; brk += c.b; flat += c.f; });
+    return { house: state.house, stats: stats, judged: judged, match: match, brk: brk, flat: flat, count: PALACES.length, values: JINSUO_WX.map(function (el) { var c = stats[el], den = c.m + c.b; return den ? Math.round(c.m * 100 / den) : null; }) };
+  }
+
+  function renderJinsuoWuXing() {
+    var host = $('js-wuxing'); if (!host) return;
+    var d = elementEnergyData(), p = currentPerson(), pname = p && p.name ? p.name : '未建档';
+    var rows = '';
+    JINSUO_WX.forEach(function (el) {
+      var c = d.stats[el], den = c.m + c.b, pct = den ? Math.round(c.m * 100 / den) : null;
+      rows += '<div class="wy-en-row" title="' + el + '：合局 ' + c.m + ' · 破局 ' + c.b + ' · 平 ' + c.f + '"><span class="wy-en-el el-' + ({木:'mu',火:'huo',土:'tu',金:'jin',水:'shui'})[el] + '">' + el + '<small>' + ({木:'肝、胆',火:'心、小肠',土:'脾、胃',金:'肺、大肠',水:'肾、膀胱'})[el] + '</small></span><div class="wy-en-track"><i class="el-' + ({木:'mu',火:'huo',土:'tu',金:'jin',水:'shui'})[el] + '" style="width:' + (pct === null ? 0 : pct) + '%"></i></div><b class="wy-en-value">' + (pct === null ? '—' : pct) + '</b></div>';
+    });
+    host.innerHTML = '<div class="js-wxcard"><div class="js-wxhead"><b>金锁五行能量量化</b><span>24山合局率 · 0–100</span></div>' + rows +
+      (d.judged ? '' : '<p class="js-wxempty">当前档案还没有已判砂水，下面点山位设置砂 / 水 / 平，五行会同步更新。</p>') +
+      '<div class="js-wxmeta">当前档案：' + esc(pname) + ' · ' + esc(d.house) + ' · 已判 ' + d.judged + ' / 24 山 · 合局 ' + d.match + ' · 破局 ' + d.brk + ' · 平 ' + d.flat + '</div>' +
+      '<div class="js-wxnote">各五行宫位的合局率 = 合局山数 ÷（合局＋破局）×100；平／未填不计。与运气页左下角“金锁五行”同源，只作传统环境象意，不是实测能量。</div>' +
+      '<button type="button" class="js-wxarch" onclick="openPersonPicker()">切换／新建档案 →</button></div>';
+  }
+
+  window.jsReloadCurrentPerson = function () { loadState(); hideResult(); renderForm(); };
+  window.addEventListener('arch:current-changed', function () {
+    loadState();
+    var pg = $('p-jinsuo');
+    if (pg && pg.classList.contains('active')) { hideResult(); renderForm(); }
+  });
 
   function polar(r, deg) { var a = (deg - 90) * Math.PI / 180; return [360 + r * Math.cos(a), 360 + r * Math.sin(a)]; }
   function sectorPath(ri, ro, a0, a1) {
@@ -205,6 +294,7 @@
   }
   function renderForm() {
     loadHouseUI(); populateYears(); updateWuyunMini();
+    renderJinsuoWuXing();
     updateBrushUI();
     renderDial();
     renderBoard();
@@ -228,7 +318,7 @@
     state.picks[m] = nextState(state.picks[m] || 'flat');
     saveState(); hideResult(); renderForm();
   };
-  window.jsSetHouse = function (v) { state.house = v === '阴宅' ? '阴宅' : '阳宅'; saveState(); hideResult(); };
+  window.jsSetHouse = function (v) { state.house = v === '阴宅' ? '阴宅' : '阳宅'; saveState(); hideResult(); renderForm(); };
   window.jsSetMountain = function (m, v) {
     if (!('sand' === v || 'water' === v || 'flat' === v)) return;
     state.picks[m] = v; saveState(); hideResult(); renderForm();
@@ -385,10 +475,12 @@
   }
   window.Wuyun = { info: wuyunInfo, wheel: wuyunWheel, block: wuyunBlock, yearGZ: yearGZ, luckYearOfDate: luckYearOfDate, moments: jieqiMoments, dateMap: jieqiDateMap, terms: JIEQI, periods: QI_PERIODS, steps: QI_STEPS, organs: QI_ORGANS, yunOrgan: YUN_ORGAN };
   window.JINSUO_PALACES = PALACES;
+  window.JinsuoWuXing = { data: elementEnergyData };
 
   function init() {
     if (!$('p-jinsuo')) return;
     loadState(); populateYears(); renderForm();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  // p-jinsuo 在本脚本前的 DOM 中已存在：立即载入，让后加载的运气页能拿到已迁移/已归档的住宅数据
+  if ($('p-jinsuo')) init(); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 })();

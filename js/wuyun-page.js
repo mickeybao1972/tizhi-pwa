@@ -172,9 +172,37 @@
   function miniCardHtml(title, sub, vals, aria) {
     var rows = '';
     ELEMENTS.forEach(function (el, i) {
-      rows += '<div class="wy-mini-row" title="' + el + '：' + EL_ORGANS[el] + ' · ' + vals[i] + '"><span class="wy-mini-el el-' + EL_CLASS[el] + '">' + el + '</span><div class="wy-mini-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + vals[i] + '%"></i></div><b class="wy-mini-val">' + vals[i] + '</b></div>';
+      var v = vals[i], missing = (v === null || v === undefined), shown = missing ? '—' : v;
+      rows += '<div class="wy-mini-row" title="' + el + '：' + EL_ORGANS[el] + ' · ' + (missing ? '暂无数据' : shown) + '"><span class="wy-mini-el el-' + EL_CLASS[el] + '">' + el + '</span><div class="wy-mini-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + (missing ? 0 : v) + '%"></i></div><b class="wy-mini-val">' + shown + '</b></div>';
     });
     return '<div class="wy-wheel-mini" role="img" aria-label="' + aria + '"><div class="wy-mini-head"><b>' + title + '</b><span>' + sub + '</span></div>' + rows + '</div>';
+  }
+
+  function normMiniWuxing(raw) {
+    var total = 0;
+    ELEMENTS.forEach(function (el) { total += (+raw[el] || 0); });
+    if (!(total > 0)) return null;
+    var exact = ELEMENTS.map(function (el) { return raw[el] * 100 / total; });
+    var out = exact.map(Math.floor), rem = 100 - out.reduce(function (a, b) { return a + b; }, 0);
+    var order = exact.map(function (v, i) { return { i: i, f: v - out[i] }; }).sort(function (a, b) { return b.f - a.f; });
+    for (var j = 0; j < rem; j++) out[order[j % 5].i]++;
+    return out;
+  }
+
+  function readBaziWuxing() {
+    var prof = archiveCurrent(), b = prof && prof.bazi;
+    if (!b) return null;
+    var r = b.result || {}, pillars = r.pillars || null;
+    if ((!pillars || pillars.length < 4) && typeof b.eightchar === 'string') {
+      var parts = b.eightchar.split(/[，,、\s]+/).filter(Boolean);
+      if (parts.length >= 4) pillars = parts.slice(0, 4).map(function (x) { return [x.charAt(0), x.charAt(1)]; });
+    }
+    if (!pillars || pillars.length < 4 || typeof calculateWuXingForPillars !== 'function') return null;
+    var raw;
+    try { raw = calculateWuXingForPillars(pillars); } catch (e) { return null; }
+    var vals = normMiniWuxing(raw);
+    if (!vals) return null;
+    return { values: vals, raw: raw, name: prof.name };
   }
 
   function renderWheelMinis(w, step) {
@@ -189,10 +217,19 @@
     var mix = hourlyMix(en.pct, a.el);
     var dayLabel = ELEMENTS.map(function (el, i) { return el + ' ' + en.pct[i]; }).join(' · ');
     var hourLabel = ELEMENTS.map(function (el, i) { return el + ' ' + mix[i]; }).join(' · ');
+    var hd = null;
+    if (window.JinsuoWuXing && typeof window.JinsuoWuXing.data === 'function') { try { hd = window.JinsuoWuXing.data(); } catch (e) {} }
+    var hvals = hd ? hd.values : [null, null, null, null, null];
+    var hLabel = ELEMENTS.map(function (el, i) { return el + ' ' + (hvals[i] === null ? '未判' : hvals[i]); }).join(' · ');
+    var bz = readBaziWuxing();
+    var bvals = bz ? bz.values : [null, null, null, null, null];
+    var bLabel = ELEMENTS.map(function (el, i) { return el + ' ' + (bvals[i] === null ? '未排盘' : bvals[i]); }).join(' · ');
     var wrap = document.createElement('div');
     wrap.className = 'wy-wheel-minis';
     wrap.innerHTML = miniCardHtml('运气五行量化', '四项', en.pct, '运气五行量化：' + dayLabel) +
-      miniCardHtml('子午合参五行', a.name, mix, a.name + '子午合参五行：' + hourLabel);
+      miniCardHtml('子午合参五行', a.name, mix, a.name + '子午合参五行：' + hourLabel) +
+      miniCardHtml('金锁五行', hd && hd.judged ? '合局率' : '未填盘', hvals, '金锁五行（住宅合局率）：' + hLabel) +
+      miniCardHtml('命理五行', bz ? '原局' : '未排盘', bvals, '命理五行（原局归一化）：' + bLabel);
     host.insertBefore(wrap, svg);
   }
 
@@ -262,41 +299,29 @@
 
   var GUA_ELEMENT = { 1: '水', 2: '土', 3: '木', 4: '木', 6: '金', 7: '金', 8: '土', 9: '火' };
 
+  function archiveCurrent() {
+    try { return window.ARCH && typeof window.ARCH.current === 'function' ? window.ARCH.current() : null; } catch (e) { return null; }
+  }
+
   function readHouseData() {
-    var picks = {}, house = '阳宅';
-    try {
-      var stored = JSON.parse(localStorage.getItem('jinsuo_inputs_v1') || 'null');
-      if (stored) {
-        if (stored.house === '阴宅' || stored.house === '阳宅') house = stored.house;
-        if (stored.picks && typeof stored.picks === 'object') picks = stored.picks;
-      }
-    } catch (e) {}
+    if (window.JinsuoWuXing && typeof window.JinsuoWuXing.data === 'function') {
+      try { var d = window.JinsuoWuXing.data(); if (d && d.stats) return d; } catch (e) {}
+    }
     var stats = {};
     ELEMENTS.forEach(function (el) { stats[el] = { m: 0, b: 0, f: 0 }; });
-    var palaces = window.JINSUO_PALACES || [];
-    palaces.forEach(function (p) {
-      var el = GUA_ELEMENT[p.num]; if (!el || !stats[el]) return;
-      p.mountains.forEach(function (m) {
-        var v = picks[m];
-        if (v === 'sand' || v === 'water') { if (v === p.pref) stats[el].m++; else stats[el].b++; }
-        else stats[el].f++;
-      });
-    });
-    var judged = 0, match = 0, brk = 0, flat = 0;
-    ELEMENTS.forEach(function (el) { var c = stats[el]; judged += c.m + c.b; match += c.m; brk += c.b; flat += c.f; });
-    return { house: house, stats: stats, judged: judged, match: match, brk: brk, flat: flat, count: palaces.length };
+    return { house: '阳宅', stats: stats, judged: 0, match: 0, brk: 0, flat: 0, count: 24, values: [null, null, null, null, null] };
   }
 
   function houseHtml() {
-    var h = readHouseData(), bars = '';
+    var h = readHouseData(), bars = '', who = (archiveCurrent() || {}).name || '未建档';
     ELEMENTS.forEach(function (el) {
       var c = h.stats[el], den = c.m + c.b, pct = den ? Math.round(c.m * 100 / den) : null;
       bars += '<div class="wy-en-row" title="' + el + ' ' + EL_ORGANS[el] + '：合局 ' + c.m + ' · 破局 ' + c.b + ' · 平/未判 ' + c.f + '"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '<small>' + EL_ORGANS[el] + '</small></span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + (pct === null ? 0 : pct) + '%"></i></div><b class="wy-en-value">' + (pct === null ? '—' : pct) + '</b></div>';
     });
     var empty = h.judged === 0 ? '<p class="wy-house-empty">还没有住宅环境记录。请到金锁页把八方的砂、水、平填好保存，再回来查看地利五行。</p>' : '';
-    return '<div class="wy-house"><div class="wy-house-head"><b>地利 · 住宅环境五行</b><span>来自金锁 · 24山合局率</span></div>' + bars + empty +
-      '<div class="wy-house-meta">' + h.house + ' · 已判 ' + h.judged + ' / 24 山 · 合局 ' + h.match + ' · 破局 ' + h.brk + ' · 平/未判 ' + h.flat + '</div>' +
-      '<div class="wy-house-note">地利五行 = 各五行对应宫位的合局山数 ÷（合局＋破局）×100；平／未填不计。读取金锁页本机存档，只代表传统环境象意，不是实测能量或房屋安全鉴定。</div>' +
+    return '<div class="wy-house"><div class="wy-house-head"><b>地利 · 住宅环境五行</b><span>来自金锁 · 当前档案</span></div>' + bars + empty +
+      '<div class="wy-house-meta">' + who + ' · ' + h.house + ' · 已判 ' + h.judged + ' / 24 山 · 合局 ' + h.match + ' · 破局 ' + h.brk + ' · 平/未判 ' + h.flat + '</div>' +
+      '<div class="wy-house-note">地利五行 = 各五行对应宫位的合局山数 ÷（合局＋破局）×100；平／未填不计。读取当前档案的金锁记录（与金锁页同源），只代表传统环境象意，不是实测能量或房屋安全鉴定。</div>' +
       '<button type="button" class="wy-house-link" onclick="showModule(\'jinsuo\')">去金锁查看／修改住宅数据 →</button></div>';
   }
 
@@ -306,8 +331,18 @@
   var SANYAO_GUA = ['坎', '艮', '震', '巽', '离', '坤', '兑', '乾'];
 
   function readSanyao() {
-    var o = {};
-    try { o = JSON.parse(localStorage.getItem(SANYAO_KEY) || 'null') || {}; } catch (e) {}
+    var prof = archiveCurrent(), o = null;
+    if (prof) {
+      if (prof.sanyao && typeof prof.sanyao === 'object') o = prof.sanyao;
+      else if (localStorage.getItem('wuyun_sanyao_migrated_v1') !== '1') {
+        try { o = JSON.parse(localStorage.getItem(SANYAO_KEY) || 'null'); } catch (e) {}
+        if (o) { prof.sanyao = o; try { window.ARCH.save(prof); } catch (e) {} }
+        try { localStorage.setItem('wuyun_sanyao_migrated_v1', '1'); } catch (e) {}
+      }
+    } else {
+      try { o = JSON.parse(localStorage.getItem(SANYAO_KEY) || 'null'); } catch (e) {}
+    }
+    o = o || {};
     return { door: o.door && SANYAO_EL[o.door] ? o.door : '', master: o.master && SANYAO_EL[o.master] ? o.master : '', kitchen: o.kitchen && SANYAO_EL[o.kitchen] ? o.kitchen : '' };
   }
 
@@ -454,7 +489,9 @@
   window.wySetSanyao = function (key, val) {
     if (key !== 'door' && key !== 'master' && key !== 'kitchen') return;
     var o = readSanyao(); o[key] = SANYAO_EL[val] ? val : '';
-    try { localStorage.setItem(SANYAO_KEY, JSON.stringify(o)); } catch (e) {}
+    var prof = archiveCurrent();
+    if (prof) { prof.sanyao = o; try { window.ARCH.save(prof); } catch (e) {} }
+    else { try { localStorage.setItem(SANYAO_KEY, JSON.stringify(o)); } catch (e) {} }
     var d = parseDate(dateEl.value), y = +sel.value;
     var ctx = contextFor(y, d); if (ctx) renderReadout(y, d, ctx);
   };
@@ -481,6 +518,11 @@
   window.addEventListener('pointermove', dragUpdate);
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('arch:current-changed', function () {
+    var pg = document.getElementById('p-wuyun');
+    if (pg && pg.classList.contains('active') && typeof window.wyRefreshFromStore === 'function') window.wyRefreshFromStore();
+  });
 
   init();
 })();

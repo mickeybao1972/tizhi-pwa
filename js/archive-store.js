@@ -193,6 +193,7 @@
     setCurrent: function (id) {
       try { localStorage.setItem(CUR_KEY, id || ''); } catch (e) {}
       if (typeof renderArchiveBar === 'function') renderArchiveBar();
+      try { window.dispatchEvent(new CustomEvent('arch:current-changed', { detail: { id: id || '' } })); } catch (e) {}
     },
 
     // 保证有当前人：没有就挑最近更新的，再没有就建一个「未命名」

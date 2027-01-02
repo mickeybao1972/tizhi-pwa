@@ -1828,6 +1828,7 @@ function showModule(mod){
     if(mod==='zw' && typeof syncZiweiFromArchive==='function'){syncZiweiFromArchive()}
     if(mod==='jy' && typeof window.jyShowOverview==='function'){window.jyShowOverview(false)}
     if(mod==='wuyun' && typeof window.wyRefreshFromStore==='function'){window.wyRefreshFromStore()}
+    if(mod==='jinsuo' && typeof window.jsReloadCurrentPerson==='function'){window.jsReloadCurrentPerson()}
   }
   document.querySelectorAll('.nav-btn[data-navmod="' + mod + '"]').forEach(function(b){b.classList.add('active')});
   window.scrollTo({top:0,behavior:'smooth'});
