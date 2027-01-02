@@ -604,3 +604,18 @@
 @media(max-width:700px){
  .wy-mini-head b{font-size:17px;}
 }
+
+/* 四角量化小卡回调到适中的160px并放宽圆盘 */
+.wy-wheel-mini{padding:8px 10px;border-radius:12px;}
+.wy-mini-head{font-size:12px;gap:0 4px;margin-bottom:3px;}
+.wy-mini-head b{font-size:16px;}
+.wy-mini-row{grid-template-columns:16px minmax(0,1fr) 27px;gap:4px;margin:2px 0;}
+.wy-mini-el{font-size:16px;}
+.wy-mini-track{height:8px;}
+.wy-mini-val{font-size:12px;}
+@media(min-width:1081px){
+ .wy-wheel-minis{grid-template-columns:160px 160px;height:644px;}
+ .wy-wheel-mini{width:160px;}
+ .wy-content .js-lq-svg{max-width:620px;}
+}
+@media(max-width:700px){ .wy-mini-head b{font-size:15px;} }
