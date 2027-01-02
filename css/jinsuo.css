@@ -547,3 +547,19 @@
 .wy-house-meta{font-size:10px;color:#7D8A72;margin-top:4px;line-height:1.5;}
 .wy-house-note{font-size:9.5px;color:#88927D;line-height:1.6;margin-top:3px;}
 .wy-house-link{font:inherit;font-size:10.5px;color:#5A6D4D;background:rgba(255,255,255,.55);border:1px solid rgba(111,125,95,.35);border-radius:6px;padding:3px 9px;cursor:pointer;margin-top:5px;}
+
+/* 地利 · 阳宅三要（门／主／灶）五行关系速查 */
+.wy-sanyao{margin:8px 0 6px;padding:8px 10px;border:1px solid rgba(140,117,81,.32);border-radius:11px;background:rgba(255,251,240,.7);}
+.wy-sanyao-head{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;align-items:baseline;}
+.wy-sanyao-head b{font-size:12px;color:#6A553C;letter-spacing:1px;}
+.wy-sanyao-head span{font-size:9.5px;color:#9A8871;}
+.wy-sanyao-lead{font-size:10.5px;line-height:1.65;color:#8B795F;margin:3px 0 5px!important;}
+.wy-sanyao-fields{display:flex;flex-wrap:wrap;gap:5px 12px;}
+.wy-sanyao-fields label{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#6D5C46;}
+.wy-sanyao-fields select{font:inherit;font-size:10.5px;color:#5E4C37;background:#fffaf0;border:1px solid rgba(145,126,93,.45);border-radius:6px;padding:2px 4px;max-width:160px;}
+.wy-sanyao-rel{font-size:10.5px;line-height:1.75;color:#6C5940;margin-top:2px;}
+.wy-sanyao-rel.ke{color:#AA573E;}
+.wy-sanyao-verdict{font-size:10.5px;line-height:1.65;color:#5F6C50;background:rgba(148,160,117,.11);border-radius:6px;padding:3px 6px;margin-top:4px;}
+.wy-sanyao-verdict.ke{color:#965039;background:rgba(201,133,91,.1);}
+.wy-sanyao-note{font-size:9.5px;color:#9A8871;line-height:1.6;margin-top:4px;}
+@media(max-width:700px){.wy-sanyao-fields{gap:5px 8px;}.wy-sanyao-fields select{max-width:133px;}}

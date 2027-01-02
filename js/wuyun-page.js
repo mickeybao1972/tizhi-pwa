@@ -300,6 +300,48 @@
       '<button type="button" class="wy-house-link" onclick="showModule(\'jinsuo\')">去金锁查看／修改住宅数据 →</button></div>';
   }
 
+  var SANYAO_KEY = 'wuyun_sanyao_v1';
+  var SANYAO_DIR = { 坎: '正北', 艮: '东北', 震: '正东', 巽: '东南', 离: '正南', 坤: '西南', 兑: '正西', 乾: '西北' };
+  var SANYAO_EL = { 坎: '水', 艮: '土', 震: '木', 巽: '木', 离: '火', 坤: '土', 兑: '金', 乾: '金' };
+  var SANYAO_GUA = ['坎', '艮', '震', '巽', '离', '坤', '兑', '乾'];
+
+  function readSanyao() {
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem(SANYAO_KEY) || 'null') || {}; } catch (e) {}
+    return { door: o.door && SANYAO_EL[o.door] ? o.door : '', master: o.master && SANYAO_EL[o.master] ? o.master : '', kitchen: o.kitchen && SANYAO_EL[o.kitchen] ? o.kitchen : '' };
+  }
+
+  function sanyaoRel(nameA, ga, nameB, gb) {
+    if (!ga || !gb) return { text: '', kind: 'none' };
+    var a = SANYAO_EL[ga], b = SANYAO_EL[gb], rel;
+    if (a === b) rel = '比和（同属' + a + '）';
+    else if (SHENG[a] === b) rel = a + '生' + b + '（相生）';
+    else if (SHENG[b] === a) rel = b + '生' + a + '（相生）';
+    else if (KE[a] === b) rel = a + '克' + b + '（相克）';
+    else if (KE[b] === a) rel = b + '克' + a + '（相克）';
+    else rel = '关系未明';
+    return { text: nameA + '（' + a + '）与' + nameB + '（' + b + '）：' + rel, kind: rel.indexOf('相克') >= 0 ? 'ke' : (rel.indexOf('相生') >= 0 ? 'sheng' : 'same') };
+  }
+
+  function sanyaoHtml() {
+    var st = readSanyao();
+    var fields = [['door', '大门', '门'], ['master', '主卧', '主'], ['kitchen', '厨房', '灶']];
+    var selectHtml = '';
+    fields.forEach(function (f) {
+      var opts = '<option value="">请选择</option>';
+      SANYAO_GUA.forEach(function (g) { opts += '<option value="' + g + '"' + (st[f[0]] === g ? ' selected' : '') + '>' + SANYAO_DIR[g] + ' · ' + g + '（' + SANYAO_EL[g] + '）</option>'; });
+      selectHtml += '<label>' + f[2] + '·' + f[1] + '<select onchange="wySetSanyao(\'' + f[0] + '\', this.value)">' + opts + '</select></label>';
+    });
+    var filled = st.door && st.master && st.kitchen;
+    var pairHtml = '', anyKe = false;
+    if (filled) {
+      var pairs = [['门', st.door, '主', st.master], ['主', st.master, '灶', st.kitchen], ['门', st.door, '灶', st.kitchen]];
+      pairs.forEach(function (p) { var r = sanyaoRel(p[0], p[1], p[2], p[3]); if (r.kind === 'ke') anyKe = true; pairHtml += '<div class="wy-sanyao-rel ' + r.kind + '">' + r.text + '</div>'; });
+    }
+    var verdict = !filled ? '请选择大门、主卧、厨房的方位，查看三者五行是比和、相生还是相克。' : (anyKe ? '三者中出现相克：传统三要重门、主、灶相生比和；出现相克只作复核提示，不能仅凭此项断吉凶。' : '三者均相比和或相生：符合《阳宅三要》重视门、主、灶相生比和的原则；仅作关系速查。');
+    return '<div class="wy-sanyao"><div class="wy-sanyao-head"><b>阳宅三要 · 门／主／灶</b><span>传统关系速查 · 不并入地利合局率</span></div><p class="wy-sanyao-lead">门＝住宅主出入口；主＝主卧／主屋；灶＝厨房灶位所在方位。按三者所落后天八卦的五行，看比和、相生、相克。</p><div class="wy-sanyao-fields">' + selectHtml + '</div>' + pairHtml + '<div class="wy-sanyao-verdict' + (anyKe ? ' ke' : '') + '">' + verdict + '</div><div class="wy-sanyao-note">这只是门、主、灶三者的五行关系速查，不是完整八宅游年、命卦、灶口朝向等论断；采光、通风、动线、燃气与消防安全更重要。</div></div>';
+  }
+
   function renderReadout(year, date, ctx) {
     var w = window.Wuyun.info(year), step = ctx.step;
     var zhu = w.zhu[step], ke = w.ke[step];
@@ -327,6 +369,7 @@
       '</div>' +
       energyHtml(w, step) +
       houseHtml() +
+      sanyaoHtml() +
       hoursHtml(energyFor(w, step)) +
       '<p class="wy-readout-text"><b>合参：</b>当前是' + half + '，由' + halfQ + (step < 3 ? '司天' : '在泉') + '主令；主气' + zhu + '，客气' + ke + '，' + rel + '</p>' +
       '<div class="wy-impact-grid">' +
@@ -407,6 +450,14 @@
   };
 
   window.wyRefreshFromStore = function () { var d = parseDate(dateEl.value); if (d) renderFor(isoDate(d)); };
+
+  window.wySetSanyao = function (key, val) {
+    if (key !== 'door' && key !== 'master' && key !== 'kitchen') return;
+    var o = readSanyao(); o[key] = SANYAO_EL[val] ? val : '';
+    try { localStorage.setItem(SANYAO_KEY, JSON.stringify(o)); } catch (e) {}
+    var d = parseDate(dateEl.value), y = +sel.value;
+    var ctx = contextFor(y, d); if (ctx) renderReadout(y, d, ctx);
+  };
 
   window.wySetShi = function (i) {
     i = +i; if (!(i >= 0 && i < 12)) return;
