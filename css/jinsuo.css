@@ -581,3 +581,26 @@
 @media(max-width:1080px){
  .wy-wheel-minis{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;height:auto;align-content:start;max-width:760px;margin:8px auto 4px;pointer-events:auto;}
 }
+
+/* 四角量化小卡再放大30% */
+.wy-wheel-mini{padding:9px 12px;border-radius:13px;}
+.wy-mini-head{font-size:14px;gap:0 5px;margin-bottom:4px;}
+.wy-mini-head b{font-size:18px;}
+.wy-mini-row{grid-template-columns:18px minmax(0,1fr) 30px;gap:5px;margin:3px 0;line-height:1.4;}
+.wy-mini-el{font-size:18px;}
+.wy-mini-track{height:9px;}
+.wy-mini-val{font-size:14px;}
+@media(min-width:1081px){
+ .wy-wheel-minis{grid-template-columns:182px 182px;}
+ .wy-wheel-mini{width:182px;}
+ .wy-content .js-lq-svg{max-width:580px;}
+}
+
+/* 圆盘缩窄后，下排小卡随圆盘底边上移，避免压到图注/岁运文字 */
+@media(min-width:1081px){
+ .wy-wheel-minis{height:600px;}
+}
+
+@media(max-width:700px){
+ .wy-mini-head b{font-size:17px;}
+}
