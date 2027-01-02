@@ -490,3 +490,37 @@
  .wy-elkey-patent::before{content:"经方中成药 ";font:400 9px system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#9A836B;}
  .wy-elkey-patent{font-weight:600;line-height:1.7;}
 }
+
+/* 圆盘侧边小仪表：日级五行 / 时辰合参五行 */
+.wy-content .js-wuyun{position:relative;}
+.wy-wheel-minis{position:absolute;top:68px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;z-index:2;}
+.wy-wheel-mini{box-sizing:border-box;width:96px;padding:5px 6px;border:1px solid rgba(150,124,85,.26);border-radius:8px;background:rgba(255,253,246,.88);box-shadow:0 1px 2px rgba(90,70,40,.07);}
+.wy-mini-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 3px;font-size:9px;color:#8A7864;margin-bottom:2px;}
+.wy-mini-head b{font-size:10px;color:#5B4632;letter-spacing:.5px;}
+.wy-mini-row{display:grid;grid-template-columns:10px minmax(0,1fr) 18px;align-items:center;gap:3px;margin:1.5px 0;line-height:1.4;}
+.wy-mini-el{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:10px;font-weight:700;}
+.wy-mini-track{height:5px;border-radius:999px;background:rgba(120,96,67,.1);overflow:hidden;}
+.wy-mini-track i{display:block;height:100%;border-radius:999px;}
+.wy-mini-val{font-size:8px;text-align:right;color:#5C4A36;font-weight:700;font-variant-numeric:tabular-nums;}
+.wy-mini-el.el-mu{color:#397B51;}
+.wy-mini-el.el-huo{color:#B34E36;}
+.wy-mini-el.el-tu{color:#8C6A27;}
+.wy-mini-el.el-jin{color:#76695A;}
+.wy-mini-el.el-shui{color:#3C6D91;}
+.wy-mini-track i.el-mu{background:linear-gradient(90deg,#B6D8AF,#4D9665);}
+.wy-mini-track i.el-huo{background:linear-gradient(90deg,#F3B6A6,#D86148);}
+.wy-mini-track i.el-tu{background:linear-gradient(90deg,#E9D08D,#C49A43);}
+.wy-mini-track i.el-jin{background:linear-gradient(90deg,#DCD1BE,#A6977D);}
+.wy-mini-track i.el-shui{background:linear-gradient(90deg,#B5D4E9,#4F8FB9);}
+@media(max-width:1080px){
+ .wy-wheel-minis{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:8px auto 4px;pointer-events:auto;}
+ .wy-wheel-mini{width:auto;}
+}
+@media(max-width:700px){
+ .wy-wheel-mini{padding:5px 7px;}
+ .wy-mini-head b{font-size:11px;}
+ .wy-mini-row{grid-template-columns:12px minmax(0,1fr) 22px;}
+ .wy-mini-el{font-size:11px;}
+ .wy-mini-val{font-size:9px;}
+ .wy-mini-track{height:6px;}
+}

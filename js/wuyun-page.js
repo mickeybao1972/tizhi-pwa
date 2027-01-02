@@ -169,6 +169,33 @@
       '<div class="wy-hours-foot">“当令合参”= 当天日级五行分数×70% + 当令经络所属五行×30%，归一化成合计100的示意值。子午流注按设备当前时辰先选，点其他时辰可切换；不是实时气血监测，也不是器官“苏醒”或疾病诊断，更不能单凭这个值决定治疗时机。</div></div>';
   }
 
+  function miniCardHtml(title, sub, vals, aria) {
+    var rows = '';
+    ELEMENTS.forEach(function (el, i) {
+      rows += '<div class="wy-mini-row" title="' + el + '：' + EL_ORGANS[el] + ' · ' + vals[i] + '"><span class="wy-mini-el el-' + EL_CLASS[el] + '">' + el + '</span><div class="wy-mini-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + vals[i] + '%"></i></div><b class="wy-mini-val">' + vals[i] + '</b></div>';
+    });
+    return '<div class="wy-wheel-mini" role="img" aria-label="' + aria + '"><div class="wy-mini-head"><b>' + title + '</b><span>' + sub + '</span></div>' + rows + '</div>';
+  }
+
+  function renderWheelMinis(w, step) {
+    var host = box.querySelector('.js-wuyun');
+    if (!host) return;
+    var svg = host.querySelector('.js-lq-svg');
+    if (!svg) return;
+    var old = host.querySelector('.wy-wheel-minis');
+    if (old) old.parentNode.removeChild(old);
+    var en = energyFor(w, step);
+    var a = shiTables()[activeShi];
+    var mix = hourlyMix(en.pct, a.el);
+    var dayLabel = ELEMENTS.map(function (el, i) { return el + ' ' + en.pct[i]; }).join(' · ');
+    var hourLabel = ELEMENTS.map(function (el, i) { return el + ' ' + mix[i]; }).join(' · ');
+    var wrap = document.createElement('div');
+    wrap.className = 'wy-wheel-minis';
+    wrap.innerHTML = miniCardHtml('日级五行', '四项加权', en.pct, '日级五行能量：' + dayLabel) +
+      miniCardHtml('合参五行', a.name, mix, a.name + '合参五行：' + hourLabel);
+    host.insertBefore(wrap, svg);
+  }
+
   function contextFor(year, date) {
     var m = window.Wuyun.moments(year), next = window.Wuyun.moments(year + 1);
     if (!m || m.length !== 24 || !next || !next[0]) return null;
@@ -242,6 +269,7 @@
     var halfQ = step < 3 ? w.sit : w.zai;
     var termFrom = window.Wuyun.terms[ctx.term], termTo = window.Wuyun.terms[(ctx.term + 1) % 24];
     var weekday = ['日', '一', '二', '三', '四', '五', '六'][date.getDay()];
+    renderWheelMinis(w, step);
     var climate = '主气' + zhu + '（' + QI_CLIMATE[zhu] + '）是这个时段的常令底色；客气' + ke + '（' + QI_CLIMATE[ke] + '）是今年加临的气。' +
       (ke === zhu ? '主客同气，两个描述叠加，时令象意更集中。' : '主客不同，传统要把两者叠加看。') +
       ' 再看半年层：' + (step < 3 ? w.sit + '司天主上半年' : w.zai + '在泉主下半年') + '；全年岁运为' + w.el + '运' + w.yun + '（' + w.tone + '）。';
