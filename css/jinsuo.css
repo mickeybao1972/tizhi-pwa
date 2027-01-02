@@ -537,3 +537,13 @@
  .wy-content .js-lq-svg{max-width:660px;}
  .wy-wheel-mini{width:140px;}
 }
+
+/* 地利 · 住宅环境五行（读取金锁本机存档） */
+.wy-house{margin:8px 0 6px;padding:8px 10px;border:1px solid rgba(111,125,95,.36);border-left:4px solid #8B9C7D;border-radius:11px;background:rgba(245,250,238,.72);}
+.wy-house-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-bottom:3px;}
+.wy-house-head b{font-size:12px;color:#556647;letter-spacing:1px;}
+.wy-house-head span{font-size:9.5px;color:#84917A;}
+.wy-house-empty{font-size:11px;line-height:1.7;color:#7D6D59;margin:4px 0!important;}
+.wy-house-meta{font-size:10px;color:#7D8A72;margin-top:4px;line-height:1.5;}
+.wy-house-note{font-size:9.5px;color:#88927D;line-height:1.6;margin-top:3px;}
+.wy-house-link{font:inherit;font-size:10.5px;color:#5A6D4D;background:rgba(255,255,255,.55);border:1px solid rgba(111,125,95,.35);border-radius:6px;padding:3px 9px;cursor:pointer;margin-top:5px;}

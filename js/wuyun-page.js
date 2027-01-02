@@ -260,6 +260,46 @@
     document.documentElement.classList.remove('wy-dragging');
   }
 
+  var GUA_ELEMENT = { 1: '水', 2: '土', 3: '木', 4: '木', 6: '金', 7: '金', 8: '土', 9: '火' };
+
+  function readHouseData() {
+    var picks = {}, house = '阳宅';
+    try {
+      var stored = JSON.parse(localStorage.getItem('jinsuo_inputs_v1') || 'null');
+      if (stored) {
+        if (stored.house === '阴宅' || stored.house === '阳宅') house = stored.house;
+        if (stored.picks && typeof stored.picks === 'object') picks = stored.picks;
+      }
+    } catch (e) {}
+    var stats = {};
+    ELEMENTS.forEach(function (el) { stats[el] = { m: 0, b: 0, f: 0 }; });
+    var palaces = window.JINSUO_PALACES || [];
+    palaces.forEach(function (p) {
+      var el = GUA_ELEMENT[p.num]; if (!el || !stats[el]) return;
+      p.mountains.forEach(function (m) {
+        var v = picks[m];
+        if (v === 'sand' || v === 'water') { if (v === p.pref) stats[el].m++; else stats[el].b++; }
+        else stats[el].f++;
+      });
+    });
+    var judged = 0, match = 0, brk = 0, flat = 0;
+    ELEMENTS.forEach(function (el) { var c = stats[el]; judged += c.m + c.b; match += c.m; brk += c.b; flat += c.f; });
+    return { house: house, stats: stats, judged: judged, match: match, brk: brk, flat: flat, count: palaces.length };
+  }
+
+  function houseHtml() {
+    var h = readHouseData(), bars = '';
+    ELEMENTS.forEach(function (el) {
+      var c = h.stats[el], den = c.m + c.b, pct = den ? Math.round(c.m * 100 / den) : null;
+      bars += '<div class="wy-en-row" title="' + el + ' ' + EL_ORGANS[el] + '：合局 ' + c.m + ' · 破局 ' + c.b + ' · 平/未判 ' + c.f + '"><span class="wy-en-el el-' + EL_CLASS[el] + '">' + el + '<small>' + EL_ORGANS[el] + '</small></span><div class="wy-en-track"><i class="el-' + EL_CLASS[el] + '" style="width:' + (pct === null ? 0 : pct) + '%"></i></div><b class="wy-en-value">' + (pct === null ? '—' : pct) + '</b></div>';
+    });
+    var empty = h.judged === 0 ? '<p class="wy-house-empty">还没有住宅环境记录。请到金锁页把八方的砂、水、平填好保存，再回来查看地利五行。</p>' : '';
+    return '<div class="wy-house"><div class="wy-house-head"><b>地利 · 住宅环境五行</b><span>来自金锁 · 24山合局率</span></div>' + bars + empty +
+      '<div class="wy-house-meta">' + h.house + ' · 已判 ' + h.judged + ' / 24 山 · 合局 ' + h.match + ' · 破局 ' + h.brk + ' · 平/未判 ' + h.flat + '</div>' +
+      '<div class="wy-house-note">地利五行 = 各五行对应宫位的合局山数 ÷（合局＋破局）×100；平／未填不计。读取金锁页本机存档，只代表传统环境象意，不是实测能量或房屋安全鉴定。</div>' +
+      '<button type="button" class="wy-house-link" onclick="showModule(\'jinsuo\')">去金锁查看／修改住宅数据 →</button></div>';
+  }
+
   function renderReadout(year, date, ctx) {
     var w = window.Wuyun.info(year), step = ctx.step;
     var zhu = w.zhu[step], ke = w.ke[step];
@@ -286,6 +326,7 @@
         '<div class="wy-ov"><span>司天 / 在泉 · 半年</span><b>' + w.sit + ' / ' + w.zai + '</b><em>' + halfQ + '主令（' + (step < 3 ? '上半年 · 司天' : '下半年 · 在泉') + '）</em></div>' +
       '</div>' +
       energyHtml(w, step) +
+      houseHtml() +
       hoursHtml(energyFor(w, step)) +
       '<p class="wy-readout-text"><b>合参：</b>当前是' + half + '，由' + halfQ + (step < 3 ? '司天' : '在泉') + '主令；主气' + zhu + '，客气' + ke + '，' + rel + '</p>' +
       '<div class="wy-impact-grid">' +
@@ -364,6 +405,8 @@
     if (!d || window.Wuyun.luckYearOfDate(d) !== y) d = parseDate(y + '-06-21');
     if (d) renderFor(isoDate(d));
   };
+
+  window.wyRefreshFromStore = function () { var d = parseDate(dateEl.value); if (d) renderFor(isoDate(d)); };
 
   window.wySetShi = function (i) {
     i = +i; if (!(i >= 0 && i < 12)) return;

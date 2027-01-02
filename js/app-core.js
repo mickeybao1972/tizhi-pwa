@@ -1827,6 +1827,7 @@ function showModule(mod){
     // 紫微：进入时按当前档案的生辰自动排盘
     if(mod==='zw' && typeof syncZiweiFromArchive==='function'){syncZiweiFromArchive()}
     if(mod==='jy' && typeof window.jyShowOverview==='function'){window.jyShowOverview(false)}
+    if(mod==='wuyun' && typeof window.wyRefreshFromStore==='function'){window.wyRefreshFromStore()}
   }
   document.querySelectorAll('.nav-btn[data-navmod="' + mod + '"]').forEach(function(b){b.classList.add('active')});
   window.scrollTo({top:0,behavior:'smooth'});
