@@ -124,7 +124,7 @@
     var label = ELEMENTS.map(function (el, i) { return el + en.pct[i] + '（' + EL_ORGANS[el] + '）'; }).join(' ');
     return '<div class="wy-energy" role="group" aria-label="五行能量示意：' + label + '"><div class="wy-energy-head"><b>五行能量示意（0–100）</b><span>四因素加权 · 合计100</span></div>' + bars +
       '<div class="wy-energy-parts">' + parts + '</div>' +
-      '<div class="wy-en-note">自定义示意权重：岁运40%（太过×1.2；不及×0.6）· 当前半年司天/在泉25% · 客气20% · 主气15%；归一化为0–100。它不是实测能量，也不是健康或命运分数。</div>' + elementKeyHtml() + '</div>';
+      '<div class="wy-en-note">自定义示意权重：岁运40%（太过×1.2；不及×0.6）· 当前半年司天/在泉25% · 客气20% · 主气15%；归一化为0–100。它不是实测能量，也不是健康或命运分数。</div></div>';
   }
 
   var SHI_NAMES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
@@ -165,6 +165,7 @@
       '<div class="wy-shi-detail"><b>' + a.name + ' ' + a.range + ' · ' + a.jing + '（' + a.organ + '，' + a.el + '）当令</b><span>日级五行70% + 当令经络五行30%</span></div>' +
       '<div class="wy-energy wy-energy-hour" role="img" aria-label="' + a.name + '时辰合参五行（0–100）：' + mixText + '"><div class="wy-energy-head"><b>时辰合参五行（0–100）</b><span>' + a.name + ' · ' + a.el + '当令 · 合计100</span></div>' + mixBars +
       '<div class="wy-en-note">已把日级运气五行与该时辰当令经络的五行按七三开合成，再归一化为0–100的相对示意值；不是实测能量。</div></div>' +
+      elementKeyHtml() +
       '<div class="wy-hours-foot">“当令合参”= 当天日级五行分数×70% + 当令经络所属五行×30%，归一化成合计100的示意值。子午流注按设备当前时辰先选，点其他时辰可切换；不是实时气血监测，也不是器官“苏醒”或疾病诊断，更不能单凭这个值决定治疗时机。</div></div>';
   }
 
