@@ -152,6 +152,28 @@
     for (var i = 0; i < rem; i++) pct[order[i % 5]]++;
     return pct;
   }
+  function meridianHtml(a) {
+    var m = null;
+    if (typeof JL_MERIDIANS !== 'undefined') {
+      for (var k = 0; k < JL_MERIDIANS.length; k++) {
+        if (String(JL_MERIDIANS[k].hour || '').charAt(0) === a.zhi) { m = JL_MERIDIANS[k]; break; }
+      }
+    }
+    if (!m) return '';
+    var pts = m.keyPoints || [], cards = '';
+    pts.forEach(function (p) {
+      var fxClean = String(p.fx || '').replace(/[（(].*$/, '');
+      cards += '<div class="wy-jl-point"><b class="wy-jl-point-name">' + p.n + '</b><p class="wy-jl-loc">' + p.loc + '</p><p class="wy-jl-fx">传统用于：' + fxClean + '</p></div>';
+    });
+    var allPts = (m.points || []).join('、');
+    return '<div class="wy-jl"><div class="wy-jl-head"><b>子午流注 · 当令经络与常用穴位</b><span>传统时辰配经参考</span></div>' +
+      '<div class="wy-jl-now"><b>' + a.name + ' ' + a.range + '</b><span>' + m.jing + '</span><em>' + EL_ORGANS[a.el] + ' · ' + a.el + '当令</em></div>' +
+      '<p class="wy-jl-lead">按传统子午流注，这个时辰由<b>' + m.jing + '</b>当令。下列为原经络资料里的常用代表穴与定位，只作文化科普。子午流注是后世针灸时辰配经理论，与五运六气不是同一套推算，本页并列展示，不把两者说成同一种东西。</p>' +
+      '<div class="wy-jl-points">' + cards + '</div>' +
+      '<details class="wy-jl-more"><summary>展开：循行路线 · 本经全部 ' + (m.points || []).length + ' 个穴名</summary><div class="wy-jl-route"><b>循行路线</b><p>' + (m.route || '') + '</p></div><div class="wy-jl-allpts"><b>本经穴名</b><p>' + allPts + '</p></div></details>' +
+      '<div class="wy-jl-warn"><b>安全边界：</b>这里是传统时辰—经络对应与穴位资料的科普，不是针灸、艾灸、推拿的操作处方。取穴、手法、时长、频次与禁忌须由注册中医师／针灸师等专业人员辨证决定；孕期、儿童、皮肤破损或感染、感觉障碍、凝血异常、发热、心脏起搏器等情况先告知医生。不要自行针刺、放血或照表艾灸，不适请及时就医。</div></div>';
+  }
+
   function hoursHtml(en) {
     var shi = shiTables(), tiles = '';
     shi.forEach(function (s, i) {
@@ -165,6 +187,7 @@
       '<div class="wy-shi-detail"><b>' + a.name + ' ' + a.range + ' · ' + a.jing + '（' + a.organ + '，' + a.el + '）当令</b><span>日级五行70% + 当令经络五行30%</span></div>' +
       '<div class="wy-energy wy-energy-hour" role="img" aria-label="' + a.name + '时辰合参五行（0–100）：' + mixText + '"><div class="wy-energy-head"><b>时辰合参五行（0–100）</b><span>' + a.name + ' · ' + a.el + '当令 · 合计100</span></div>' + mixBars +
       '<div class="wy-en-note">已把日级运气五行与该时辰当令经络的五行按七三开合成，再归一化为0–100的相对示意值；不是实测能量。</div></div>' +
+      meridianHtml(a) +
       elementKeyHtml() +
       '<div class="wy-hours-foot">“当令合参”= 当天日级五行分数×70% + 当令经络所属五行×30%，归一化成合计100的示意值。子午流注按设备当前时辰先选，点其他时辰可切换；不是实时气血监测，也不是器官“苏醒”或疾病诊断，更不能单凭这个值决定治疗时机。</div></div>';
   }

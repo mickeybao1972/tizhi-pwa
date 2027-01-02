@@ -619,3 +619,27 @@
  .wy-content .js-lq-svg{max-width:620px;}
 }
 @media(max-width:700px){ .wy-mini-head b{font-size:15px;} }
+
+/* 子午流注当令经络与常用穴位（文化参考） */
+.wy-jl{margin:10px 0 4px;padding:10px 12px;border:1px solid rgba(125,112,90,.32);border-left:4px solid #A78B59;border-radius:11px;background:rgba(255,251,240,.72);}
+.wy-jl-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;align-items:baseline;}
+.wy-jl-head b{font-size:12px;color:#6A553C;letter-spacing:1px;}
+.wy-jl-head span{font-size:9.5px;color:#9A8871;}
+.wy-jl-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;margin:4px 0 2px;padding:5px 8px;border-radius:8px;background:rgba(170,138,86,.11);}
+.wy-jl-now b{font-size:15px;color:#72532F;}
+.wy-jl-now span{font-size:15px;color:#3F7656;font-weight:700;}
+.wy-jl-now em{font-size:10px;color:#8A7864;font-style:normal;}
+.wy-jl-lead{font-size:10.5px;line-height:1.75;color:#7D6C55;margin:4px 0!important;}
+.wy-jl-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin:6px 0;}
+.wy-jl-point{padding:6px 8px;border:1px solid rgba(150,130,95,.22);border-radius:8px;background:rgba(255,253,246,.7);}
+.wy-jl-point-name{font-size:12.5px;color:#6A4F2F;}
+.wy-jl-loc{font-size:10.5px;line-height:1.65;color:#6D5C46;margin:2px 0!important;}
+.wy-jl-fx{font-size:10px;line-height:1.65;color:#8C7A60;margin:2px 0 0!important;}
+.wy-jl-more{font-size:10.5px;color:#6E604D;margin-top:3px;}
+.wy-jl-more summary{cursor:pointer;color:#5F6B55;font-weight:600;}
+.wy-jl-route,.wy-jl-allpts{font-size:10px;line-height:1.75;color:#7D6C55;margin-top:4px;}
+.wy-jl-route p,.wy-jl-allpts p{margin:2px 0!important;}
+.wy-jl-warn{margin-top:6px;padding:5px 7px;background:rgba(184,111,78,.09);border-radius:7px;font-size:10px;line-height:1.7;color:#8B5A42;}
+@media(max-width:700px){.wy-jl{padding:8px 9px;}.wy-jl-points{grid-template-columns:1fr;}}
+
+.wy-jl-points{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
