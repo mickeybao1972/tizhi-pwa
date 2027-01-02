@@ -134,18 +134,15 @@
     box.innerHTML = '<b>' + w.year + ' ' + w.gz.text + '</b><span>岁运：' + w.el + '运' + w.yun + '（' + w.tone + '）</span><span>' + w.sit + '司天</span><span>' + w.zai + '在泉</span>';
   }
   function wuyunBlock(year) {
-    var w = wuyunInfo(year), rows = '', moments = jieqiMoments(year), nextMoments = jieqiMoments(year + 1);
-    for (var i = 0; i < 6; i++) { var st = moments[i * 4], en = i < 5 ? moments[(i + 1) * 4] : (nextMoments[0] || null); rows += '<div class="js-qi-row"><b>' + QI_STEPS[i] + '</b><span class="js-qi-ke">' + w.ke[i] + ' <small>' + QI_ORGANS[w.ke[i]] + '</small></span><span class="js-qi-zhu">主气 ' + w.zhu[i] + '</span><span class="js-qi-when"><i>' + QI_PERIODS[i] + '</i>' + fmtMoment(st) + ' → ' + fmtMoment(en) + '</span></div>'; }
+    var w = wuyunInfo(year);
     var elcare = ({ '木': '肝胆、筋、目、情志疏泄', '火': '心、小肠、血脉与神志', '土': '脾、胃、肌肉与运化', '金': '肺、大肠、皮毛与呼吸', '水': '肾、膀胱、腰骨与水液' })[w.el];
     var quote = w.el === '木' && w.yun === '不及' ? '《素问·气交变大论》有“岁木不及，燥乃大行”。' : '';
     return '<div class="js-wuyun"><div class="js-wuyun-head"><b>五运六气 · ' + w.year + ' ' + w.gz.text + '</b><span>岁运 ' + w.el + '运' + w.yun + '（' + w.tone + '） · ' + w.sit + '司天 · ' + w.zai + '在泉</span></div>' +
       '<p class="js-wuyun-startnote"><b>运气年：</b>' + w.year + ' 年大寒起 → ' + (w.year + 1) + ' 年大寒止。本盘是“' + w.year + ' 运气年”，不是公历 ' + w.year + ' 年1月1日起；盘末的“小寒（次年1月）”仍属本盘终之气。</p>' +
       wuyunWheel(year) +
-      '<p><b>岁运：</b>' + w.el + '运' + w.yun + '（' + w.tone + '），岁运应脏为' + YUN_ORGAN[w.el] + '。' + quote + '传统会关注' + elcare + '；这是时令—脏腑象意，不能把“' + w.el + '运' + w.yun + '”直接等同于某脏器虚或病。</p>' +
-      '<div class="js-qi-title"><b>客气六步</b><span>上半年看司天 · 下半年看在泉</span></div><div class="js-qi-grid">' + rows + '</div>' +
-      '<p><b>司天／在泉：</b>上半年' + w.sit + '主令，下半年' + w.zai + '主令。客气三之气为司天，终之气为在泉；传统还讲胜复、郁发、客主加临，需合看，不能仅凭一句下断。</p>' +
-      '<div class="js-wuyun-ref">五运六气是传统气候—人体关联模型，不是现代天气预报或医学诊断；不能替代正规体检与治疗。</div></div>';
+      '<p><b>岁运：</b>' + w.el + '运' + w.yun + '（' + w.tone + '），岁运应脏为' + YUN_ORGAN[w.el] + '。' + quote + '传统会关注' + elcare + '；这是时令—脏腑象意，不能把“' + w.el + '运' + w.yun + '”直接等同于某脏器虚或病。</p></div>';
   }
+
   function populateYears() {
     var sel = $('js-year'); if (!sel) return;
     var max = new Date().getFullYear() + 12, min = Math.min(2024, max - 12);
