@@ -887,6 +887,12 @@
     box.innerHTML = h;
   }
 
+  // 当前农历年（正月初一换年）；流年虚岁按农历年，不按公历1月1日提前加一岁
+  function _zwCurrentLunarYear() {
+    try { if (typeof Lunar !== 'undefined' && Lunar.fromDate) return +Lunar.fromDate(new Date()).getYear(); } catch (e) {}
+    return new Date().getFullYear();
+  }
+
   // 虚岁换算公历流年要用农历出生年（年初立春前出生的人，公历年可能比农历年大 1）
   function _zwBirthLunarYear(a) {
     try {
@@ -955,9 +961,9 @@
     // 顶部运限条跟随所选的年份
     var yun = document.getElementById('ziwei-yun');
     if (yun) {
-      yun.innerHTML = '<span>' + year + '年运限</span><span>大限 ' + _zwEsc((hh.decadal.heavenlyStem || '') + (hh.decadal.earthlyBranch || '')) + '</span>'
+      yun.innerHTML = '<span>' + year + '年运限 · 农历年</span><span>大限 ' + _zwEsc((hh.decadal.heavenlyStem || '') + (hh.decadal.earthlyBranch || '')) + '</span>'
         + '<span>流年 ' + _zwEsc((hh.yearly.heavenlyStem || '') + (hh.yearly.earthlyBranch || '')) + '</span>'
-        + '<span>虚岁 ' + _zwEsc(hh.age ? hh.age.nominalAge : '') + '</span>';
+        + '<span title="虚岁按农历年计算，正月初一才进入下一岁">虚岁 ' + _zwEsc(hh.age ? hh.age.nominalAge : '') + '</span>';
     }
 
     if (!decP || yrIdx < 0 || !a.palaces[yrIdx]) { interp.innerHTML = ''; return; }
@@ -1109,7 +1115,7 @@
     grid.innerHTML = html;
     global.__zwChart = a;
     global.__zwPerson = p;
-    global.__zwYear = new Date().getFullYear();
+    global.__zwYear = _zwCurrentLunarYear();
     content.style.display = 'block';
     empty.style.display = 'none';
     renderZiweiOverview(p, a);

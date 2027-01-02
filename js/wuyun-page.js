@@ -175,7 +175,7 @@
     });
     var allPts = (m.points || []).join('、');
     var embedSrc = merCode ? 'acupoints/index.html?embed=1&focus=' + firstFoc + (firstCode ? '&select=' + firstCode : '') + '&labels=1&zoom=1.15' : '';
-    var embed = embedSrc ? '<div class="wy-jl-embed"><iframe id="wy-jl-frame" class="wy-jl-frame" src="' + embedSrc + '" title="经络腧穴图谱（示意定位）：' + m.jing + (pts[0] ? ' · ' + pts[0].n : '') + '"></iframe><div class="wy-jl-embedcap">可直接在图中拖拽平移、滚轮／双指缩放、点击穴位查看；点上方穴名也会切换图中选中的穴位。</div></div>' : '';
+    var embed = embedSrc ? '<div class="wy-jl-embed"><iframe id="wy-jl-frame" class="wy-jl-frame" loading="lazy" src="' + embedSrc + '" title="经络腧穴图谱（示意定位）：' + m.jing + (pts[0] ? ' · ' + pts[0].n : '') + '"></iframe><div class="wy-jl-embedcap">可直接在图中拖拽平移、滚轮／双指缩放、点击穴位查看；点上方穴名也会切换图中选中的穴位。</div></div>' : '';
     var merHref = merCode ? 'acupoints/index.html?focus=' + merCode + '&labels=1&zoom=1.15' : '';
     var mapLinks = (merHref ? '<a class="wy-jl-map" href="' + merHref + '" target="_blank" rel="noopener">新窗口看大图 ↗</a>' : '') +
       '<a class="wy-jl-3d" href="https://elwyn921.github.io/Acu361/zh/" target="_blank" rel="noopener">Acu361 · 3D穴位图（外链）↗</a>';
@@ -276,7 +276,7 @@
     wrap.innerHTML = miniCardHtml('运气五行量化', '四项', en.pct, '运气五行量化：' + dayLabel) +
       miniCardHtml('子午合参五行', a.name, mix, a.name + '子午合参五行：' + hourLabel) +
       miniCardHtml('住宅五行', hd && hd.judged ? '合局率' : '未填盘', hvals, '住宅五行（住宅合局率）：' + hLabel) +
-      miniCardHtml('命理五行', bz ? '原局' : '未排盘', bvals, '命理五行（原局归一化）：' + bLabel);
+      miniCardHtml('命理五行', bz ? '八字原局' : '未排盘', bvals, '命理五行（八字原局归一化）：' + bLabel);
     host.insertBefore(wrap, svg);
   }
 
@@ -458,7 +458,7 @@
         '<section class="wy-impact"><h4>气候影响（传统）</h4><p>' + climate + '</p></section>' +
         '<section class="wy-impact"><h4>脏腑与健康关注（传统）</h4><p>' + health + '</p></section>' +
       '</div>' +
-      '<div class="wy-readout-foot">五行能量是本页按上述规则算出的相对示意值；气候、脏腑与健康文字都是传统时令—人体象意，只作文化参考，不是天气预报、个人疾病预测或诊断。身体不适请找正规医疗。</div>';
+      '<div class="wy-readout-foot">五行能量是本页按上述规则算出的相对示意值；气候、脏腑与健康文字都是传统时令—人体象意，只作文化参考，不是天气预报、个人疾病预测或诊断。五行分值高低或缺哪一行，都不能据此认定某脏器虚、有病或解释久咳等具体症状；不要按数值自行用药。体质测评、脉象、五运六气都不能单独替代望闻问切四诊合参，身体不适请到正规医疗就诊。</div>';
   }
 
   function addPointer(ctx) {
