@@ -568,6 +568,8 @@ function showReport(){
 
   renderReportHistory();
 
+  if (typeof window.renderHealthIntakeReport === 'function') window.renderHealthIntakeReport();
+
   window.scrollTo({top:0,behavior:'smooth'});
 
 }
@@ -1255,6 +1257,8 @@ function showReportFromRecord(record){
   document.getElementById('p0').classList.add('showing-report');
 
   show('p0');
+
+  if (typeof window.renderHealthIntakeReport === 'function') window.renderHealthIntakeReport();
 
   window.scrollTo({top:0,behavior:'smooth'});
 

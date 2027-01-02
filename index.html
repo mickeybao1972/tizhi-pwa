@@ -565,8 +565,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
   <meta name="theme-color" content="#4A7C59">
 
-  <link rel="stylesheet" href="css/yiduan.css?v=20270102u">
-  <link rel="stylesheet" href="css/jinsuo.css?v=20270102u">
+  <link rel="stylesheet" href="css/yiduan.css?v=20270102v">
+  <link rel="stylesheet" href="css/jinsuo.css?v=20270102v">
 </head>
 
 <body>
@@ -685,7 +685,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 </div>
 
 
-<script src="js/i18n.js?v=20270102u"></script>
+<script src="js/i18n.js?v=20270102v"></script>
 
 
 
@@ -745,6 +745,9 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
   </div>
 
   <button class="btn" id="btn-start-main" onclick="startSelectedMode()" style="max-width:480px;justify-content:center;width:100%;margin:0 auto 10px" data-i18n="btn_start">开始测评 →</button>
+
+  <button type="button" class="btn hi-open-btn" id="btn-health-intake" onclick="openHealthIntake()" style="max-width:480px;justify-content:center;width:100%;margin:0 auto 8px">🩺 体检指标与问诊补充</button>
+  <div class="hi-entry-note">补问诊、已确诊慢病、用药与现代体检化验；<b>不改现有体质评分，只存本机当前档案。</b></div>
 
  </div>
 
@@ -806,6 +809,8 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
     <div class="dbox" data-i18n="disclaimer">⚠ 本测评为中医体质参考，不作为疾病诊断与治疗依据。报告中的体质分类、脏腑倾向及养生建议仅供参考，不能替代专业中医诊疗。如有明显不适，请咨询中医师或前往医疗机构就诊。</div>
 
 
+
+    <div id="health-intake-report" class="hi-report"></div>
 
     <div class="report-actions">
       <button class="rb" onclick="restart()" data-i18n="btn_retake">🔄 重新测试</button>
@@ -873,7 +878,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-core.js?v=20270102u"></script>
+<script src="js/app-core.js?v=20270102v"></script>
 
 
 
@@ -1227,7 +1232,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 
 
-<script src="js/app-disc.js?v=20270102u"></script>
+<script src="js/app-disc.js?v=20270102v"></script>
 
 
 
@@ -4675,7 +4680,7 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
 <script src="bazi-engine.js"></script>
 
-<script src="js/patch-lunar-umd.js?v=20270102u"></script>
+<script src="js/patch-lunar-umd.js?v=20270102v"></script>
 
 
 
@@ -4722,29 +4727,29 @@ body { font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:var(--
 
         
 
-      <script src="js/archive-store.js?v=20270102u"></script>
-<script src="js/bazi-core.js?v=20270102u"></script>
-<script src="js/bazi-children-v3.js?v=20270102u"></script><script src="js/bazi-time-dimension.js?v=20270102u"></script>
+      <script src="js/archive-store.js?v=20270102v"></script>
+<script src="js/bazi-core.js?v=20270102v"></script>
+<script src="js/bazi-children-v3.js?v=20270102v"></script><script src="js/bazi-time-dimension.js?v=20270102v"></script>
 
-<script src="js/bazi-init.js?v=20270102u"></script>
+<script src="js/bazi-init.js?v=20270102v"></script>
 
-<script src="js/bazi-shehui.js?v=20270102u"></script>
-
-
+<script src="js/bazi-shehui.js?v=20270102v"></script>
 
 
 
-<script src="js/bazi-analysis.js?v=20270102u"></script>
-<script src="js/app-init.js?v=20270102u"></script>
-<script src="js/ziwei-engine.js?v=20270102u"></script>
-<script src="js/iztro-2.5.0.min.js?v=20270102u"></script>
-<script src="js/ziwei-life-db.js?v=20270102u"></script>
-<script src="js/ziwei-ui.js?v=20270102u"></script>
-<script src="js/jiaoyang-reader.js?v=20270102u"></script>
-<script src="js/yiduan-data.js?v=20270102u"></script>
-<script src="js/yiduan.js?v=20270102u"></script>
-<script src="js/jinsuo.js?v=20270102u"></script>
-<script src="js/wuyun-page.js?v=20270102u"></script>
+
+
+<script src="js/bazi-analysis.js?v=20270102v"></script>
+<script src="js/app-init.js?v=20270102v"></script>
+<script src="js/ziwei-engine.js?v=20270102v"></script>
+<script src="js/iztro-2.5.0.min.js?v=20270102v"></script>
+<script src="js/ziwei-life-db.js?v=20270102v"></script>
+<script src="js/ziwei-ui.js?v=20270102v"></script>
+<script src="js/jiaoyang-reader.js?v=20270102v"></script>
+<script src="js/yiduan-data.js?v=20270102v"></script>
+<script src="js/yiduan.js?v=20270102v"></script>
+<script src="js/jinsuo.js?v=20270102v"></script>
+<script src="js/wuyun-page.js?v=20270102v"></script>
 
 <!-- ═══ 底部导航 ═══ -->
 <style id="theme-v2">
@@ -5707,6 +5712,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   </div>
 </div>
 
+<script src="js/health-intake.js?v=20270102v"></script>
 </body>
 
 </html>
